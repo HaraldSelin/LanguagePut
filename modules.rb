@@ -1,76 +1,83 @@
 require 'mittsu'
 
 module Nodes
+  @datatypes = []
+  @id_counter = 0
 
   #class Start
    # attr_accessor :scene
    # @scene = Scene.new()
   #end
-  
 
-
-  
-
-  class Scene
-
-    attr_accessor :objects, :mittsuscene, :camera, :renderer
-
-    
-    def initialize()
-      
-      
-      @objects = []
-      @SCREEN_WIDTH = 800
-      @SCREEN_HEIGHT = 600
-      @ASPECT = @SCREEN_WIDTH.to_f / @SCREEN_HEIGHT.to_f
-
-      @renderer = Mittsu::OpenGLRenderer.new width: @SCREEN_WIDTH, height: @SCREEN_HEIGHT, title: 'Hello, World!'
-
-      @mittsuscene = Mittsu::Scene.new
-
-      @camera = Mittsu::PerspectiveCamera.new(75.0, @ASPECT, 0.1, 1000.0)
-      @camera.position.z = 5.0
-
-    end
-
-    
-    def render(scene)
-
-      for object in objects
-        @mittsuscene.add(object[0])
-      end
-      
-      @renderer.window.run do
-        #@box.rotation.x += 0.1
-        #@box.rotation.y += 0.1
-
-        @renderer.render(@mittsuscene, @camera)
-      end
-      
-    end
-
-    def get_color(color)
-    if color == "green"
+  def get_color(color)
+    case color
+    when "green"
       return (0x00ff00)
+    else
+      "Color #{color} isn't a valid choice" #Throw exception?
     end
   end
-    
+
+  def get_new_id()
+    @id_counter += 1
+    return @id_counter
   end
+  
 
   class Box
     
-    def add_box(scene, x, y, z, color)
-      @box = Mittsu::Mesh.new(
-        Mittsu::BoxGeometry.new(x, y, z),
-        Mittsu::MeshBasicMaterial.new(color: scene.get_color(color))
+    # def add_box(scene, x, y, z, color)
+    #   @box = Mittsu::Mesh.new(
+    #     Mittsu::BoxGeometry.new(x, y, z),
+    #     Mittsu::MeshBasicMaterial.new(color: scene.get_color(color))
+    #   )
+    #   scene.objects << [@box, @id]
+    # end
+
+    def initialize(pos_x, pos_y, pos_z, color, size_x, size_y, size_z)
+      @box =  Mittsu::Mesh.new(
+        Mittsu::BoxGeometry.new(size_x, size_y, size_z),
+        Mittsu::MeshBasicMaterial.new(color: Nodes::get_color(color))
       )
-      scene.objects << [@box, @id]
-      
-      
+      @box.position.set(pos_x, pos_y, pos_z)
+      Nodes::Scene.objects << [@box, Nodes::get_new_id]
     end
+  end
+
+
+class Scene
+
+  attr_accessor :objects, :mittsuscene, :camera, :renderer
+  def initialize()
+    @objects = []
+    @SCREEN_WIDTH = 800
+    @SCREEN_HEIGHT = 600
+    @ASPECT = @SCREEN_WIDTH.to_f / @SCREEN_HEIGHT.to_f
+
+    @renderer = Mittsu::OpenGLRenderer.new width: @SCREEN_WIDTH, height: @SCREEN_HEIGHT, title: 'Hello, World!'
+
+    @mittsuscene = Mittsu::Scene.new
+
+    @camera = Mittsu::PerspectiveCamera.new(75.0, @ASPECT, 0.1, 1000.0)
+    @camera.position.z = 5.0
 
   end
+
   
+  def render()
+
+    for object in objects
+      @mittsuscene.add(object[0])
+    end
+    
+    @renderer.window.run do
+      #@box.rotation.x += 0.1
+      #@box.rotation.y += 0.1
+
+      @renderer.render(@mittsuscene, @camera)
+    end
+    
+  end
 
   
 end
@@ -81,6 +88,5 @@ Nodes::Box.new.add_box(s, 1.0,1.0,1.0,"green")
 
 Nodes::Box.new.add_box(s, 10.0,0.5,1.0,"green")
 
-s.render(s)
 
 
