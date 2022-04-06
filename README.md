@@ -1,5 +1,18 @@
 # TDP019
 
+https://github.com/danini-the-panini/mittsu
+commit: c5b61cd on feb 26/22
+- Kolla om detta behövs eller om man enbart kan köra med gems
+
+
+Gems:
+(bundle init för att skapa gem-fil, tror bara det behövs göras första gången)
+$ sudo apt-get install libglfw3
+$ sudo apt update && sudo apt install ruby-dev
+Kan behöva ändra behörigheten att skriva till /var/lib/gems/2.7.0 (version)
+
+$ gem install mittsu
+(Lägg till require 'rubygems' require 'bundler/setup' Bundler.require i ruby filen)
 
 
 ## Getting started
