@@ -238,6 +238,8 @@ class DiceRoller
   def DiceRoller.roll(times, sides)
     (1..times).inject(0) {|sum, _| sum + rand(sides) + 1 }
   end
+
+  
   
   def initialize
     @diceParser = Parser.new("dice roller") do
@@ -251,9 +253,10 @@ class DiceRoller
       start :start do
         
         match(:box) {|m|
-          s = Nodes::Scene.new
-          m.eval(s)
-          s.render()
+          dosmth(m)
+          #s = Nodes::Scene.new
+          #m.eval(s)
+          #s.render()
         }
        
     
@@ -274,31 +277,36 @@ class DiceRoller
       end
 
       
-    #   start :program do
-        
-    #   end
-
-    #   rule :function_declaration do
-        
-    #   end
+      start :program do
+        match(:instructions)
+      end
       
-    #   rule :datatypes do
-    #     match(:shapes) {|a| renderShape(a)}
-    #     match(:shapes, ".(", int, int, int, ");") {|a, _, int,| renderShape(a)}
+      rule :instructions do
+        match(:instructions, :instruction)
+        match(:instruction)
+      end
+      
+      rule :instruction do
         
-    #     match(Integer)
-    #     match(Bool)
+      end
 
-    #   end
+      rule :datatypes do
+        match(:shapes) {|a| renderShape(a)}
+        match(:shapes, ".(", int, int, int, ");") {|a, _, int,| renderShape(a)}
+        
+        match(Integer)
+        match(Bool)
 
-    #   rule :shapes do
-    #     match("Box")
-    #     match("Sphere")
-    #     match("Cylinder")
-    #     match("Plane")
-    #     match("Octahedron")
-    #     match(String, "=", :datatypes)
-    #   end
+      end
+
+      rule :shapes do
+        match("Box")
+        match("Sphere")
+        match("Cylinder")
+        match("Plane")
+        match("Octahedron")
+        match(String, "=", :datatypes)
+      end
 
 
     
@@ -306,15 +314,15 @@ class DiceRoller
     end
   end
 
-  def parse(m)
+  def dosmth(m)
 
-   # puts "test"
+      # puts "test"
+      
+      s = Nodes::Scene.new
+      m.eval(s)
+      s.render()
     
-    s = Nodes::Scene.new
-    m.eval(s)
-    s.render()
-    
-  end
+    end
   
   def done(str)
     ["quit","exit","bye",""].include?(str.chomp)

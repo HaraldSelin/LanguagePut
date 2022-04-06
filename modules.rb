@@ -72,15 +72,32 @@ module Nodes
       case color
       when "green"
         return (0x00ff00)
+      when "blue"
+        return (0x003cff)
+      when "red"
+        return (0xff0d00)
+      when "yellow"
+        return (0xffee00)
+      when "black"
+        return (0x000000)
+      when "white"
+        return (0xffffff)
       else
         "Color #{color} isn't a valid choice" #Throw exception?
+        return (0xffffff)
       end
+    end
+
+    def get_object(id)
+      return @objects.find { |el| el[1] == id }[0]
     end
 
     def get_new_id()
       @id_counter += 1
       return @id_counter
     end
+
+
 
   end
   
@@ -93,6 +110,8 @@ end
 
   # Nodes::Box.new(1, 1, 1, "green", 1, 1, 1).eval(s)
 
+  # b = s.get_object(1)
+  # b.position.set(0, 0, 0)
   # s.render()
 
 
