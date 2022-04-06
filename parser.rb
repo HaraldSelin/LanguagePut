@@ -10,46 +10,58 @@ class Scene_parser
       #token(/[+-]?([0-9]*[.])?[0-9]+/) {|m| m.to_i }
       token(/\s+/)
       token(/./) {|m| m }
+
+      start :program do
+        match(:instructions) {|var|
+          Nodes::Program.new(var)         
+        }
+      end
+      
+      rule :instructions do
+        match(:instructions, :instruction) {|a, b| a + [b]}
+        match(:instruction) {|a| [a]}
+      end
+      
+      rule :instruction do
+        match(:datatypes) {|m| m}
+      end
+
+      rule(:datatypes) do
+        match(:shapes){|m| m}
+      end
+
+      rule(:shapes) do
+        match(:box){|m| m}
+      end
+
+       rule :box do        
+         match("put", "Box", "(", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ")") {|_, _, _,  pos_x, _, pos_y, _, pos_z, _, color, _, size_x, _, size_y, _, size_z, _| Nodes::Box.new(pos_x, pos_y, pos_z, color, size_x, size_y, size_z)}                
+       end
+       
+       rule :atom do
+         match(Integer)
+         match(String)        
+       end
+       
+      
+
+      # rule :statements do
+      #   match(:var_dek)
+      #   match(:funk_dek)
+      #   match(:if)
+      #   match(:for)
+      #   match(:function)
+      # end
             
-      start :start do        
-        match(:box) {|m|
-          #dosmth(m)
-          s = Nodes::Scene.new
-          m.eval(s)
-          s.render()
-        }        
-      end
-      
-      rule :box do        
-        match("put", "Box", "(", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ")") {|_, _, _,  pos_x, _, pos_y, _, pos_z, _, color, _, size_x, _, size_y, _, size_z, _| Nodes::Box.new(pos_x, pos_y, pos_z, color, size_x, size_y, size_z)}                
-      end
-      
-      rule :atom do
-        match(Integer)
-        match(String)        
-      end
-      
-      # start :program do
-      #   match(:instructions)
+      # start :start do        
+      #   match(:box) {|m|
+      #     #dosmth(m)
+      #     s = Nodes::Scene.new
+      #     m.eval(s)
+      #     s.render()
+      #   }        
       # end
-      
-      # rule :instructions do
-      #   match(:instructions, :instruction)
-      #   match(:instruction)
-      # end
-      
-      # rule :instruction do
-        
-      # end
-
-      # rule :datatypes do
-      #   match(:shapes) {|a| renderShape(a)}
-      #   match(:shapes, ".(", int, int, int, ");") {|a, _, int,| renderShape(a)}
-        
-      #   match(Integer)
-      #   match(Bool)
-
-      # end
+     
 
       # rule :shapes do
       #   match("Box")
@@ -63,22 +75,22 @@ class Scene_parser
     end
   end
   
-  def dosmth(m)
-    # puts "test"  
-    s = Nodes::Scene.new
-    m.eval(s)
-    s.render()    
-  end
-  
   def done(str)
     ["quit","exit","bye",""].include?(str.chomp)
   end
   
   def start
-    str = File.read("test.txt")
-    puts str
-    puts "#{@diceParser.parse str}"
+    file = File.open("test.txt")
+    text = file.read
+
+    
+    if(file.eof?)
+      root_node = @diceParser.parse text
+      s = Nodes::Scene.new()
+      puts "#{root_node.eval(s)}"
+    end
   end
 end
 
-s = Scene_parser.new.start
+Scene_parser.new.start()
+

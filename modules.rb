@@ -1,8 +1,19 @@
 require 'mittsu'
 
 module Nodes
-    
 
+  class Program
+    def initialize(var)
+      @var = var
+    end
+
+    def eval(scene)
+
+      @var.each{|a| a.eval(scene)}
+      scene.render()
+    end
+  end
+  
   class Box
     
     def initialize(pos_x, pos_y, pos_z, color, size_x, size_y, size_z)
@@ -55,6 +66,7 @@ module Nodes
     def render()
 
       for object in objects
+        puts object[0]
         @mittsuscene.add(object[0])
       end
       
@@ -63,6 +75,7 @@ module Nodes
         #@box.rotation.y += 0.1
         
 
+        
         @renderer.render(@mittsuscene, @camera)
       end
       
