@@ -10,6 +10,8 @@
 # 2014-02-16 New version that handles { false } blocks and :empty tokens.
 
 require 'logger'
+require_relative 'modules.rb'
+
 
 class Rule
 
@@ -229,94 +231,6 @@ class Parser
 
 end
 
-##############################################################################
-#
-# This part defines the dice language
-#
-##############################################################################
-
-# class DiceRoller
-        
-#   def DiceRoller.roll(times, sides)
-#     (1..times).inject(0) {|sum, _| sum + rand(sides) + 1 }
-#   end
-  
-#   def initialize
-#     @diceParser = Parser.new("dice roller") do
-#       token(/\s*\w+\s*/) {|m| m.to_s}
-#       token(/\s*\d+\s*/) {|m| m.to_i }
-#       token(/\s+/)
-#       token(/./) {|m| m }
-      
-#       start :expr do 
-#         match(:expr, '+', :term) {|a, _, b| a + b }
-#         match(:expr, '-', :term) {|a, _, b| a - b }
-#         match(:term)
-#       end
-      
-#       rule :term do 
-#         match(:term, '*', :dice) {|a, _, b| a * b }
-#         match(:term, '/', :dice) {|a, _, b| a / b }
-#         match(:dice)
-#       end
-
-#       rule :dice do
-#         match(:atom, 'd', :sides) {|a, _, b| DiceRoller.roll(a, b) }
-#         match('d', :sides) {|_, b| DiceRoller.roll(1, b) }
-#         match(:atom)
-#       end
-      
-#       rule :sides do
-#         match('%') { 100 }
-#         match(:atom)
-#       end
-      
-#       rule :atom do
-#         # Match the result of evaluating an integer expression, which
-#         # should be an Integer
-#         match(Integer)
-#         match('(', :expr, ')') {|_, a, _| a }
-#       end
-
-#     end
-#   end
-  
-#   def done(str)
-#     ["quit","exit","bye",""].include?(str.chomp)
-#   end
-  
-#   def roll
-#     print "[diceroller] "
-#     str = gets
-#     if done(str) then
-#       puts "Bye."
-#     else
-#       puts "=> #{@diceParser.parse str}"
-#       roll
-#     end
-#   end
-
-#   def log(state = true)
-#     if state
-#       @diceParser.logger.level = Logger::DEBUG
-#     else
-#       @diceParser.logger.level = Logger::WARN
-#     end
-#   end
-# end
-
-# Examples of use
-
-# irb(main):1696:0> DiceRoller.new.roll
-# [diceroller] 1+3
-# => 4
-# [diceroller] 1+d4
-# => 2
-# [diceroller] 1+d4
-# => 3
-# [diceroller] (2+8*d20)*3d6
-# => 306
-
 
 
 class DiceRoller
@@ -327,37 +241,79 @@ class DiceRoller
   
   def initialize
     @diceParser = Parser.new("dice roller") do
-      token(/\s*\w+\s*/) {|m| m.to_s}
-      token(/\s*\d+\s*/) {|m| m.to_i }
+      token(/\w+/) {|m| m.to_s}
+      token(/\s*\d+\s*/) {|m| m.to_i}
+      #token(/[+-]?([0-9]*[.])?[0-9]+/) {|m| m.to_i }
       token(/\s+/)
       token(/./) {|m| m }
+
+
+      start :start do
+        
+        match(:box) {|m|
+          s = Nodes::Scene.new
+          m.eval(s)
+          s.render()
+        }
+       
+    
+      end
       
-      start :expr do
+      rule :box do
+
+        
+        match("put", "Box", "(", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ")") {|_, _, _,  pos_x, _, pos_y, _, pos_z, _, color, _, size_x, _, size_y, _, size_z, _| Nodes::Box.new(pos_x, pos_y, pos_z, color, size_x, size_y, size_z)}
+
         
       end
 
-      rule :datatypes do
-        match(:shapes) {|a| renderShape(a)}
-        match(:shapes, ".(", int, int, int, ");") {|a, _, int,| renderShape(a)}
-        
+      rule :atom do
         match(Integer)
-        match(Bool)
-
+        match(String)
+        
       end
 
-      rule :shapes do
-        match("Box")
-        match("Sphere")
-        match("Cylinder")
-        match("Plane")
-        match("Octahedron")
-        match(String, "=", :datatypes)
-      end
+      
+    #   start :program do
+        
+    #   end
+
+    #   rule :function_declaration do
+        
+    #   end
+      
+    #   rule :datatypes do
+    #     match(:shapes) {|a| renderShape(a)}
+    #     match(:shapes, ".(", int, int, int, ");") {|a, _, int,| renderShape(a)}
+        
+    #     match(Integer)
+    #     match(Bool)
+
+    #   end
+
+    #   rule :shapes do
+    #     match("Box")
+    #     match("Sphere")
+    #     match("Cylinder")
+    #     match("Plane")
+    #     match("Octahedron")
+    #     match(String, "=", :datatypes)
+    #   end
 
 
     
 
     end
+  end
+
+  def parse(m)
+
+   # puts "test"
+    
+    s = Nodes::Scene.new
+    m.eval(s)
+    s.render()
+    
   end
   
   def done(str)
@@ -366,13 +322,15 @@ class DiceRoller
   
   def roll
     print "[diceroller] "
-    str = gets
-    if done(str) then
-      puts "Bye."
-    else
-      puts "=> #{@diceParser.parse str}"
-      roll
-    end
+    str = File.read("test.txt")
+    puts str
+   # if done(str) then
+    #  puts "Bye."
+   # else
+    
+    puts "=> #{@diceParser.parse str}"
+    #roll
+   # end
   end
 
   def log(state = true)
@@ -383,3 +341,7 @@ class DiceRoller
     end
   end
 end
+
+s = DiceRoller.new.roll
+
+
