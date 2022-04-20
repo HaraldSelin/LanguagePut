@@ -23,11 +23,57 @@ class Scene_parser
       end
       
       rule :instruction do
-        match(:datatypes) {|m| m}
+        
+        #match(:function) {|m| m}
+        match(:statements) {|m| m}
+        #match(:datatypes) {|m| m}
       end
 
+      rule :function do
+        #match("Function", String, "(", :arguments, ")", :block) {|_, name, _, args, _, block| Nodes::Function.new(name, args, block))
+      end
+
+      # rule :arguments do
+      #   match(:arguments, :argument) {|a, b| a + [b]}
+      #   match(:argument) {|a| [a]}
+      # end
+
+      # rule :argument do
+      #   match(:datatypes) {|a| [a]}
+      #   match(:variables) {|a| [a]}
+      # end
+
+      # rule :block do
+      #   match("do", :statements, "end") {|_, a, _| Nodes::Block.new(a)}
+      # end
+
+      rule :statements do
+        match(:statements, :statement) {|a, b| a + [b]}
+        match(:statement) {|a| [a]}
+      end
+
+      rule :statement do
+        match(:variable_declaration) {|m| m}
+        match(:put){|m| m}
+      end
+
+      rule :put do
+        match("put", :shapes) {|_, m| Nodes::Put.new(m)}
+      end
+      
+      rule :variable_declaration do
+        match(:data_identifier, /\w+/, "=", :datatypes){|identifier, name, _, type| Nodes::Variable.new(identifier, name, type)}
+      end
+
+      rule :data_identifier do
+        match("shape") {|m| m}
+        match("int") {|m| m}
+      end
+      
       rule(:datatypes) do
         match(:shapes){|m| m}
+        match(:atom) {|m| m}
+        
       end
 
       rule(:shapes) do
@@ -35,7 +81,7 @@ class Scene_parser
       end
 
        rule :box do        
-         match("put", "Box", "(", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ")") {|_, _, _,  pos_x, _, pos_y, _, pos_z, _, color, _, size_x, _, size_y, _, size_z, _| Nodes::Box.new(pos_x, pos_y, pos_z, color, size_x, size_y, size_z)}                
+         match("Box", "(", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, color, _, size_x, _, size_y, _, size_z, _| Nodes::Box.new(pos_x, pos_y, pos_z, color, size_x, size_y, size_z)}                
        end
        
        rule :atom do

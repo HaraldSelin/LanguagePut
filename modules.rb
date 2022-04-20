@@ -2,16 +2,72 @@ require 'mittsu'
 
 module Nodes
 
+   def self.get_color(color)
+      case color
+      when "green"
+        return (0x00ff00)
+      when "blue"
+        return (0x003cff)
+      when "red"
+        return (0xff0d00)
+      when "yellow"
+        return (0xffee00)
+      when "black"
+        return (0x000000)
+      when "white"
+        return (0xffffff)
+      else
+        "Color #{color} isn't a valid choice" #Throw exception?
+        return (0xffffff)
+      end
+    end
+
+  
+  
   class Program
     def initialize(var)
       @var = var
     end
 
     def eval(scene)
-
-      @var.each{|a| a.eval(scene)}
+      print("Var")
+      print("\n\n\n\n")
+     # print(@var)
+      
+      @var.each{|a|
+          a.each {|b| b.eval(scene)}
+      }
       scene.render()
     end
+  end
+
+  class Put
+    def initialize(var)
+      @var = var
+    end
+    def eval(scene)
+  
+      @var.print(scene)
+    end
+  end
+
+  class Variable
+    @variables = {}
+    def initialize(identifier, name, type)
+
+     # if type.class == Nodes::Box and identifier == "Box"
+        
+     # end
+      
+      #@identifier = identifier
+     # @name = name
+      @type = type
+    end
+
+    def eval(scene)
+      @type.eval(scene)
+    end
+    
   end
   
   class Box
@@ -25,19 +81,24 @@ module Nodes
       @size_x = size_x
       @size_y = size_y
       @size_z = size_z
+
+      @box =  Mittsu::Mesh.new(
+        Mittsu::BoxGeometry.new(@size_x, @size_y, @size_z),
+        Mittsu::MeshBasicMaterial.new(color: Nodes::get_color(@color))
+      )
+      @box.position.set(@pos_x, @pos_y, @pos_z)
       
     end
 
     def eval(scene)
 
-      @box =  Mittsu::Mesh.new(
-        Mittsu::BoxGeometry.new(@size_x, @size_y, @size_z),
-        Mittsu::MeshBasicMaterial.new(color: scene.get_color(@color))
-      )
-      @box.position.set(@pos_x, @pos_y, @pos_z)
       
+    end
+
+    def print(scene)
       scene.objects << [@box, scene.get_new_id]
     end
+
     
   end
 
@@ -79,26 +140,6 @@ module Nodes
         @renderer.render(@mittsuscene, @camera)
       end
       
-    end
-
-    def get_color(color)
-      case color
-      when "green"
-        return (0x00ff00)
-      when "blue"
-        return (0x003cff)
-      when "red"
-        return (0xff0d00)
-      when "yellow"
-        return (0xffee00)
-      when "black"
-        return (0x000000)
-      when "white"
-        return (0xffffff)
-      else
-        "Color #{color} isn't a valid choice" #Throw exception?
-        return (0xffffff)
-      end
     end
 
     def get_object(id)
