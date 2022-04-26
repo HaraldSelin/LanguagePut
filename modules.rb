@@ -2,6 +2,17 @@ require 'mittsu'
 
 module Nodes
 
+  @@variables = Hash.new
+
+  def self.add(name, object)
+    @@variables[name] = object
+  end
+
+  def self.get_variable(name)
+    return @@variables[name]
+  end
+
+  
    def self.get_color(color)
       case color
       when "green"
@@ -22,11 +33,12 @@ module Nodes
       end
     end
 
+
   
   
   class Program
-    def initialize(var)
-      @var = var
+    def initialize(operations)
+      @operations = operations
     end
 
     def eval(scene)
@@ -34,7 +46,7 @@ module Nodes
       print("\n\n\n\n")
      # print(@var)
       
-      @var.each{|a|
+      @operations.each{|a|
           a.each {|b| b.eval(scene)}
       }
       scene.render()
@@ -46,28 +58,39 @@ module Nodes
       @var = var
     end
     def eval(scene)
-  
-      @var.print(scene)
+
+      if @var.class == Nodes::Variable_Call
+         @var = @var.eval(scene)
+         @var.add_to_scene(scene)
+      else
+        print(@var)
+        @var.add_to_scene(scene)
+      end
     end
   end
 
   class Variable
-    @variables = {}
     def initialize(identifier, name, type)
-
+      Nodes::add(name, type)
      # if type.class == Nodes::Box and identifier == "Box"
         
-     # end
-      
-      #@identifier = identifier
-     # @name = name
       @type = type
     end
 
     def eval(scene)
-      @type.eval(scene)
+         @type
     end
     
+  end
+
+  class Variable_Call
+    def initialize(variable_name)
+      @variable_name = variable_name
+    end
+    
+    def eval(scene)
+      Nodes::get_variable(@variable_name)
+    end
   end
   
   class Box
@@ -91,11 +114,9 @@ module Nodes
     end
 
     def eval(scene)
-
-      
     end
 
-    def print(scene)
+    def add_to_scene(scene)
       scene.objects << [@box, scene.get_new_id]
     end
 

@@ -59,6 +59,7 @@ class Scene_parser
 
       rule :put do
         match("put", :shapes) {|_, m| Nodes::Put.new(m)}
+        match("put", :variable) {|_, m| Nodes::Put.new(m)}
       end
       
       rule :variable_declaration do
@@ -76,18 +77,29 @@ class Scene_parser
         
       end
 
+      rule(:variable) do
+        match(String){|m| Nodes::Variable_Call.new(m)}
+      end
+
       rule(:shapes) do
         match(:box){|m| m}
       end
 
        rule :box do        
-         match("Box", "(", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, color, _, size_x, _, size_y, _, size_z, _| Nodes::Box.new(pos_x, pos_y, pos_z, color, size_x, size_y, size_z)}                
+         match("Box", "(", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, color, _, size_x, _, size_y, _, size_z, _| Nodes::Box.new(pos_x, pos_y, pos_z, color, size_x, size_y, size_z)}
+         
+         match("Box", "(", :atom, ",", :atom, ",", :atom, ",", :atom, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, color, _,| Nodes::Box.new(pos_x, pos_y, pos_z, color, 1, 1, 1)}
+         
+         match("Box", "(", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom,  ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, size_x, _, size_y, _, size_z, _| Nodes::Box.new(pos_x, pos_y, pos_z, "green", size_x, size_y, size_z)}
+         
+         match("Box", "(", :atom, ",", :atom, ",", :atom, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _,| Nodes::Box.new(pos_x, pos_y, pos_z, "green", 1, 1, 1)} 
        end
        
        rule :atom do
          match(Integer)
-         match(String)        
+         match(String)
        end
+
        
       
 
