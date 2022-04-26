@@ -6,8 +6,8 @@ class Scene_parser
     @diceParser = Parser.new("Scene_parser") do
       
       token(/\w+/) {|m| m.to_s}
-      token(/\s*\d+\s*/) {|m| m.to_i}
-      #token(/[+-]?([0-9]*[.])?[0-9]+/) {|m| m.to_i }
+      #token(/\s*\d+\s*/) {|m| m.to_f}
+      token(/\s*[+-]?([0-9]*[.])?[0-9]+\s*/) {|m| m.to_f }
       token(/\s+/)
       token(/./) {|m| m }
 
@@ -26,7 +26,6 @@ class Scene_parser
         
         #match(:function) {|m| m}
         match(:statements) {|m| m}
-        #match(:datatypes) {|m| m}
       end
 
       rule :function do
@@ -63,9 +62,16 @@ class Scene_parser
       end
       
       rule :variable_declaration do
-        match(:data_identifier, /\w+/, "=", :datatypes){|identifier, name, _, type| Nodes::Variable.new(identifier, name, type)}
+        match(:data_identifier, /\w+/, "=", :datatypes){|identifier, name, _, type| Nodes::Variable.new(name, type, identifier)}
+        #match(:int_variable){|m| m}
+        match(String, "=", :datatypes){| name, _, type| Nodes::Variable_Update.new(name, type)}
+        
       end
 
+      # rule :int_variable do
+      #   match("int", /\w+/, "=", Integer){| identifier, name, _, type | Nodes::Variable.new(name, type, identifier)}
+      # end
+      
       rule :data_identifier do
         match("shape") {|m| m}
         match("int") {|m| m}
@@ -73,7 +79,8 @@ class Scene_parser
       
       rule(:datatypes) do
         match(:shapes){|m| m}
-        match(:atom) {|m| m}
+        #match(Integer) {|m| m}
+        match(Float) {|m| m}
         
       end
 
@@ -85,7 +92,8 @@ class Scene_parser
         match(:box){|m| m}
       end
 
-       rule :box do        
+      rule :box do
+        
          match("Box", "(", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, color, _, size_x, _, size_y, _, size_z, _| Nodes::Box.new(pos_x, pos_y, pos_z, color, size_x, size_y, size_z)}
          
          match("Box", "(", :atom, ",", :atom, ",", :atom, ",", :atom, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, color, _,| Nodes::Box.new(pos_x, pos_y, pos_z, color, 1, 1, 1)}
@@ -93,12 +101,24 @@ class Scene_parser
          match("Box", "(", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom,  ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, size_x, _, size_y, _, size_z, _| Nodes::Box.new(pos_x, pos_y, pos_z, "green", size_x, size_y, size_z)}
          
          match("Box", "(", :atom, ",", :atom, ",", :atom, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _,| Nodes::Box.new(pos_x, pos_y, pos_z, "green", 1, 1, 1)} 
-       end
-       
-       rule :atom do
-         match(Integer)
-         match(String)
-       end
+      end
+
+      rule :str do
+        match(String)
+      end
+
+      
+      rule :atom do
+        #match(Integer)
+        match(Float)
+        #match(Variable)
+        match(String)
+      end
+
+      # rule :atom2 do
+      #   match(String)
+      #   match(Variable)
+      # end
 
        
       

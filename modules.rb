@@ -1,15 +1,20 @@
+# coding: utf-8
 require 'mittsu'
 
 module Nodes
 
   @@variables = Hash.new
 
-  def self.add(name, object)
+  def self.add_variable(name, object)
     @@variables[name] = object
   end
 
   def self.get_variable(name)
     return @@variables[name]
+  end
+
+  def self.get_variables()
+    return @@variables
   end
 
   
@@ -42,10 +47,6 @@ module Nodes
     end
 
     def eval(scene)
-      print("Var")
-      print("\n\n\n\n")
-     # print(@var)
-      
       @operations.each{|a|
           a.each {|b| b.eval(scene)}
       }
@@ -63,16 +64,14 @@ module Nodes
          @var = @var.eval(scene)
          @var.add_to_scene(scene)
       else
-        print(@var)
         @var.add_to_scene(scene)
       end
     end
   end
 
   class Variable
-    def initialize(identifier, name, type)
-      Nodes::add(name, type)
-     # if type.class == Nodes::Box and identifier == "Box"
+    def initialize(name, type, identifier)
+      Nodes::add_variable(name, type)
         
       @type = type
     end
@@ -81,6 +80,20 @@ module Nodes
          @type
     end
     
+  end
+
+  class Variable_Update
+    def initialize(name, type)
+      @name = name
+      @type = type
+
+      if Nodes::get_variable(name)
+        Nodes::add_variable(name, type)
+      end
+      
+    end
+    def eval(scene)
+    end
   end
 
   class Variable_Call
@@ -117,7 +130,7 @@ module Nodes
     end
 
     def add_to_scene(scene)
-      scene.objects << [@box, scene.get_new_id]
+      scene.objects << @box
     end
 
     
@@ -148,8 +161,7 @@ module Nodes
     def render()
 
       for object in objects
-        puts object[0]
-        @mittsuscene.add(object[0])
+        @mittsuscene.add(object)
       end
       
       @renderer.window.run do
@@ -160,37 +172,8 @@ module Nodes
         
         @renderer.render(@mittsuscene, @camera)
       end
-      
     end
-
-    def get_object(id)
-      return @objects.find { |el| el[1] == id }[0]
-    end
-
-    def get_new_id()
-      @id_counter += 1
-      return @id_counter
-    end
-
-
-
   end
   
 end
-
-
-
-
-  # s = Nodes::Scene.new()
-
-  # Nodes::Box.new(1, 1, 1, "green", 1, 1, 1).eval(s)
-
-  # b = s.get_object(1)
-  # b.position.set(0, 0, 0)
-  # s.render()
-
-
- #Nodes::Box.new.add_box(s, 10.0,0.5,1.0,"green")
-
-
 

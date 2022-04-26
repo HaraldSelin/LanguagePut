@@ -1,4 +1,7 @@
 put Box(2, 2, 2, blue, 1, 1, 1)
 shape abc = Box(0, 0, 0, red, 1, 1, 1)
-put abc
 put Box(2,1,1)
+abc = Box(-1, 0.5, 0, white, 1, 1, 1)
+abcD = Box(1, 0, 0, red, 1, 1, 1)
+put abc
+int i = 5
