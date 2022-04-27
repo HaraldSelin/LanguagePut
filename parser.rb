@@ -4,10 +4,10 @@ require_relative 'modules.rb'
 class Scene_parser
   def initialize()
     @diceParser = Parser.new("Scene_parser") do
-      
-      token(/\w+/) {|m| m.to_s}
-      #token(/\s*\d+\s*/) {|m| m.to_f}
       token(/\s*[+-]?([0-9]*[.])?[0-9]+\s*/) {|m| m.to_f }
+      token(/\w+/) {|m| m.to_s}
+      #token(/\s*([-]?\d+[.]\d+)\s*/){|m| m.to_f}
+      #token(/\s*([-]?\d+)\s*/) {|m| m.to_i}
       token(/\s+/)
       token(/./) {|m| m }
 
@@ -98,9 +98,9 @@ class Scene_parser
          
          match("Box", "(", :atom, ",", :atom, ",", :atom, ",", :atom, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, color, _,| Nodes::Box.new(pos_x, pos_y, pos_z, color, 1, 1, 1)}
          
-         match("Box", "(", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom,  ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, size_x, _, size_y, _, size_z, _| Nodes::Box.new(pos_x, pos_y, pos_z, "green", size_x, size_y, size_z)}
+         match("Box", "(", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom,  ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, size_x, _, size_y, _, size_z, _| Nodes::Box.new(pos_x, pos_y, pos_z, "white", size_x, size_y, size_z)}
          
-         match("Box", "(", :atom, ",", :atom, ",", :atom, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _,| Nodes::Box.new(pos_x, pos_y, pos_z, "green", 1, 1, 1)} 
+         match("Box", "(", :atom, ",", :atom, ",", :atom, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _,| Nodes::Box.new(pos_x, pos_y, pos_z, "white", 1, 1, 1)} 
       end
 
       rule :str do
@@ -109,10 +109,11 @@ class Scene_parser
 
       
       rule :atom do
-        #match(Integer)
         match(Float)
+        #match(Float)
         #match(Variable)
-        match(String)
+        match("\"", String, "\"") {|_, m, _| m}
+        #match(String)
       end
 
       # rule :atom2 do
@@ -131,14 +132,7 @@ class Scene_parser
       #   match(:function)
       # end
             
-      # start :start do        
-      #   match(:box) {|m|
-      #     #dosmth(m)
-      #     s = Nodes::Scene.new
-      #     m.eval(s)
-      #     s.render()
-      #   }        
-      # end
+    
      
 
       # rule :shapes do
@@ -147,7 +141,6 @@ class Scene_parser
       #   match("Cylinder")
       #   match("Plane")
       #   match("Octahedron")
-      #   match(String, "=", :datatypes)
       # end
 
     end

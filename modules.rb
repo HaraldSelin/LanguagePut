@@ -72,12 +72,11 @@ module Nodes
   class Variable
     def initialize(name, type, identifier)
       Nodes::add_variable(name, type)
-        
       @type = type
     end
 
     def eval(scene)
-         @type
+      @type
     end
     
   end
