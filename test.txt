@@ -1,7 +1,4 @@
-put Box(2, 2, 2, "blue", 1, 1, 1)
-shape abc = Box(0.123, 0, 0, "red", 1, 1, 1)
-put Box(2, 1, 1)
+int y = 2
+int x = 0.5 * (y - 1)
 
-abc = Box(-1.2, 0, 0, "white", 1, 1, 1)
-put abc
-
+put Box(x + 1, x, x)

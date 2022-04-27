@@ -77,52 +77,76 @@ class Scene_parser
         match("int") {|m| m}
       end
       
-      rule(:datatypes) do
+      rule :datatypes do
         match(:shapes){|m| m}
         #match(Integer) {|m| m}
+        match(:expr) {|m| m}
         match(Float) {|m| m}
         
       end
 
-      rule(:variable) do
+      rule :expr do
+        #match(:comparison) {|m| m}
+        match(:simple_math) {|m| m}  
+      end
+
+      # rule :comparison do
+      #   match(:simple_math, :compare, :simple_math) {|a, b, c| Nodes::Comparison.new(a, b, c)}
+      # end
+
+      # rule :compare do
+      #   match("==") {|m| m}
+      #   match("!=") {|m| m}
+      #   match(">=") {|m| m}
+      #   match("<=") {|m| m}
+      #   match("<") {|m| m}
+      #   match(">") {|m| m}
+
+      # end
+
+      rule :simple_math do
+        match(:simple_math, "+", :complicated_math) {|a, _, b| Nodes::Adder.new(a, b)}
+        match(:simple_math, "-", :complicated_math) {|a,_,b| Nodes::Subtracter.new(a,b)}
+        match(:complicated_math)
+      end
+
+      rule :complicated_math do
+        match(:complicated_math, "*", :atom) {|a, _, b| Nodes::Multiplier.new(a,b)}
+        match(:complicated_math, "/", :atom) {|a, _, b| Nodes::Divider.new(a,b)}
+        match(:atom)
+      end
+
+      rule :variable do
         match(String){|m| Nodes::Variable_Call.new(m)}
       end
 
-      rule(:shapes) do
+      rule :shapes do
         match(:box){|m| m}
       end
 
       rule :box do
         
-         match("Box", "(", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, color, _, size_x, _, size_y, _, size_z, _| Nodes::Box.new(pos_x, pos_y, pos_z, color, size_x, size_y, size_z)}
+         match("Box", "(", :simple_math, ",", :simple_math, ",", :simple_math, ",", :str, ",", :simple_math, ",", :simple_math, ",", :simple_math, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, color, _, size_x, _, size_y, _, size_z, _| Nodes::Box.new(pos_x, pos_y, pos_z, color, size_x, size_y, size_z)}
          
-         match("Box", "(", :atom, ",", :atom, ",", :atom, ",", :atom, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, color, _,| Nodes::Box.new(pos_x, pos_y, pos_z, color, 1, 1, 1)}
+         match("Box", "(", :simple_math, ",", :simple_math, ",", :simple_math, ",", :str, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, color, _,| Nodes::Box.new(pos_x, pos_y, pos_z, color, 1, 1, 1)}
          
-         match("Box", "(", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom, ",", :atom,  ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, size_x, _, size_y, _, size_z, _| Nodes::Box.new(pos_x, pos_y, pos_z, "white", size_x, size_y, size_z)}
+         match("Box", "(", :simple_math, ",", :simple_math, ",", :simple_math, ",", :simple_math, ",", :simple_math, ",", :simple_math,  ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, size_x, _, size_y, _, size_z, _| Nodes::Box.new(pos_x, pos_y, pos_z, "white", size_x, size_y, size_z)}
          
-         match("Box", "(", :atom, ",", :atom, ",", :atom, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _,| Nodes::Box.new(pos_x, pos_y, pos_z, "white", 1, 1, 1)} 
+         match("Box", "(", :simple_math, ",", :simple_math, ",", :simple_math, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _,| Nodes::Box.new(pos_x, pos_y, pos_z, "white", Nodes::FloatNode.new(1), Nodes::FloatNode.new(1), Nodes::FloatNode.new(1))} 
       end
 
       rule :str do
-        match(String)
+        match("\"", String, "\"") {|_, m, _| m}
       end
 
       
       rule :atom do
-        match(Float)
-        #match(Float)
-        #match(Variable)
-        match("\"", String, "\"") {|_, m, _| m}
-        #match(String)
+
+        match(Float) {|m| Nodes::FloatNode.new(m)}
+        match("(", :expr, ")") {|_, m, _| m}
+        match(:variable) {|m| m}    
       end
-
-      # rule :atom2 do
-      #   match(String)
-      #   match(Variable)
-      # end
-
        
-      
 
       # rule :statements do
       #   match(:var_dek)

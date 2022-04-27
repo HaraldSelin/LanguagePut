@@ -37,8 +37,6 @@ module Nodes
         return (0xffffff)
       end
     end
-
-
   
   
   class Program
@@ -59,24 +57,20 @@ module Nodes
       @var = var
     end
     def eval(scene)
-
-      if @var.class == Nodes::Variable_Call
-         @var = @var.eval(scene)
-         @var.add_to_scene(scene)
-      else
-        @var.add_to_scene(scene)
-      end
+      @var = @var.eval(scene)
+      @var.add_to_scene(scene)
     end
   end
 
   class Variable
     def initialize(name, type, identifier)
+
       Nodes::add_variable(name, type)
       @type = type
     end
 
     def eval(scene)
-      @type
+      @type.eval(scene)
     end
     
   end
@@ -101,7 +95,7 @@ module Nodes
     end
     
     def eval(scene)
-      Nodes::get_variable(@variable_name)
+      Nodes::get_variable(@variable_name).eval(scene)
     end
   end
   
@@ -117,15 +111,27 @@ module Nodes
       @size_y = size_y
       @size_z = size_z
 
-      @box =  Mittsu::Mesh.new(
-        Mittsu::BoxGeometry.new(@size_x, @size_y, @size_z),
+     @box =  Mittsu::Mesh.new(
+        Mittsu::BoxGeometry.new(1, 1, 1),
         Mittsu::MeshBasicMaterial.new(color: Nodes::get_color(@color))
       )
-      @box.position.set(@pos_x, @pos_y, @pos_z)
       
     end
 
     def eval(scene)
+      @box.position.set(@pos_x.eval(scene), @pos_y.eval(scene), @pos_z.eval(scene))
+      print("\n\n\n\n\n\n")
+      print("\n scale x: ")
+      print(@box.scale.x)
+      print("\n scale y: ")
+      print(@box.scale.y)
+      print("\n scale x after eval: ")
+      print(@size_x.eval(scene))
+      @box.scale.set(@size_x.eval(scene), @size_y.eval(scene), @size_z.eval(scene))
+      #@box.scale.y = @size_y.eval(scene)
+      #@box.scale.z = @size_z.eval(scene)
+
+     self
     end
 
     def add_to_scene(scene)
@@ -135,6 +141,65 @@ module Nodes
     
   end
 
+
+  class Adder
+    def initialize(a, b)
+      @a = a
+      @b = b
+    end
+
+    def eval(scene)
+      return @a.eval(scene) + @b.eval(scene)
+    end
+    
+  end
+  
+  class Subtracter
+    def initialize(a, b)
+      @a = a
+      @b = b
+    end
+
+    def eval(scene)
+      return @a.eval(scene) - @b.eval(scene)
+    end
+    
+  end
+
+  class Multiplier
+    def initialize(a, b)
+      @a = a
+      @b = b
+    end
+
+    def eval(scene)
+      return @a.eval(scene) * @b.eval(scene)
+    end
+    
+  end
+
+  class Divider
+    def initialize(a, b)
+      @a = a
+      @b = b
+    end
+
+    def eval(scene)
+      return @a.eval(scene) / @b.eval(scene)
+    end
+    
+  end
+
+  class FloatNode
+    def initialize(a)
+      @a = a
+    end
+
+    def eval(scene)
+      return @a
+    end
+    
+  end
 
   class Scene
 
