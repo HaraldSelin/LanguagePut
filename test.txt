@@ -1,4 +1,13 @@
 int y = 2
 int x = 0.5 * (y - 1)
 
-put Box(x + 1, x, x)
+Function func(x) {
+put Box(x, x, x)
+
+shape z = Box(1, 1, 1)
+
+}
+
+func(x)
+
+

@@ -3,17 +3,56 @@ require 'mittsu'
 
 module Nodes
 
-  @@variables = Hash.new
+  @@functions = Hash.new
+
+  def self.add_function(name, node)
+    @@functions[name] = node
+  end
+
+  def self.get_function(name)
+    return @@functions[name]
+  end
+
+  
+
+  @@variables = [Hash.new]
+  @@scope_level = 0
+
+  def self.increment_scope()
+    @@variables.append(Hash.new)
+    @@scope_level += 1
+  end
+
+  def self.decrement_scope()
+    @@variables.pop(@@scope_level)
+    @@scope_level -= 1
+  end
 
   def self.add_variable(name, object)
-    @@variables[name] = object
+    @@variables[@@scope_level][name] = object
+    # print("add var named: ")
+    # print("\n")
+    # print(name)
+    # print("\n")
+    #print(@@scope_level)
   end
 
   def self.get_variable(name)
-    return @@variables[name]
+    # print("get var named: ")
+    # print("\n")
+    # print(name)
+    # print("\n")
+    for level in (@@scope_level).downto(0) do
+      #print(level)
+      #print("\n")
+      if @@variables[level][name]
+        return @@variables[level][name]
+      end
+    end
   end
 
   def self.get_variables()
+    #For debugging
     return @@variables
   end
 
@@ -52,6 +91,63 @@ module Nodes
     end
   end
 
+  class Function_declaration 
+    def initialize(name, args, block)
+      @name = name
+      @args = args
+      @block = block
+      
+    end
+
+    def get_args_len()
+      return @args.length
+    end
+
+    def get_block()
+      return @block
+    end
+
+    def eval(scene)
+      Nodes::add_function(@name, self)
+    end
+    
+  end
+
+  class Function_Call
+    def initialize(name, args)
+      @name = name
+      @args = args
+    end
+
+    def eval(scene)
+      Nodes::increment_scope()
+      @function = Nodes::get_function(@name)
+
+      if @args.length == @function.get_args_len()
+        @function.get_block().eval(scene)
+      else
+        print("")
+        #skriv ut felmeddelande
+      end
+      
+      Nodes::decrement_scope()
+    end
+    
+  end
+
+  class Block
+    def initialize(content)
+      @content = content
+    end
+    def eval(scene)
+
+      @content.each{|a|
+          a.eval(scene)}
+       
+      #@content.eval(scene)
+    end
+  end
+
   class Put
     def initialize(var)
       @var = var
@@ -65,11 +161,13 @@ module Nodes
   class Variable
     def initialize(name, type, identifier)
 
-      Nodes::add_variable(name, type)
+      @name = name
       @type = type
     end
 
     def eval(scene)
+      #kanske lista
+      Nodes::add_variable(@name, @type)
       @type.eval(scene)
     end
     
@@ -80,12 +178,13 @@ module Nodes
       @name = name
       @type = type
 
-      if Nodes::get_variable(name)
-        Nodes::add_variable(name, type)
-      end
+      
       
     end
     def eval(scene)
+      if Nodes::get_variable(@name)
+        Nodes::add_variable(@name, @type)
+      end
     end
   end
 
@@ -96,6 +195,11 @@ module Nodes
     
     def eval(scene)
       Nodes::get_variable(@variable_name).eval(scene)
+      #print(Nodes::get_variables().class)
+      # print("\n")
+      # print("\n")
+      # print("\n")
+      # print("\n")
     end
   end
   
@@ -120,13 +224,6 @@ module Nodes
 
     def eval(scene)
       @box.position.set(@pos_x.eval(scene), @pos_y.eval(scene), @pos_z.eval(scene))
-      print("\n\n\n\n\n\n")
-      print("\n scale x: ")
-      print(@box.scale.x)
-      print("\n scale y: ")
-      print(@box.scale.y)
-      print("\n scale x after eval: ")
-      print(@size_x.eval(scene))
       @box.scale.set(@size_x.eval(scene), @size_y.eval(scene), @size_z.eval(scene))
       #@box.scale.y = @size_y.eval(scene)
       #@box.scale.z = @size_z.eval(scene)

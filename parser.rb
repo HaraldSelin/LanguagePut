@@ -24,27 +24,27 @@ class Scene_parser
       
       rule :instruction do
         
-        #match(:function) {|m| m}
+        match(:function_declaration) {|m| [m]}
         match(:statements) {|m| m}
       end
 
-      rule :function do
-        #match("Function", String, "(", :arguments, ")", :block) {|_, name, _, args, _, block| Nodes::Function.new(name, args, block))
+      rule :function_declaration do
+        match("Function", String, "(", :arguments, ")", "{", :block, "}") {|_, name, _, args, _, _, block, _| Nodes::Function_declaration.new(name, args, block)}
       end
 
-      # rule :arguments do
-      #   match(:arguments, :argument) {|a, b| a + [b]}
-      #   match(:argument) {|a| [a]}
-      # end
+      rule :arguments do
+        match(:arguments, :argument) {|a, b| a + [b]}
+        match(:argument) {|a| [a]}
+      end
 
-      # rule :argument do
-      #   match(:datatypes) {|a| [a]}
-      #   match(:variables) {|a| [a]}
-      # end
+      rule :argument do
+        match(:datatypes) {|a| [a]}
+        match(:variables) {|a| [a]}
+      end
 
-      # rule :block do
-      #   match("do", :statements, "end") {|_, a, _| Nodes::Block.new(a)}
-      # end
+      rule :block do
+        match(:statements) {|a| Nodes::Block.new(a)}
+      end
 
       rule :statements do
         match(:statements, :statement) {|a, b| a + [b]}
@@ -52,8 +52,13 @@ class Scene_parser
       end
 
       rule :statement do
+        match(:function_call) {|m| m}
         match(:variable_declaration) {|m| m}
         match(:put){|m| m}
+      end
+
+      rule :function_call do
+        match(/\w+/, "(", :arguments, ")") {|name, _, args, _| Nodes::Function_Call.new(name, args)}
       end
 
       rule :put do
@@ -63,14 +68,9 @@ class Scene_parser
       
       rule :variable_declaration do
         match(:data_identifier, /\w+/, "=", :datatypes){|identifier, name, _, type| Nodes::Variable.new(name, type, identifier)}
-        #match(:int_variable){|m| m}
-        match(String, "=", :datatypes){| name, _, type| Nodes::Variable_Update.new(name, type)}
+        match(/\w+/, "=", :datatypes){| name, _, type| Nodes::Variable_Update.new(name, type)}
         
       end
-
-      # rule :int_variable do
-      #   match("int", /\w+/, "=", Integer){| identifier, name, _, type | Nodes::Variable.new(name, type, identifier)}
-      # end
       
       rule :data_identifier do
         match("shape") {|m| m}
@@ -80,6 +80,7 @@ class Scene_parser
       rule :datatypes do
         match(:shapes){|m| m}
         #match(Integer) {|m| m}
+        match(:function_call) {|m| m}
         match(:expr) {|m| m}
         match(Float) {|m| m}
         
@@ -117,7 +118,7 @@ class Scene_parser
       end
 
       rule :variable do
-        match(String){|m| Nodes::Variable_Call.new(m)}
+        match(/\w+/){|m| Nodes::Variable_Call.new(m)}
       end
 
       rule :shapes do
@@ -144,7 +145,7 @@ class Scene_parser
 
         match(Float) {|m| Nodes::FloatNode.new(m)}
         match("(", :expr, ")") {|_, m, _| m}
-        match(:variable) {|m| m}    
+        match(:variable) {|m| m}
       end
        
 
