@@ -3,7 +3,7 @@ require_relative 'modules.rb'
 
 class Scene_parser
   def initialize()
-    @diceParser = Parser.new("Scene_parser") do
+    @Scene_parser = Parser.new("Scene_parser") do
       token(/\s*[+-]?([0-9]*[.])?[0-9]+\s*/) {|m| m.to_f }
       token(/\w+/) {|m| m.to_s}
       #token(/\s*([-]?\d+[.]\d+)\s*/){|m| m.to_f}
@@ -52,9 +52,14 @@ class Scene_parser
       end
 
       rule :statement do
+        match(:return) {|m| m}
         match(:function_call) {|m| m}
         match(:variable_declaration) {|m| m}
         match(:put){|m| m}
+      end
+
+      rule :return do
+        match("return", :datatypes) {|_, data| Nodes::Return.new(data)}
       end
 
       rule :function_call do
@@ -75,14 +80,14 @@ class Scene_parser
       rule :data_identifier do
         match("shape") {|m| m}
         match("int") {|m| m}
+        match("bool") {|m| m}
       end
       
       rule :datatypes do
         match(:shapes){|m| m}
-        #match(Integer) {|m| m}
         match(:function_call) {|m| m}
         match(:expr) {|m| m}
-        match(Float) {|m| m}
+
         
       end
 
@@ -91,19 +96,27 @@ class Scene_parser
         match(:simple_math) {|m| m}  
       end
 
-      # rule :comparison do
-      #   match(:simple_math, :compare, :simple_math) {|a, b, c| Nodes::Comparison.new(a, b, c)}
-      # end
+      rule :comparison do
+        match(:simple_math, :compare, :simple_math) {|a, b, c| Nodes::Comparison.new(a, b, c)}
 
-      # rule :compare do
-      #   match("==") {|m| m}
-      #   match("!=") {|m| m}
-      #   match(">=") {|m| m}
-      #   match("<=") {|m| m}
-      #   match("<") {|m| m}
-      #   match(">") {|m| m}
+        match(:bool) {|m| m}
+      end
 
-      # end
+
+      rule :bool do
+        match("True") {|m| Nodes::BoolNode.new(m)}
+        match("False") {|m| Nodes::BoolNode.new(m)}
+      end
+      
+      rule :compare do
+        match("==") {|m| m}
+        match("!=") {|m| m}
+        match(">=") {|m| m}
+        match("<=") {|m| m}
+        match("<") {|m| m}
+        match(">") {|m| m}
+
+      end
 
       rule :simple_math do
         match(:simple_math, "+", :complicated_math) {|a, _, b| Nodes::Adder.new(a, b)}
@@ -181,7 +194,7 @@ class Scene_parser
 
     
     if(file.eof?)
-      root_node = @diceParser.parse text
+      root_node = @Scene_parser.parse text
       s = Nodes::Scene.new()
       puts "#{root_node.eval(s)}"
     end

@@ -124,13 +124,14 @@ module Nodes
       @function = Nodes::get_function(@name)
 
       if @args.length == @function.get_args_len()
-        @function.get_block().eval(scene)
+        @return = @function.get_block().eval(scene)
       else
         print("")
         #skriv ut felmeddelande
       end
-      
+
       Nodes::decrement_scope()
+      return @return.value(scene)
     end
     
   end
@@ -140,11 +141,37 @@ module Nodes
       @content = content
     end
     def eval(scene)
+      
+      print("Calling block eval \n\n\n\n\n\n")
+      @content.each do |a|
+        print(a.class)
+        print("\n\n")
+        if a.class == Nodes::Return
+          return a
+        else
 
-      @content.each{|a|
-          a.eval(scene)}
-       
-      #@content.eval(scene)
+          eval_node = a.eval(scene)
+          if eval_node.class == Nodes::Return
+            return eval.node
+          end
+        end
+        
+        
+          
+      end
+    end
+  end
+
+  class Return
+    def initialize(data)
+      @data = data
+    end
+    def eval(scene)
+      self
+    end
+
+    def value(scene)
+      @data.eval(scene)
     end
   end
 
@@ -169,6 +196,10 @@ module Nodes
       #kanske lista
       Nodes::add_variable(@name, @type)
       @type.eval(scene)
+    end
+
+    def get_name()
+      return @name
     end
     
   end
@@ -238,6 +269,19 @@ module Nodes
     
   end
 
+  class Comparison
+    def initialize(a, b, c)
+      @a = a
+      @b = b
+      @c = c
+    end
+    
+    def eval(scene)
+      print(instance_eval("#{@a.eval(scene)} #{@b} #{@c.eval(scene)}"))
+      return instance_eval("#{@a.eval(scene)} #{@b} #{@c.eval(scene)}")
+    end
+  end
+
 
   class Adder
     def initialize(a, b)
@@ -296,6 +340,25 @@ module Nodes
       return @a
     end
     
+  end
+
+  class BoolNode
+    def initialize(a)
+
+      case a
+      when "True"
+        @a = true
+      when "False"
+        @a = false
+      else
+        print("hejsan du gjore lite fel nu hörru")
+      end
+        
+        
+    end
+    def eval(scene)
+      return @a
+    end
   end
 
   class Scene
