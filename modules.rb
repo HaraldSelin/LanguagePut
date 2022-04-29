@@ -104,7 +104,7 @@ module Nodes
   class Function_declaration 
     def initialize(name, args, block)
       @name = name
-      @args = args
+      @args = args[0]
       @block = block
       
     end
@@ -138,6 +138,8 @@ module Nodes
         
         for i in (0..@args.get_len()) do
           Nodes::add_variable(@func_args[i], @args.get_node(i))
+          print("\n\n\n\n")
+          print(@args.get_node(i))
           
         end
         
@@ -160,7 +162,7 @@ module Nodes
 
   class Param
     def initialize(args)
-      @args = args
+      @args = args[0]
     end
 
     def get_len()
@@ -200,7 +202,7 @@ module Nodes
 
           eval_node = a.eval(scene)
           if eval_node.class == Nodes::Return
-            return eval.node
+            return eval_node
           end
         end
         
@@ -224,6 +226,90 @@ module Nodes
     end
   end
 
+  class IfNode
+    def initialize(compare, block, elseblock=nil)
+      @compare = compare
+      @block = block
+      @elseblock = elseblock
+      
+    end
+
+    def eval(scene)
+      if @compare.eval(scene)
+        return @block.eval(scene)
+      elsif @elseblock != nil
+        return @elseblock.eval(scene)
+      end
+    end
+  end
+
+  class If_ElseIfNode
+    def initialize(compare, block, elseifnodes, elseblock=nil)
+      @compare = compare
+      @block = block
+      @elseifnodes = elseifnodes
+      @elseblock = elseblock
+      
+    end
+
+    def eval(scene)
+
+      if @compare.eval(scene)
+        return @block.eval(scene)
+
+      else
+        @elseifnodes.each do |node|
+
+          @temp = node.eval(scene)
+
+          print("Klass: \n")
+          print(@temp.class)
+          print("värde: \n")
+          print(@temp)
+          print("\n")
+          
+
+          if @temp.class == Nodes::Return
+            print("Returnnode värde: ")
+            return @temp
+          else
+            if @temp
+              return 0
+            end
+          end
+        end
+
+        if @elseblock != nil
+          return @elseblock.eval(scene)
+        end
+        
+      end
+      
+    end
+  end
+
+  class ElseIfNode
+    def initialize(compare, block)
+      @compare = compare
+      @block = block
+    end
+
+    def eval(scene)
+      if @compare.eval(scene)
+        @return = @block.eval(scene)
+        if @return.class == Nodes::Return
+          return @return
+
+        else
+          return true
+        end
+      else
+        return false
+      end
+        
+    end
+  end
+  
   class Put
     def initialize(var)
       @var = var
@@ -409,9 +495,9 @@ module Nodes
     def initialize(a)
 
       case a
-      when "True"
+      when "true"
         @a = true
-      when "False"
+      when "false"
         @a = false
       else
         print("hejsan du gjore lite fel nu hörru")

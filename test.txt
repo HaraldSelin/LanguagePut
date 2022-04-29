@@ -1,18 +1,27 @@
-int y = 0
-
-int x = 1
 
 Function func(x) {
 
-shape z = Box(x, x, x)
-
-return z
+if(false) {
+put Box(-1, -1, -1)
+}
+elseif(false) {
+put Box(0,0,0)
+}
+elseif(2 > 1) {
+return Box(x,x,x)
+}
+else {
+put Box(0,0,0)
+}
 
 }
 
-shape k = func(y)
+int x = 2
+
+shape y = func(x)
+
+put y
 
 
-put k
 
 

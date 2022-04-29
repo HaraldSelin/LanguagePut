@@ -29,14 +29,56 @@ class Scene_parser
       end
 
       rule :function_declaration do
-        match("Function", String, "(", :arguments, ")", "{", :block, "}") {|_, name, _, args, _, _, block, _| Nodes::Function_declaration.new(name, args, block)}
+        match("Function", String, "(", :function_declaration_params, ")", "{", :block, "}") {|_, name, _, args, _, _, block, _| Nodes::Function_declaration.new(name, args, block)}
       end
 
       rule :function_call do
-        match(/\w+/, "(", :param, ")") {|name, _, args, _| Nodes::Function_Call.new(name, args)}
+        match(/\w+/, "(", :function_call_params, ")") {|name, _, args, _| Nodes::Function_Call.new(name, args)}
       end
 
-      rule :param do
+
+      rule :if do
+
+        match("if", "(", :comparison, ")", "{", :block, "}", :elseif_multiple, "else", "{", :block, "}") {|_, _, compare, _, _, block, _, nodes, _, _, elseblock, _| Nodes::If_ElseIfNode.new(compare, block, nodes, elseblock)}
+
+        match("if", "(", :comparison, ")", "{", :block, "}", :elseif_multiple) {|_, _, compare, _, _, block, _, nodes| Nodes::If_ElseIfNode.new(compare, block, nodes)}
+
+        match("if", "(", :comparison, ")", "{", :block, "}", "else", "{", :block, "}") {|_, _, compare, _, _, block, _, _, _, elseblock, _| Nodes::IfNode.new(compare, block, elseblock)}
+
+        match("if", "(", :comparison, ")", "{", :block, "}") {|_, _, compare, _, _, block, _| Nodes::IfNode.new(compare, block)}
+
+        
+
+        
+
+        
+        
+        
+      end
+
+      rule :elseif_multiple do
+      match(:elseif_multiple, :elseif) {|a, b| a + [b]}
+      match(:elseif) {|a| [a]}
+    end
+
+      rule :elseif do
+        match("elseif", "(", :comparison, ")", "{",:block, "}"){|_, _, compare, _, _, block, _| Nodes::ElseIfNode.new(compare, block)}
+      end
+
+      
+
+
+      
+      rule :function_declaration_params do
+        match(:function_declaration_params, :words) {|a, b| a + [b]}
+        match(:words) {|m| [m]}
+      end
+
+      rule :words do
+        match(/\w+/) {|m| m}
+      end
+
+      rule :function_call_params do
         match(:arguments) {|m| Nodes::Param.new(m)}
       end
 
@@ -64,6 +106,7 @@ class Scene_parser
 
       rule :statement do
         match(:return) {|m| m}
+        match(:if) {|m| m}
         match(:function_call) {|m| m}
         match(:variable_declaration) {|m| m}
         match(:put){|m| m}
@@ -100,15 +143,15 @@ class Scene_parser
       end
 
       rule :comparison do
+        match(:bool) {|m| m}
         match(:simple_math, :compare, :simple_math) {|a, b, c| Nodes::Comparison.new(a, b, c)}
 
-        match(:bool) {|m| m}
       end
 
 
       rule :bool do
-        match("True") {|m| Nodes::BoolNode.new(m)}
-        match("False") {|m| Nodes::BoolNode.new(m)}
+        match("true") {|m| Nodes::BoolNode.new(m)}
+        match("false") {|m| Nodes::BoolNode.new(m)}
       end
       
       rule :compare do
