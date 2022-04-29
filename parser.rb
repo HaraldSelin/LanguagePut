@@ -48,12 +48,6 @@ class Scene_parser
         match("if", "(", :comparison, ")", "{", :block, "}") {|_, _, compare, _, _, block, _| Nodes::IfNode.new(compare, block)}
 
         
-
-        
-
-        
-        
-        
       end
 
       rule :elseif_multiple do
@@ -65,6 +59,9 @@ class Scene_parser
         match("elseif", "(", :comparison, ")", "{",:block, "}"){|_, _, compare, _, _, block, _| Nodes::ElseIfNode.new(compare, block)}
       end
 
+      rule :while do
+        match("while", "(", :comparison, ")", "{", :block, "}") {|_, _, compare, _, _, block, _| Nodes::WhileNode.new(compare, block)}
+      end
       
 
 
@@ -107,6 +104,7 @@ class Scene_parser
       rule :statement do
         match(:return) {|m| m}
         match(:if) {|m| m}
+        match(:while) {|m| m}
         match(:function_call) {|m| m}
         match(:variable_declaration) {|m| m}
         match(:put){|m| m}

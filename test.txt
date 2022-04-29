@@ -1,27 +1,12 @@
 
-Function func(x) {
 
-if(false) {
-put Box(-1, -1, -1)
-}
-elseif(false) {
-put Box(0,0,0)
-}
-elseif(2 > 1) {
-return Box(x,x,x)
-}
-else {
-put Box(0,0,0)
-}
+
+int x = 0
+
+while(x < 2) {
+
+x = x + 1
 
 }
-
-int x = 2
-
-shape y = func(x)
-
-put y
-
-
 
 

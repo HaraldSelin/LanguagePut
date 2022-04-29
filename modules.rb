@@ -40,11 +40,11 @@ module Nodes
   
 
   def self.get_variable(name)
-    print("get var named: ")
-    print("\n")
-    print(name)
-    print("\n")
-    print(@@variables[1])
+    #print("get var named: ")
+    #print("\n")
+    #print(name)
+    #print("\n")
+    #print(@@variables[1])
     #for level in (@@scope_level).downto(0) do
     @@scope_level.downto(0) do |level|
       if @@variables[level][name]
@@ -138,15 +138,15 @@ module Nodes
         
         for i in (0..@args.get_len()) do
           Nodes::add_variable(@func_args[i], @args.get_node(i))
-          print("\n\n\n\n")
-          print(@args.get_node(i))
+          #print("\n\n\n\n")
+          #print(@args.get_node(i))
           
         end
         
         
         @return = @function.get_block().eval(scene)
       else
-        print("")
+       # print("")
         #skriv ut felmeddelande
       end
 
@@ -262,15 +262,15 @@ module Nodes
 
           @temp = node.eval(scene)
 
-          print("Klass: \n")
-          print(@temp.class)
-          print("värde: \n")
-          print(@temp)
-          print("\n")
+          # print("Klass: \n")
+          # print(@temp.class)
+          # print("värde: \n")
+          # print(@temp)
+          # print("\n")
           
 
           if @temp.class == Nodes::Return
-            print("Returnnode värde: ")
+            # print("Returnnode värde: ")
             return @temp
           else
             if @temp
@@ -309,6 +309,25 @@ module Nodes
         
     end
   end
+
+  class WhileNode
+    def initialize(compare, block)
+      @compare = compare
+      @block = block
+    end
+    def eval(scene)
+
+      while(@compare.eval(scene))
+        @return = @block.eval(scene)
+
+        if @return.class == Nodes::Return
+          return @return
+        end
+      end
+      
+    end
+  end
+
   
   class Put
     def initialize(var)
@@ -426,7 +445,12 @@ module Nodes
     end
     
     def eval(scene)
+      print("\n\n\n\n")
       print(instance_eval("#{@a.eval(scene)} #{@b} #{@c.eval(scene)}"))
+      print(@a.eval(scene))
+      print("\n")
+      print(@c.eval(scene))
+      print("\n\n\n\n")
       return instance_eval("#{@a.eval(scene)} #{@b} #{@c.eval(scene)}")
     end
   end
