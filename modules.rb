@@ -37,18 +37,28 @@ module Nodes
     #print(@@scope_level)
   end
 
+  
+
   def self.get_variable(name)
-    # print("get var named: ")
-    # print("\n")
-    # print(name)
-    # print("\n")
-    for level in (@@scope_level).downto(0) do
-      #print(level)
-      #print("\n")
+    print("get var named: ")
+    print("\n")
+    print(name)
+    print("\n")
+    print(@@variables[1])
+    #for level in (@@scope_level).downto(0) do
+    @@scope_level.downto(0) do |level|
       if @@variables[level][name]
         return @@variables[level][name]
       end
+      
     end
+      #print(level)
+      #print("\n")
+      #if @@variables[level][name]
+        #print(@@variables[level][name].class)
+       # return @@variables[level][name]
+      #end
+    #end
   end
 
   def self.get_variables()
@@ -99,8 +109,8 @@ module Nodes
       
     end
 
-    def get_args_len()
-      return @args.length
+     def get_args()
+      return @args
     end
 
     def get_block()
@@ -122,19 +132,57 @@ module Nodes
     def eval(scene)
       Nodes::increment_scope()
       @function = Nodes::get_function(@name)
+      @func_args = @function.get_args()
 
-      if @args.length == @function.get_args_len()
+      if @args.get_len() == @func_args.length()
+        
+        for i in (0..@args.get_len()) do
+          Nodes::add_variable(@func_args[i], @args.get_node(i))
+          
+        end
+        
+        
         @return = @function.get_block().eval(scene)
       else
         print("")
         #skriv ut felmeddelande
       end
 
+      if(@return.class == Nodes::Return)
+        @return = @return.value(scene)
+      end
+
       Nodes::decrement_scope()
-      return @return.value(scene)
+      return @return
     end
     
   end
+
+  class Param
+    def initialize(args)
+      @args = args
+    end
+
+    def get_len()
+      return @args.length()
+    end
+    
+    def eval(scene)
+      
+      
+    end
+
+    def get_node(index)
+      a = @args[index]
+      if a.class == Nodes::Variable_Call
+        return a.eval_get_node()
+      else
+        return a
+      end
+    end
+  end
+
+
 
   class Block
     def initialize(content)
@@ -142,10 +190,10 @@ module Nodes
     end
     def eval(scene)
       
-      print("Calling block eval \n\n\n\n\n\n")
+     # print("Calling block eval \n\n\n\n\n\n")
       @content.each do |a|
-        print(a.class)
-        print("\n\n")
+       # print(a.class)
+       # print("\n\n")
         if a.class == Nodes::Return
           return a
         else
@@ -171,6 +219,7 @@ module Nodes
     end
 
     def value(scene)
+      
       @data.eval(scene)
     end
   end
@@ -223,6 +272,10 @@ module Nodes
     def initialize(variable_name)
       @variable_name = variable_name
     end
+
+    def get_name()
+      return @variable_name
+    end
     
     def eval(scene)
       Nodes::get_variable(@variable_name).eval(scene)
@@ -231,6 +284,16 @@ module Nodes
       # print("\n")
       # print("\n")
       # print("\n")
+    end
+
+    def eval_get_node()
+      
+      if Nodes::get_variable(@variable_name).class == Nodes::Variable_Call
+        return Nodes::get_variable(@variable_name).eval_get_node()
+        
+      else
+        return Nodes::get_variable(@variable_name)
+      end
     end
   end
   

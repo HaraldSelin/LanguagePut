@@ -32,6 +32,14 @@ class Scene_parser
         match("Function", String, "(", :arguments, ")", "{", :block, "}") {|_, name, _, args, _, _, block, _| Nodes::Function_declaration.new(name, args, block)}
       end
 
+      rule :function_call do
+        match(/\w+/, "(", :param, ")") {|name, _, args, _| Nodes::Function_Call.new(name, args)}
+      end
+
+      rule :param do
+        match(:arguments) {|m| Nodes::Param.new(m)}
+      end
+
       rule :arguments do
         match(:arguments, :argument) {|a, b| a + [b]}
         match(:argument) {|a| [a]}
@@ -39,11 +47,14 @@ class Scene_parser
 
       rule :argument do
         match(:datatypes) {|a| [a]}
-        match(:variables) {|a| [a]}
       end
 
       rule :block do
         match(:statements) {|a| Nodes::Block.new(a)}
+      end
+
+      rule :return do
+        match("return", :datatypes) {|_, data| Nodes::Return.new(data)}
       end
 
       rule :statements do
@@ -57,15 +68,7 @@ class Scene_parser
         match(:variable_declaration) {|m| m}
         match(:put){|m| m}
       end
-
-      rule :return do
-        match("return", :datatypes) {|_, data| Nodes::Return.new(data)}
-      end
-
-      rule :function_call do
-        match(/\w+/, "(", :arguments, ")") {|name, _, args, _| Nodes::Function_Call.new(name, args)}
-      end
-
+      
       rule :put do
         match("put", :shapes) {|_, m| Nodes::Put.new(m)}
         match("put", :variable) {|_, m| Nodes::Put.new(m)}
@@ -142,7 +145,7 @@ class Scene_parser
         
          match("Box", "(", :simple_math, ",", :simple_math, ",", :simple_math, ",", :str, ",", :simple_math, ",", :simple_math, ",", :simple_math, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, color, _, size_x, _, size_y, _, size_z, _| Nodes::Box.new(pos_x, pos_y, pos_z, color, size_x, size_y, size_z)}
          
-         match("Box", "(", :simple_math, ",", :simple_math, ",", :simple_math, ",", :str, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, color, _,| Nodes::Box.new(pos_x, pos_y, pos_z, color, 1, 1, 1)}
+         match("Box", "(", :simple_math, ",", :simple_math, ",", :simple_math, ",", :str, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, color, _,| Nodes::Box.new(pos_x, pos_y, pos_z, color, Nodes::FloatNode.new(1), Nodes::FloatNode.new(1), Nodes::FloatNode.new(1))}
          
          match("Box", "(", :simple_math, ",", :simple_math, ",", :simple_math, ",", :simple_math, ",", :simple_math, ",", :simple_math,  ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, size_x, _, size_y, _, size_z, _| Nodes::Box.new(pos_x, pos_y, pos_z, "white", size_x, size_y, size_z)}
          

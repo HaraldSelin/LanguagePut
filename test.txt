@@ -1,5 +1,6 @@
-int y = 2
-int x = 0.5 * (y - 1)
+int y = 0
+
+int x = 1
 
 Function func(x) {
 
@@ -9,6 +10,9 @@ return z
 
 }
 
-func(x)
+shape k = func(y)
+
+
+put k
 
 
