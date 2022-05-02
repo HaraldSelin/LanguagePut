@@ -610,7 +610,6 @@ module Nodes
       @camera.position.z = 10.0
 
     end
-
     
     def render()
 
@@ -619,15 +618,42 @@ module Nodes
       end
       
       @renderer.window.run do
-        #@box.rotation.x += 0.1
-        #@box.rotation.y += 0.1
-        
+        if @renderer.window.key_down?(GLFW_KEY_W)
+          @camera.translate_z(-0.1)
+        end
+        if @renderer.window.key_down?(GLFW_KEY_S)
+          @camera.translate_z(0.1)
+        end
+        if @renderer.window.key_down?(GLFW_KEY_A)
+          @camera.translate_x(-0.1)
+        end
+        if @renderer.window.key_down?(GLFW_KEY_D)
+          @camera.translate_x(0.1)
+        end
+
+        if @renderer.window.key_down?(GLFW_KEY_SPACE)
+          @camera.translate_y(0.1)
+        end
+
+        if @renderer.window.key_down?(GLFW_KEY_LEFT_CONTROL)
+         @camera.translate_y(-0.1)
+        end
 
         
+        if @renderer.window.key_down?(GLFW_KEY_UP)
+          @camera.rotate_x(0.05)
+        end
+        if @renderer.window.key_down?(GLFW_KEY_DOWN)
+          @camera.rotate_x(-0.05)
+        end
+        if @renderer.window.key_down?(GLFW_KEY_LEFT)
+           @camera.rotate_y(0.05)
+        end
+        if @renderer.window.key_down?(GLFW_KEY_RIGHT)
+          @camera.rotate_y(-0.05)
+        end
         @renderer.render(@mittsuscene, @camera)
       end
     end
   end
-  
 end
-
