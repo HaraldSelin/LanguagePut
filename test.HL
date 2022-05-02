@@ -1,0 +1,19 @@
+
+int x = 0
+
+if(true) {
+
+x = x + 1
+
+if(true) {
+if(true) {
+if(true) {
+if(true) {
+put Box(x, 0, 0)
+ 
+}
+}
+}   
+}
+}
+

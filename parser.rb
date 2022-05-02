@@ -32,10 +32,38 @@ class Scene_parser
         match("Function", String, "(", :function_declaration_params, ")", "{", :block, "}") {|_, name, _, args, _, _, block, _| Nodes::Function_declaration.new(name, args, block)}
       end
 
-      rule :function_call do
-        match(/\w+/, "(", :function_call_params, ")") {|name, _, args, _| Nodes::Function_Call.new(name, args)}
+      rule :function_declaration_params do
+        match(:function_declaration_params, :words) {|a, b| a + [b]}
+        match(:words) {|m| [m]}
+      end
+      rule :words do
+        match(/\w+/) {|m| m}
       end
 
+      rule :block do
+        match(:statements) {|a| Nodes::Block.new(a)}
+      end
+
+
+      rule :statements do
+        match(:statements, :statement) {|a, b| a + [b]}
+        match(:statement) {|a| [a]}
+      end
+
+      rule :statement do
+        match(:return) {|m| m}
+        match(:if) {|m| m}
+        match(:while) {|m| m}
+        match(:function_call) {|m| m}
+        match(:variable_declaration) {|m| m}
+        match(:put){|m| m}
+        match(:rotate){|m| m}
+      end
+
+
+      rule :return do
+        match("return", :datatypes) {|_, data| Nodes::Return.new(data)}
+      end   
 
       rule :if do
 
@@ -63,17 +91,11 @@ class Scene_parser
         match("while", "(", :comparison, ")", "{", :block, "}") {|_, _, compare, _, _, block, _| Nodes::WhileNode.new(compare, block)}
       end
       
-
-
       
-      rule :function_declaration_params do
-        match(:function_declaration_params, :words) {|a, b| a + [b]}
-        match(:words) {|m| [m]}
+      rule :function_call do
+        match(/\w+/, "(", :function_call_params, ")") {|name, _, args, _| Nodes::Function_Call.new(name, args)}
       end
 
-      rule :words do
-        match(/\w+/) {|m| m}
-      end
 
       rule :function_call_params do
         match(:arguments) {|m| Nodes::Param.new(m)}
@@ -88,28 +110,18 @@ class Scene_parser
         match(:datatypes) {|a| [a]}
       end
 
-      rule :block do
-        match(:statements) {|a| Nodes::Block.new(a)}
+      rule :variable_declaration do
+        match(:data_identifier, /\w+/, "=", :datatypes){|identifier, name, _, type| Nodes::Variable.new(name, type, identifier)}
+        match(/\w+/, "=", :datatypes){| name, _, type| Nodes::Variable_Update.new(name, type)}
+        
       end
-
-      rule :return do
-        match("return", :datatypes) {|_, data| Nodes::Return.new(data)}
+      
+      rule :data_identifier do
+        match("shape") {|m| m}
+        match("int") {|m| m}
+        match("bool") {|m| m}
       end
-
-      rule :statements do
-        match(:statements, :statement) {|a, b| a + [b]}
-        match(:statement) {|a| [a]}
-      end
-
-      rule :statement do
-        match(:return) {|m| m}
-        match(:if) {|m| m}
-        match(:while) {|m| m}
-        match(:function_call) {|m| m}
-        match(:variable_declaration) {|m| m}
-        match(:put){|m| m}
-        match(:rotate){|m| m}
-      end
+   
       
       rule :put do
         match("put", :shapes) {|_, m| Nodes::Put.new(m)}
@@ -123,29 +135,45 @@ class Scene_parser
         match(:datatypes, ".", "rotateZ", "(", :simple_math, ")"){|shape, _, _, _, degree, _| Nodes::RotationNode.new(shape, "z", degree)}
       end
       
-      rule :variable_declaration do
-        match(:data_identifier, /\w+/, "=", :datatypes){|identifier, name, _, type| Nodes::Variable.new(name, type, identifier)}
-        match(/\w+/, "=", :datatypes){| name, _, type| Nodes::Variable_Update.new(name, type)}
-        
-      end
-      
-      rule :data_identifier do
-        match("shape") {|m| m}
-        match("int") {|m| m}
-        match("bool") {|m| m}
-      end
-      
       rule :datatypes do
         match(:shapes){|m| m}
         match(:function_call) {|m| m}
         match(:expr) {|m| m}
+      end
 
+       rule :shapes do
+        match(:box){|m| m}
+      end
+
+      rule :box do
         
+         match("Box", "(", :simple_math, ",", :simple_math, ",", :simple_math, ",", :str, ",", :simple_math, ",", :simple_math, ",", :simple_math, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, color, _, size_x, _, size_y, _, size_z, _| Nodes::Box.new(pos_x, pos_y, pos_z, color, size_x, size_y, size_z)}
+         
+         match("Box", "(", :simple_math, ",", :simple_math, ",", :simple_math, ",", :str, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, color, _,| Nodes::Box.new(pos_x, pos_y, pos_z, color, Nodes::FloatNode.new(1), Nodes::FloatNode.new(1), Nodes::FloatNode.new(1))}
+         
+         match("Box", "(", :simple_math, ",", :simple_math, ",", :simple_math, ",", :simple_math, ",", :simple_math, ",", :simple_math,  ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, size_x, _, size_y, _, size_z, _| Nodes::Box.new(pos_x, pos_y, pos_z, "white", size_x, size_y, size_z)}
+         
+         match("Box", "(", :simple_math, ",", :simple_math, ",", :simple_math, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _,| Nodes::Box.new(pos_x, pos_y, pos_z, "white", Nodes::FloatNode.new(1), Nodes::FloatNode.new(1), Nodes::FloatNode.new(1))} 
+      end
+
+      rule :str do
+        match("\"", String, "\"") {|_, m, _| m}
       end
 
       rule :expr do
-        #match(:comparison) {|m| m}
         match(:simple_math) {|m| m}  
+      end
+
+      rule :simple_math do
+        match(:simple_math, "+", :complicated_math) {|a, _, b| Nodes::Adder.new(a, b)}
+        match(:simple_math, "-", :complicated_math) {|a,_,b| Nodes::Subtracter.new(a,b)}
+        match(:complicated_math)
+      end
+
+      rule :complicated_math do
+        match(:complicated_math, "*", :atom) {|a, _, b| Nodes::Multiplier.new(a,b)}
+        match(:complicated_math, "/", :atom) {|a, _, b| Nodes::Divider.new(a,b)}
+        match(:atom)
       end
 
       rule :comparison do
@@ -169,74 +197,32 @@ class Scene_parser
         match(">") {|m| m}
 
       end
-
-      rule :simple_math do
-        match(:simple_math, "+", :complicated_math) {|a, _, b| Nodes::Adder.new(a, b)}
-        match(:simple_math, "-", :complicated_math) {|a,_,b| Nodes::Subtracter.new(a,b)}
-        match(:complicated_math)
-      end
-
-      rule :complicated_math do
-        match(:complicated_math, "*", :atom) {|a, _, b| Nodes::Multiplier.new(a,b)}
-        match(:complicated_math, "/", :atom) {|a, _, b| Nodes::Divider.new(a,b)}
-        match(:atom)
-      end
-
-      rule :variable do
-        match(/\w+/){|m| Nodes::Variable_Call.new(m)}
-      end
-
-      rule :shapes do
-        match(:box){|m| m}
-      end
-
-      rule :box do
-        
-         match("Box", "(", :simple_math, ",", :simple_math, ",", :simple_math, ",", :str, ",", :simple_math, ",", :simple_math, ",", :simple_math, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, color, _, size_x, _, size_y, _, size_z, _| Nodes::Box.new(pos_x, pos_y, pos_z, color, size_x, size_y, size_z)}
-         
-         match("Box", "(", :simple_math, ",", :simple_math, ",", :simple_math, ",", :str, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, color, _,| Nodes::Box.new(pos_x, pos_y, pos_z, color, Nodes::FloatNode.new(1), Nodes::FloatNode.new(1), Nodes::FloatNode.new(1))}
-         
-         match("Box", "(", :simple_math, ",", :simple_math, ",", :simple_math, ",", :simple_math, ",", :simple_math, ",", :simple_math,  ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, size_x, _, size_y, _, size_z, _| Nodes::Box.new(pos_x, pos_y, pos_z, "white", size_x, size_y, size_z)}
-         
-         match("Box", "(", :simple_math, ",", :simple_math, ",", :simple_math, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _,| Nodes::Box.new(pos_x, pos_y, pos_z, "white", Nodes::FloatNode.new(1), Nodes::FloatNode.new(1), Nodes::FloatNode.new(1))} 
-      end
-
-      rule :str do
-        match("\"", String, "\"") {|_, m, _| m}
-      end
-
       
       rule :atom do
-
         match(Float) {|m| Nodes::FloatNode.new(m)}
         match("(", :expr, ")") {|_, m, _| m}
         match(:variable) {|m| m}
       end
-            
-      # rule :shapes do
-      #   match("Box")
-      #   match("Sphere")
-      #   match("Cylinder")
-      #   match("Plane")
-      #   match("Octahedron")
-      # end
+  
+      rule :variable do
+        match(/\w+/){|m| Nodes::Variable_Call.new(m)}
+      end
 
     end
   end
   
-  def done(str)
-    ["quit","exit","bye",""].include?(str.chomp)
-  end
-  
   def start
-    file = File.open("test.txt")
-    text = file.read
 
-    
-    if(file.eof?)
+    if ARGV.length >= 1 
+      file = File.open(ARGV[0])
+      text = file.read
+      if(file.eof?)
       root_node = @Scene_parser.parse text
       s = Nodes::Scene.new()
       puts "#{root_node.eval(s)}"
+    end
+    else
+      puts "Wrong number of arguments"
     end
   end
 end
