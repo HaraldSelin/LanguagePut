@@ -40,12 +40,10 @@ module Nodes
   
 
   def self.get_variable(name)
-    #print("get var named: ")
-    #print("\n")
-    #print(name)
-    #print("\n")
-    #print(@@variables[1])
-    #for level in (@@scope_level).downto(0) do
+    # print("get var named: ")
+    # print("\n")
+    # print(name)
+    # print("\n")
     @@scope_level.downto(0) do |level|
       if @@variables[level][name]
         return @@variables[level][name]
@@ -334,6 +332,7 @@ module Nodes
       @var = var
     end
     def eval(scene)
+      
       @var = @var.eval(scene)
       @var.add_to_scene(scene)
     end
@@ -347,7 +346,6 @@ module Nodes
     end
 
     def eval(scene)
-      #kanske lista
       Nodes::add_variable(@name, @type)
       @type.eval(scene)
     end
@@ -368,7 +366,17 @@ module Nodes
     end
     def eval(scene)
       if Nodes::get_variable(@name)
-        Nodes::add_variable(@name, @type)
+        @value = @type.eval(scene)
+        
+        if @value.class == Float
+          Nodes::add_variable(@name, Nodes::FloatNode.new(@value))
+        elsif @value.class == TrueClass
+          Nodes::add_variable(@name, Nodes::BoolNode.new(@value))
+        elsif @value.class == FalseClass
+          Nodes::add_variable(@name, Nodes::BoolNode.new(@value))
+        else
+          Nodes::add_variable(@name, @type.eval(scene))
+        end
       end
     end
   end
@@ -384,15 +392,9 @@ module Nodes
     
     def eval(scene)
       Nodes::get_variable(@variable_name).eval(scene)
-      #print(Nodes::get_variables().class)
-      # print("\n")
-      # print("\n")
-      # print("\n")
-      # print("\n")
     end
 
-    def eval_get_node()
-      
+    def eval_get_node()  
       if Nodes::get_variable(@variable_name).class == Nodes::Variable_Call
         return Nodes::get_variable(@variable_name).eval_get_node()
         
@@ -401,7 +403,7 @@ module Nodes
       end
     end
   end
-  
+
   class Box
     
     def initialize(pos_x, pos_y, pos_z, color, size_x, size_y, size_z)
@@ -424,19 +426,80 @@ module Nodes
     def eval(scene)
       @box.position.set(@pos_x.eval(scene), @pos_y.eval(scene), @pos_z.eval(scene))
       @box.scale.set(@size_x.eval(scene), @size_y.eval(scene), @size_z.eval(scene))
-      #@box.scale.y = @size_y.eval(scene)
-      #@box.scale.z = @size_z.eval(scene)
-
      self
     end
 
-    def add_to_scene(scene)
-      scene.objects << @box
+    def rotate(x_axis, y_axis, z_axis)
+      @box.rotation.x += x_axis
+      @box.rotation.y += y_axis
+      @box.rotation.z += z_axis
     end
 
+    def rotateX(axis)
+      @box.rotation.x += axis
+    end
     
-  end
+    def rotateY(axis)
+      @box.rotation.y += axis
+      
+    end
+    
+    def rotateZ(axis)
+      @box.rotation.z += axis
+    end
 
+    def print_box(scene)
+      print("\nBox values: ")
+      print(@pos_x.eval(scene))
+      print("\n")
+      print(@pos_y.eval(scene))
+      print("\n")
+      print(@pos_z.eval(scene))
+      print("\n")
+      print(@size_x.eval(scene))
+      print("\n")
+      print(@size_y.eval(scene))
+      print("\n")
+      print(@size_z.eval(scene))
+      print("\n")
+    end
+
+    def add_to_scene(scene)
+       temp =  Mittsu::Mesh.new(
+        Mittsu::BoxGeometry.new(1, 1, 1),
+        Mittsu::MeshBasicMaterial.new(color: Nodes::get_color(@color))
+       )
+       temp.position.set(@pos_x.eval(scene), @pos_y.eval(scene), @pos_z.eval(scene))
+       temp.scale.set(@size_x.eval(scene), @size_y.eval(scene), @size_z.eval(scene))
+       temp.rotation.x = @box.rotation.x
+       temp.rotation.y = @box.rotation.y
+       temp.rotation.z = @box.rotation.z
+       scene.objects << temp
+    end
+  end
+  
+  class RotationNode
+    def initialize(shape, axis, x_rotation, y_rotation = nil, z_rotation = nil)
+      @shape = shape
+      @axis = axis
+      @x_rotation = x_rotation
+      @y_rotation = y_rotation
+      @z_rotation = z_rotation
+    end
+    
+    def eval(scene)
+      if @axis == "all"
+        @shape.eval(scene).rotate(@x_rotation.eval(scene), @y_rotation.eval(scene), @z_rotation.eval(scene))
+      elsif  @axis == "x"
+        @shape.eval(scene).rotateX(@x_rotation.eval(scene))
+      elsif  @axis == "y"
+        @shape.eval(scene).rotateY(@x_rotation.eval(scene))
+      elsif   @axis == "z"
+        @shape.eval(scene).rotateZ(@x_rotation.eval(scene))
+      end
+    end
+  end
+  
   class Comparison
     def initialize(a, b, c)
       @a = a
@@ -445,12 +508,6 @@ module Nodes
     end
     
     def eval(scene)
-      print("\n\n\n\n")
-      print(instance_eval("#{@a.eval(scene)} #{@b} #{@c.eval(scene)}"))
-      print(@a.eval(scene))
-      print("\n")
-      print(@c.eval(scene))
-      print("\n\n\n\n")
       return instance_eval("#{@a.eval(scene)} #{@b} #{@c.eval(scene)}")
     end
   end
@@ -550,7 +607,7 @@ module Nodes
       @mittsuscene = Mittsu::Scene.new
 
       @camera = Mittsu::PerspectiveCamera.new(75.0, @ASPECT, 0.1, 1000.0)
-      @camera.position.z = 5.0
+      @camera.position.z = 10.0
 
     end
 

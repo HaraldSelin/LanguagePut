@@ -1,12 +1,15 @@
 
 
 
-int x = 0
+int x = -5
 
-while(x < 2) {
-
+while(x < 1) {
 x = x + 1
+put Box(x + 1, x + 1, x + 1)
 
 }
 
-
+shape s = Box(-3, 3, 0)
+s.rotate(1, 2, 3)
+s.rotateY(3)
+put s

@@ -108,11 +108,19 @@ class Scene_parser
         match(:function_call) {|m| m}
         match(:variable_declaration) {|m| m}
         match(:put){|m| m}
+        match(:rotate){|m| m}
       end
       
       rule :put do
         match("put", :shapes) {|_, m| Nodes::Put.new(m)}
         match("put", :variable) {|_, m| Nodes::Put.new(m)}
+      end
+
+      rule :rotate do
+        match(:datatypes, ".", "rotate", "(", :simple_math, ",", :simple_math, ",",:simple_math,")"){|shape, _, _, _, x_axis, _, y_axis, _, z_axis, _|  Nodes::RotationNode.new(shape, "all", x_axis, y_axis, z_axis)}
+        match(:datatypes, ".", "rotateX", "(", :simple_math, ")"){|shape, _, _, _, degree, _| Nodes::RotationNode.new(shape, "x", degree)}
+        match(:datatypes, ".", "rotateY", "(", :simple_math, ")"){|shape, _, _, _, degree, _| Nodes::RotationNode.new(shape, "y", degree)}
+        match(:datatypes, ".", "rotateZ", "(", :simple_math, ")"){|shape, _, _, _, degree, _| Nodes::RotationNode.new(shape, "z", degree)}
       end
       
       rule :variable_declaration do
@@ -204,19 +212,7 @@ class Scene_parser
         match("(", :expr, ")") {|_, m, _| m}
         match(:variable) {|m| m}
       end
-       
-
-      # rule :statements do
-      #   match(:var_dek)
-      #   match(:funk_dek)
-      #   match(:if)
-      #   match(:for)
-      #   match(:function)
-      # end
             
-    
-     
-
       # rule :shapes do
       #   match("Box")
       #   match("Sphere")
