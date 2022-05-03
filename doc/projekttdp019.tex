@@ -1,0 +1,221 @@
+\documentclass{projekttdp019}
+\usepackage[utf8]{inputenc}
+\usepackage{syntax}
+
+
+
+\newcommand{\version}{Version 1.0}
+\author{Harald Selin, \url{harse180@student.liu.se}\\
+  Linus Carlqvist, \url{linca324@student.liu.se}}
+\title{Put}
+\date{2022-05-03}
+\rhead{Harald Selin\\
+Linus Carlqvist}
+
+
+
+\begin{document}
+\projectpage
+
+\section*{Sammanfattning}
+Syftet med projektet var att skapa ett programmeringsspråk utifrån riktlinjerna i kursen TDP019 Projekt: Datorspråk.
+
+Språket kallat 'Put' tar beskrivningar från användaren och genererar en 3D miljö. Put är skapat för att ge möjlighet till att uttrycka sin artistiska samtidigt som sin programmerar sida. Språket kombinerar egenskaper från flera olika programmeringsspråk, som t.ex. dynamisk scope hantering från Python och statisk typning från C++. Put använder sig av ett grafiskt bibliotek kallat ``mittsu". Mittsu använder sig av OpenGL samt är baserat på THREE.js. Mittsu hanterar all grafisk rendering Put.
+
+Put använder sig även av rdparse för att omvandla Put-källkod till Ruby-kod. Rdparse ansvarar också för att skapa tokens som används för att identifiera nyckelord i koden.
+
+\newpage
+
+\tableofcontents
+
+\newpage
+
+\section{Användarhanledning}
+Text för 2.
+
+\subsection{Installation}
+Text för 2.1.
+
+\subsection{Konstruktioner}
+Put innehåller villkorssatser, tilldelning- och omtilldelningssatser, repetitionssatser, datatyper, operatorer och funktioner.
+
+\subsection{Datatyper}
+De simpla datatyperna i Put är Bool och Float. Språket innehåller även komplexa datatypen ``Shape".
+
+Shape är en komplex datatyp som representerar ett 3D objekt i biblioteket mittsu. Dessa datatyper måste defineras med parametrar vid deklaration samt så finns hjälpfunktioner så som ``rotate" vilket roterar objektet i rymden.
+
+\setlength{\grammarparsep}{20pt plus 1pt minus 1pt} % increase separation between rules
+\setlength{\grammarindent}{12em} % increase separation between LHS/RHS
+
+\section{BNF}
+
+\paragraph{Här börjar vår BNF}
+\begin{grammar}
+<program> ::= <instructions>
+\end{grammar}
+
+\begin{grammar}
+<instructions> ::= <instructions> <instruction>
+\alt <instruction>
+\end{grammar}
+
+\begin{grammar}
+<instruction> ::= <function_declaration>
+\alt <statements>
+\end{grammar}
+
+\begin{grammar}
+<function_declaration> ::= ''Function'' <String> ''('' <function_declaration_params> '')'' ''\{'' <block> ''\}''
+\end{grammar}
+
+\begin{grammar}
+<function_declaration_params> ::= <function_declaration_params> <words>
+\end{grammar}
+
+\begin{grammar}
+<words> ::= /\textbackslash w+/
+\end{grammar}
+
+\begin{grammar}
+<block> ::= <statements> 
+\end{grammar}
+
+\begin{grammar}
+<statements> ::= <statements> <statement>
+\alt <statement>
+\end{grammar}
+
+\begin{grammar}
+<statement> ::= <return>
+\alt <if>
+\alt <while>
+\alt <function_call>
+\alt <variable_declaration>
+\alt <put>
+\alt <rotate>
+\end{grammar}
+
+\begin{grammar}
+<return> ::= ''return'' <datatypes>
+\end{grammar}
+
+\begin{grammar}
+<if> ::= ''if'' ''('' <comparison> '')'' ''\{'' <block> ''\}'' <elseif_multiple> ''else'' ''\{'' <block> ''\}''
+\alt ''if'' ''('' <comparison> '')'' ''\{'' <block> ''\}'' <elseif_multiple>
+\alt ''if'' ''('' <comparison> '')'' ''\{'' <block> ''\}'' ''else'' ''\{'' <block> ''\}''
+\alt ''if'' ''('' <comparison> '')'' ''\{'' <block> ''\}'' 
+\end{grammar}
+
+\begin{grammar}
+<elseif_multiple> ::= <elseif_multiple> <else_if>
+\alt <else_if>
+\end{grammar}
+
+\begin{grammar}
+<else_if> ::= ''elseif'' ''('' <comparison> '')'' ''\{'' <block> ''\}'' 
+\end{grammar}
+
+\begin{grammar}
+<while> ::= ''while'' ''('' <comparison> '')'' ''\{'' <block> ''\}''
+\end{grammar}
+
+\begin{grammar}
+<function_call> ::= <arguments>
+\end{grammar}
+
+\begin{grammar}
+<arguments> ::= <arguments> <argument>
+\alt <argument>
+\end{grammar}
+
+\begin{grammar}
+<arguments> ::= <datatypes>
+\end{grammar}
+
+\begin{grammar}
+<variable_declaration> ::= <data_identifier> /\textbackslash w+/ ''='' <datatypes>
+\end{grammar}
+
+\begin{grammar}
+<data_identifier> ::= ''shape''
+\alt ''int''
+\alt ''bool''
+\end{grammar}
+
+\begin{grammar}
+<put> ::= ''put'' <shapes>
+\alt ''put'' <variable>
+\end{grammar}
+
+\begin{grammar}
+<rotate> ::= <datatypes> ''.'' ''rotate'' ''('' <simple_math> '','' <simple_math> '','' <simple_math> '')''
+\alt <datatypes> ''.'' ''rotateX'' ''('' <simple_math>'')''
+\alt <datatypes> ''.'' ''rotateY'' ''('' <simple_math>'')''
+\alt <datatypes> ''.'' ''rotateZ'' ''('' <simple_math>'')''
+\end{grammar}
+
+\begin{grammar}
+<datatypes> ::= <shapes>
+\alt <function_call>
+\alt <expr>
+\end{grammar}
+
+\begin{grammar}
+<shapes> ::= <box>
+\end{grammar}
+
+\begin{grammar}
+<box> ::= ''Box'' ''('' <simple_math> '','' <simple_math> '','' <simple_math> '','' <str> '','' <simple_math> '','' <simple_math> '','' <simple_math> '')''
+\alt ''Box'' ''('' <simple_math> '','' <simple_math> '','' <simple_math> '','' <str> '')''
+\alt ''Box'' ''('' <simple_math> '','' <simple_math> '','' <simple_math> '','' <simple_math> '','' <simple_math> '','' <simple_math> '')''
+\alt ''Box'' ''('' <simple_math> '','' <simple_math> '','' <simple_math> '')''
+\end{grammar}
+
+\begin{grammar}
+<str> ::= ''''' <String> ''''''
+\end{grammar}
+
+\begin{grammar}
+<expr> ::= <simple_math>
+\end{grammar}
+
+\begin{grammar}
+<simple_math> ::= <simple_math> ''+'' <complicated_math>
+\alt <simple_math> ''-'' <complicated_math>
+\end{grammar}
+
+\begin{grammar}
+<complicated_math> ::=  <complicated_math> ''*'' <atom>
+\alt <complicated_math> ''/'' <atom>
+\end{grammar}
+
+\begin{grammar}
+<atom> ::= <Float> 
+\alt ''('' <expr> '')''
+\alt <vatiable>
+\end{grammar}
+
+\begin{grammar}
+<variable> ::= /\textbackslash w+/
+\end{grammar}
+
+\begin{grammar}
+<comparison> ::= <bool>
+\alt <simple_math> <compare> <simple_math>
+\end{grammar}
+
+\begin{grammar}
+<bool> ::= ''true''
+\alt ''false''
+\end{grammar}
+
+\begin{grammar}
+<compare> ::= ''==''
+\alt ''!=''
+\alt ''\textless=''
+\alt ''\textgreater=''
+\alt ''\textless''
+\alt ''\textgreater''
+\end{grammar}
+
+\end{document}
