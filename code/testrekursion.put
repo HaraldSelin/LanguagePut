@@ -1,0 +1,19 @@
+Function func(y) {
+
+if(y < 2)
+{
+return y
+}
+else
+{
+y = func(2)
+}
+	
+
+}
+
+
+int y = 0
+int x = func(y)
+
+put Box(x, x, x)

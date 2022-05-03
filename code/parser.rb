@@ -189,10 +189,10 @@ class Scene_parser
       end
       
       rule :compare do
-        match("==") {|m| m}
-        match("!=") {|m| m}
-        match(">=") {|m| m}
-        match("<=") {|m| m}
+        match("=", "=") {|m, n| m + n}
+        match("!", "=") {|m, n| m + n}
+        match(">", "=") {|m, n| m + n}
+        match("<", "=") {|m, n| m + n}
         match("<") {|m| m}
         match(">") {|m| m}
 

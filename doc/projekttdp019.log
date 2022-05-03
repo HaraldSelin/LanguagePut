@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.14159265-2.6-0.999991 (TeX Live 2019/Debian) (preloaded format=xelatex 2021.9.7)  3 MAY 2022 11:49
+This is XeTeX, Version 3.14159265-2.6-0.999991 (TeX Live 2019/Debian) (preloaded format=xelatex 2021.9.7)  3 MAY 2022 14:37
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -767,21 +767,21 @@ File: se-ascii-print.def 2019/11/29 v1.12 stringenc: Printable ASCII characters
 \tf@toc=\write5
 \openout5 = `projekttdp019.toc'.
 
- [2] [3]
-Overfull \hbox (3.6262pt too wide) in paragraph at lines 168--172
+ [2] [3] [4]
+Overfull \hbox (3.6262pt too wide) in paragraph at lines 218--222
 []\TU/lmr/m/n/10 ”Box” ”(” [] ”,” [] ”,” [] ”,” []
  []
 
-[4] 
+[5] 
 AED: lastpage setting LastPage
-[5]
-Package atveryend Info: Empty hook `BeforeClearDocument' on input line 221.
-Package atveryend Info: Empty hook `AfterLastShipout' on input line 221.
+[6]
+Package atveryend Info: Empty hook `BeforeClearDocument' on input line 271.
+Package atveryend Info: Empty hook `AfterLastShipout' on input line 271.
  (./projekttdp019.aux)
-Package atveryend Info: Empty hook `AtVeryEndDocument' on input line 221.
-Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 221.
+Package atveryend Info: Empty hook `AtVeryEndDocument' on input line 271.
+Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 271.
 Package rerunfilecheck Info: File `projekttdp019.out' has not changed.
-(rerunfilecheck)             Checksum: 9329ED50A7D34E17AD6B7A14F90A0137;274.
+(rerunfilecheck)             Checksum: 22BDDB63ED2FD91E0EB9F1249F146275;839.
 
 
 LaTeX Font Warning: Size substitutions with differences
@@ -790,15 +790,15 @@ LaTeX Font Warning: Size substitutions with differences
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
-Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 221.
+Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 271.
  ) 
 Here is how much of TeX's memory you used:
- 23080 strings out of 479819
- 461123 string characters out of 5895847
- 775600 words of memory out of 5000000
- 39814 multiletter control sequences out of 15000+600000
+ 23081 strings out of 479819
+ 461139 string characters out of 5895847
+ 776208 words of memory out of 5000000
+ 39815 multiletter control sequences out of 15000+600000
  534329 words of font info for 39 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 68i,11n,64p,975b,640s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 68i,12n,64p,975b,640s stack positions out of 5000i,500n,10000p,200000b,80000s
 
-Output written on projekttdp019.xdv (6 pages, 56968 bytes).
+Output written on projekttdp019.xdv (7 pages, 94732 bytes).

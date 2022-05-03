@@ -1,5 +1,12 @@
 \BOOKMARK [1][-]{section.1}{Användarhanledning}{}% 1
 \BOOKMARK [2][-]{subsection.1.1}{Installation}{section.1}% 2
 \BOOKMARK [2][-]{subsection.1.2}{Konstruktioner}{section.1}% 3
-\BOOKMARK [2][-]{subsection.1.3}{Datatyper}{section.1}% 4
-\BOOKMARK [1][-]{section.2}{BNF}{}% 5
+\BOOKMARK [3][-]{subsubsection.1.2.1}{Datatyper}{subsection.1.2}% 4
+\BOOKMARK [3][-]{subsubsection.1.2.2}{Språkstruktur}{subsection.1.2}% 5
+\BOOKMARK [3][-]{subsubsection.1.2.3}{Variabeldeklaration\040och\040tilldelning}{subsection.1.2}% 6
+\BOOKMARK [3][-]{subsubsection.1.2.4}{Operatorer}{subsection.1.2}% 7
+\BOOKMARK [3][-]{subsubsection.1.2.5}{Villkorsatser}{subsection.1.2}% 8
+\BOOKMARK [3][-]{subsubsection.1.2.6}{Repititionssats}{subsection.1.2}% 9
+\BOOKMARK [3][-]{subsubsection.1.2.7}{Funktioner\040och\040Retursatser}{subsection.1.2}% 10
+\BOOKMARK [3][-]{subsubsection.1.2.8}{Scopehantering}{subsection.1.2}% 11
+\BOOKMARK [1][-]{section.2}{BNF}{}% 12
