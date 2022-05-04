@@ -519,6 +519,29 @@ module Nodes
     
   end
 
+  class NegaBool
+    def initialize(a)
+      @a = a
+    end
+
+    def eval(scene)
+       return (not @a.eval(scene))
+    end
+  end
+
+  class BoolChain
+    def initialize(a, b, c)
+      @a = a
+      @b = b
+      @c = c
+    end
+
+    def eval(scene)
+      return instance_eval("#{@a.eval(scene)} #{@b} #{@c.eval(scene)}")
+    end
+  end
+  
+  
   class BoolNode
     def initialize(a)
 

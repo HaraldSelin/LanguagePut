@@ -70,13 +70,13 @@ class Scene_parser
 
       rule :if do
 
-        match("if", "(", :comparison, ")", "{", :block, "}", :elseif_multiple, "else", "{", :block, "}") {|_, _, compare, _, _, block, _, nodes, _, _, elseblock, _| Nodes::If_ElseIfNode.new(compare, block, nodes, elseblock)}
+        match("if", "(", :bool_chain, ")", "{", :block, "}", :elseif_multiple, "else", "{", :block, "}") {|_, _, compare, _, _, block, _, nodes, _, _, elseblock, _| Nodes::If_ElseIfNode.new(compare, block, nodes, elseblock)}
 
-        match("if", "(", :comparison, ")", "{", :block, "}", :elseif_multiple) {|_, _, compare, _, _, block, _, nodes| Nodes::If_ElseIfNode.new(compare, block, nodes)}
+        match("if", "(", :bool_chain, ")", "{", :block, "}", :elseif_multiple) {|_, _, compare, _, _, block, _, nodes| Nodes::If_ElseIfNode.new(compare, block, nodes)}
 
-        match("if", "(", :comparison, ")", "{", :block, "}", "else", "{", :block, "}") {|_, _, compare, _, _, block, _, _, _, elseblock, _| Nodes::IfNode.new(compare, block, elseblock)}
+        match("if", "(", :bool_chain, ")", "{", :block, "}", "else", "{", :block, "}") {|_, _, compare, _, _, block, _, _, _, elseblock, _| Nodes::IfNode.new(compare, block, elseblock)}
 
-        match("if", "(", :comparison, ")", "{", :block, "}") {|_, _, compare, _, _, block, _| Nodes::IfNode.new(compare, block)}
+        match("if", "(", :bool_chain, ")", "{", :block, "}") {|_, _, compare, _, _, block, _| Nodes::IfNode.new(compare, block)}
 
         
       end
@@ -87,7 +87,7 @@ class Scene_parser
     end
 
       rule :elseif do
-        match("elseif", "(", :comparison, ")", "{",:block, "}"){|_, _, compare, _, _, block, _| Nodes::ElseIfNode.new(compare, block)}
+        match("elseif", "(", :bool_chain, ")", "{",:block, "}"){|_, _, compare, _, _, block, _| Nodes::ElseIfNode.new(compare, block)}
       end
 
       rule :while do
@@ -182,11 +182,17 @@ class Scene_parser
       end
 
       rule :comparison do
+        match("!", :comparison){|_, a| Nodes::NegaBool.new(a)}
         match(:bool) {|m| m}
         match(:simple_math, :compare, :simple_math) {|a, b, c| Nodes::Comparison.new(a, b, c)}
 
       end
 
+      rule :bool_chain do
+        match(:bool_chain, :bool_compare, :comparison){|a, b, c| Nodes::BoolChain.new(a, b, c)}
+        match(:comparison)
+      end
+      
 
       rule :bool do
         match("true") {|m| Nodes::BoolNode.new(m)}
@@ -202,9 +208,10 @@ class Scene_parser
         match(">") {|m| m}
       end
 
-      # rule :bool_compare do
-      #   match("&", "&")
-      # end
+      rule :bool_compare do
+        match("&", "&") {|m, n| m + n}
+        match("|", "|") {|m, n| m + n}
+      end
       
       rule :atom do
         match(Float) {|m| Nodes::FloatNode.new(m)}
@@ -244,7 +251,5 @@ class Scene_parser
 end
 
 s = Scene_parser.new
-s.log
+#s.log
 s.start
-
-
