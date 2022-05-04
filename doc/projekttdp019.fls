@@ -251,6 +251,7 @@ INPUT rubyversion.png
 INPUT newfile.png
 INPUT firstline.png
 INPUT execute.png
+INPUT executedenvironment.png
 INPUT projekttdp019.aux
 INPUT ./projekttdp019.out
 INPUT ./projekttdp019.out
