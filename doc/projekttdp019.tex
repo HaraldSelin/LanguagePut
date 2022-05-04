@@ -1,6 +1,7 @@
 \documentclass{projekttdp019}
 \usepackage[utf8]{inputenc}
 \usepackage{syntax}
+\usepackage{graphicx}
 
 
 
@@ -31,10 +32,59 @@ Put använder sig även av rdparse för att omvandla Put-källkod till Ruby-kod.
 \newpage
 
 \section{Användarhanledning}
-Text för 2.
+
+\subsection{Krav}
+
+En Ruby version på minst 2.7.0 krävs för att köra Put.
+
+\begin{figure} [h]
+  \includegraphics[scale=0.8]{rubyversion}
+  \caption{Kontrollera Ruby version}
+\end{figure}
+Om ingen Ruby version kommer upp så installeras Ruby genom att skriva ``sudo apt install ruby-full''. Det krävs även en textredigerare för att programmera i Put, Emacs rekommenderas.
 
 \subsection{Installation}
-Text för 2.1.
+
+Första steget är att ladda ned hela Put och packa upp det i en lämplig mapp. Sedan ställ dig i mappen med Put i och skriv:
+
+\textbf{sudo apt-get install libglfw3}
+
+Invänta att GLWF3 laddas ned (GLWF3 är det grafiska hjälpmedlet Mittsu använder sig av) Efter nedladdningen är färdig så skriv:
+
+\textbf{sudo gem install mittsu}
+
+
+\subsection{Första programmet}
+
+\subsubsection{Skapa filen}
+När allting är installerat och redo kan det första programmet skrivas.
+
+Första steget är skapa en fil med filändelsen ``.put'' i mappen där allting är installerat.
+
+
+\begin{figure} [h]
+  \includegraphics[scale=0.8]{newfile}
+  \caption{Skapa en .put fil}
+\end{figure}
+
+Sedan skriv:
+
+\begin{figure} [h]
+  \includegraphics[scale=0.5]{firstline}
+  \caption{Skriv ut en box}
+\end{figure}
+
+Detta kommer att skriva ut en box på koordinaterna (0, 0, 0) med standardfärgen (Vit) och standardstorleken (1, 1, 1)
+
+\newpage
+
+\subsubsection{Exekvera programmet}
+För att köra en Put fil så skrivs ``ruby parser.rb <filnamn>'' i en terminal stående i mappen där språket ligger. Se figur 4.
+
+\begin{figure} [h]
+  \includegraphics[scale=0.7]{execute}
+  \caption{Exekvera programmet}
+\end{figure}
 
 \subsection{Konstruktioner}
 Put innehåller villkorssatser, tilldelning- och omtilldelningssatser, repetitionssatser, datatyper, operatorer och funktioner.

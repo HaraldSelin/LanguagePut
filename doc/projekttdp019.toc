@@ -1,14 +1,18 @@
 \babel@toc {swedish}{}
 \contentsline {section}{\numberline {1}Användarhanledning}{3}{section.1}%
-\contentsline {subsection}{\numberline {1.1}Installation}{3}{subsection.1.1}%
-\contentsline {subsection}{\numberline {1.2}Konstruktioner}{3}{subsection.1.2}%
-\contentsline {subsubsection}{\numberline {1.2.1}Datatyper}{3}{subsubsection.1.2.1}%
-\contentsline {subsubsection}{\numberline {1.2.2}Språkstruktur}{3}{subsubsection.1.2.2}%
-\contentsline {subsubsection}{\numberline {1.2.3}Variabeldeklaration och tilldelning}{3}{subsubsection.1.2.3}%
-\contentsline {subsubsection}{\numberline {1.2.4}Operatorer}{3}{subsubsection.1.2.4}%
-\contentsline {subsubsection}{\numberline {1.2.5}Villkorsatser}{3}{subsubsection.1.2.5}%
-\contentsline {subsubsection}{\numberline {1.2.6}Repititionssats}{4}{subsubsection.1.2.6}%
-\contentsline {subsubsection}{\numberline {1.2.7}Funktioner och Retursatser}{4}{subsubsection.1.2.7}%
-\contentsline {subsubsection}{\numberline {1.2.8}Scopehantering}{4}{subsubsection.1.2.8}%
-\contentsline {section}{\numberline {2}BNF}{4}{section.2}%
-\contentsline {paragraph}{Här börjar vår BNF}{4}{section*.3}%
+\contentsline {subsection}{\numberline {1.1}Krav}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Installation}{3}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Första programmet}{3}{subsection.1.3}%
+\contentsline {subsubsection}{\numberline {1.3.1}Skapa filen}{3}{subsubsection.1.3.1}%
+\contentsline {subsubsection}{\numberline {1.3.2}Exekvera programmet}{4}{subsubsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.4}Konstruktioner}{4}{subsection.1.4}%
+\contentsline {subsubsection}{\numberline {1.4.1}Datatyper}{4}{subsubsection.1.4.1}%
+\contentsline {subsubsection}{\numberline {1.4.2}Språkstruktur}{4}{subsubsection.1.4.2}%
+\contentsline {subsubsection}{\numberline {1.4.3}Variabeldeklaration och tilldelning}{4}{subsubsection.1.4.3}%
+\contentsline {subsubsection}{\numberline {1.4.4}Operatorer}{4}{subsubsection.1.4.4}%
+\contentsline {subsubsection}{\numberline {1.4.5}Villkorsatser}{4}{subsubsection.1.4.5}%
+\contentsline {subsubsection}{\numberline {1.4.6}Repititionssats}{5}{subsubsection.1.4.6}%
+\contentsline {subsubsection}{\numberline {1.4.7}Funktioner och Retursatser}{5}{subsubsection.1.4.7}%
+\contentsline {subsubsection}{\numberline {1.4.8}Scopehantering}{5}{subsubsection.1.4.8}%
+\contentsline {section}{\numberline {2}BNF}{5}{section.2}%
+\contentsline {paragraph}{Här börjar vår BNF}{5}{section*.3}%
