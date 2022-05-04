@@ -1,6 +1,6 @@
 Function func(y) {
 
-if(y < 2)
+if(y >= 2)
 {
 return y
 }

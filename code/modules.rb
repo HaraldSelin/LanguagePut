@@ -30,38 +30,17 @@ module Nodes
 
   def self.add_variable(name, object)
     @@variables[@@scope_level][name] = object
-    # print("add var named: ")
-    # print("\n")
-    # print(name)
-    # print("\n")
-    #print(@@scope_level)
   end
 
   
 
   def self.get_variable(name)
-    # print("get var named: ")
-    # print("\n")
-    # print(name)
-    # print("\n")
     @@scope_level.downto(0) do |level|
       if @@variables[level][name]
         return @@variables[level][name]
       end
       
     end
-      #print(level)
-      #print("\n")
-      #if @@variables[level][name]
-        #print(@@variables[level][name].class)
-       # return @@variables[level][name]
-      #end
-    #end
-  end
-
-  def self.get_variables()
-    #For debugging
-    return @@variables
   end
 
   
@@ -100,9 +79,11 @@ module Nodes
   end
 
   class Function_declaration 
-    def initialize(name, args, block)
+    def initialize(name, block, args=nil)
       @name = name
-      @args = args[0]
+      if args != nil
+        @args = args[0]
+      end
       @block = block
       
     end
@@ -122,7 +103,7 @@ module Nodes
   end
 
   class Function_Call
-    def initialize(name, args)
+    def initialize(name, args=nil)
       @name = name
       @args = args
     end
@@ -132,20 +113,19 @@ module Nodes
       @function = Nodes::get_function(@name)
       @func_args = @function.get_args()
 
-      if @args.get_len() == @func_args.length()
+      if @args != nil && @func_args != nil
+        if @args.get_len() == @func_args.length()
         
-        for i in (0..@args.get_len()) do
-          Nodes::add_variable(@func_args[i], @args.get_node(i))
-          #print("\n\n\n\n")
-          #print(@args.get_node(i))
-          
+          for i in (0..@args.get_len()) do
+            Nodes::add_variable(@func_args[i], @args.get_node(i))
+          end
+        
+        
+          @return = @function.get_block().eval(scene)
+        else
         end
-        
-        
-        @return = @function.get_block().eval(scene)
       else
-       # print("")
-        #skriv ut felmeddelande
+        @return = @function.get_block().eval(scene)
       end
 
       if(@return.class == Nodes::Return)
@@ -260,15 +240,7 @@ module Nodes
 
           @temp = node.eval(scene)
 
-          # print("Klass: \n")
-          # print(@temp.class)
-          # print("värde: \n")
-          # print(@temp)
-          # print("\n")
-          
-
           if @temp.class == Nodes::Return
-            # print("Returnnode värde: ")
             return @temp
           else
             if @temp
@@ -448,22 +420,6 @@ module Nodes
       @box.rotation.z += axis
     end
 
-    def print_box(scene)
-      print("\nBox values: ")
-      print(@pos_x.eval(scene))
-      print("\n")
-      print(@pos_y.eval(scene))
-      print("\n")
-      print(@pos_z.eval(scene))
-      print("\n")
-      print(@size_x.eval(scene))
-      print("\n")
-      print(@size_y.eval(scene))
-      print("\n")
-      print(@size_z.eval(scene))
-      print("\n")
-    end
-
     def add_to_scene(scene)
       scene.objects << @box.clone
     end
@@ -587,13 +543,12 @@ module Nodes
     attr_accessor :objects, :mittsuscene, :camera, :renderer
     def initialize()
       @datatypes = []
-      @id_counter = 0
       @objects = []
       @SCREEN_WIDTH = 800
       @SCREEN_HEIGHT = 600
       @ASPECT = @SCREEN_WIDTH.to_f / @SCREEN_HEIGHT.to_f
 
-      @renderer = Mittsu::OpenGLRenderer.new width: @SCREEN_WIDTH, height: @SCREEN_HEIGHT, title: 'Hello, World!'
+      @renderer = Mittsu::OpenGLRenderer.new width: @SCREEN_WIDTH, height: @SCREEN_HEIGHT, title: 'PUT'
 
       @mittsuscene = Mittsu::Scene.new
 

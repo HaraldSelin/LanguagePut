@@ -1,15 +1,16 @@
 
 
-Function func(y) {
+Function func(o) {
 
 
 
-shape x = Box(y, y, y, "green", 1, 1, 1)
+shape x = Box(o, o, o, "green", 1, 1, 1)
 
 
 put x
+
 }
 
-int y = 1
 
-func(y)
+func(3)
+

@@ -29,7 +29,10 @@ class Scene_parser
       end
 
       rule :function_declaration do
-        match("Function", String, "(", :function_declaration_params, ")", "{", :block, "}") {|_, name, _, args, _, _, block, _| Nodes::Function_declaration.new(name, args, block)}
+        match("Function", String, "(", ")", "{", :block, "}") {|_, name, _, _, _, block, _| Nodes::Function_declaration.new(name, block)}
+
+        match("Function", String, "(", :function_declaration_params, ")", "{", :block, "}") {|_, name, _, args, _, _, block, _| Nodes::Function_declaration.new(name, block, args)}
+        
       end
 
       rule :function_declaration_params do
@@ -54,8 +57,8 @@ class Scene_parser
         match(:return) {|m| m}
         match(:if) {|m| m}
         match(:while) {|m| m}
-        match(:function_call) {|m| m}
         match(:variable_declaration) {|m| m}
+        match(:function_call) {|m| m}
         match(:put){|m| m}
         match(:rotate){|m| m}
       end
@@ -93,7 +96,9 @@ class Scene_parser
       
       
       rule :function_call do
+        match(/\w+/, "(", ")") {|name, _, _| Nodes::Function_Call.new(name)}
         match(/\w+/, "(", :function_call_params, ")") {|name, _, args, _| Nodes::Function_Call.new(name, args)}
+
       end
 
 
@@ -195,8 +200,11 @@ class Scene_parser
         match("<", "=") {|m, n| m + n}
         match("<") {|m| m}
         match(">") {|m| m}
-
       end
+
+      # rule :bool_compare do
+      #   match("&", "&")
+      # end
       
       rule :atom do
         match(Float) {|m| Nodes::FloatNode.new(m)}
@@ -225,7 +233,18 @@ class Scene_parser
       puts "Wrong number of arguments"
     end
   end
+
+  def log(state = false)
+    if state
+      @Scene_parser.logger.level = Logger::DEBUG
+    else
+      @Scene_parser.logger.level = Logger::WARN
+    end
+  end 
 end
 
-Scene_parser.new.start()
+s = Scene_parser.new
+s.log
+s.start
+
 
