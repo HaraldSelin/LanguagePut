@@ -24,9 +24,9 @@ Linus Carlqvist}
 \section*{Sammanfattning}
 Syftet med projektet var att skapa ett programmeringsspråk utifrån riktlinjerna i kursen TDP019 Projekt: Datorspråk.
 
-Språket kallat 'Put' tar beskrivningar från användaren och genererar en 3D miljö. Put är skapat för att ge möjlighet till att uttrycka sin artistiska samtidigt som sin programmerar sida. Språket kombinerar egenskaper från flera olika programmeringsspråk, som t.ex. dynamisk scope hantering från Python och statisk typning från C++. Put använder sig av ett grafiskt bibliotek kallat ``mittsu". Mittsu använder sig av OpenGL samt är baserat på THREE.js. Mittsu hanterar all grafisk rendering Put.
+Språket kallat 'Put' tar beskrivningar från användaren och genererar en 3D miljö. Put är skapat för att ge möjlighet till att uttrycka sin artistiska sida samtidigt som sin programmerarsida. Språket kombinerar egenskaper från flera olika programmeringsspråk, som t.ex. dynamisk scope hantering från Python och statisk typning från C++. Put använder sig av ett grafiskt bibliotek kallat ``mittsu". Mittsu använder sig av OpenGL samt är baserat på THREE.js. Mittsu hanterar all grafisk rendering i Put.
 
-Put använder sig även av rdparse för att omvandla Put-källkod till Ruby-kod. Rdparse ansvarar också för att skapa tokens som används för att identifiera nyckelord i koden.
+Put använder sig även av rdparse för att omvandla Put-källkod till Ruby-kod. Rdparse ansvarar också för att skapa tokens som används för att identifiera nyckelord i koden. I parsern så byggs dessa tokens ihop och noder skapas som tillsammans utgör ett abstrakt syntaxträd. När noderna i trädet evalueras så ``körs'' programmet.
 
 \newpage
 
@@ -226,9 +226,13 @@ I den lexikaliska analysen bryts källkoden ner till tokens genom matchningar mo
 Efter att den lexikaliska analysen har omvandlat källkoden till tokens så skickas alla tokens till parsern. Parsern kommer att matcha tokens mot reglerna i grammatiken, se sektion \ref{bnf}, för att sedan skapa noder utifrån vilken regel som matchades. Dessa noderna sätts ihop och tillsammans skapar de ett abstrakt syntaxträd.
 
 \subsection{Abstrakt syntaxträd}
-Det abstrakta syntaxträdet är resultatet efter att både lexern och parsern har arbetat med källkoden. Syntaxträdet kommer att bestå av noder som är länkade till varandra där alla noder i grunden utgår ifrån en rot-nod. Denna noden är startpunkten av programmet. Alla noder i trädet har en evalueringsfunktion, "eval(scene)", och det är med hjälp av den evalueringsfunktionen hela programmet kan köras utifrån rot-noden.
+Det abstrakta syntaxträdet är resultatet efter att både lexern och parsern har arbetat med källkoden. Syntaxträdet kommer att bestå av noder som är länkade till varandra där alla noder i grunden utgår ifrån en rot-nod. Denna noden är startpunkten av programmet. Alla noder i trädet har en evalueringsfunktion, "eval(scene)", och det är med hjälp av den evalueringsfunktionen hela programmet kan köras utifrån rot-noden. Ett exempel på ett syntaxträd kan ses i figur \ref{AST}, trädet visar noderna av en funktion med en if-sats som ger olika svar beroende på påståendets sanningsvärde. Svaret av denna funktionen sparas sedan ner som en ny variabel. 
 
-Lägg till bild av ett träd av noder HÄR
+\begin{figure} [h]
+  \includegraphics[width = \textwidth]{ASTExample}
+  \caption{Exempel på ett abstrakt syntaxträd}
+  \label{AST}
+\end{figure}
 
 \subsection{Evaluering}
 När rot-nodens evalueringsfunktion kallas så kommer den att gå igenom alla noder som ligger direkt under den och kalla på deras evalueringsfunktion. Dessa noderna kommer sedan i sin tur kalla på evalueringsfunktionen i de noderna som är kopplade med dem o.s.v. Denna kedjereaktion kommer få hela trädet att bli evaluerat ända ut i löv-noderna, vilket är de noder som inte håller i andra noder utan bara ren data. Alla de noderna som ligger i mitten av trädet kommer att tolka och/eller modifiera resultatet av evalueringen från de noderna under dem. Exakt vad som händer i dessa noder beror på vilken typ av nod de är, ett exempel för att förtydliga detta är NegaBool-nodens evaluering. 
@@ -499,6 +503,10 @@ Detta är BNF-grammatiken för språket:
 \alt ''\textless''
 \alt ''\textgreater''
 \end{grammar}
+
+\newpage
+
+\section{Reflektion}
 
 
 \end{document}
