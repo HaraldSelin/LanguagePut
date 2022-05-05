@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.14159265-2.6-0.999991 (TeX Live 2019/Debian) (preloaded format=xelatex 2021.9.7)  5 MAY 2022 14:10
+This is XeTeX, Version 3.14159265-2.6-0.999991 (TeX Live 2019/Debian) (preloaded format=xelatex 2021.9.7)  5 MAY 2022 14:11
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -897,10 +897,10 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 [10]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 268.
+(hyperref)                removing `\@ifnextchar' on input line 269.
 
 
-Overfull \hbox (30.66203pt too wide) in paragraph at lines 278--279
+Overfull \hbox (30.66203pt too wide) in paragraph at lines 279--280
 \T1/lmr/m/n/10 som re-fe-re-rar till en Box-nod. När no-den eva-lue-ras så kal-
 lar den på Box-nodens stöd-funk-tion ädd_to_scene(scene)ss-
  []
@@ -908,25 +908,25 @@ lar den på Box-nodens stöd-funk-tion ädd_to_scene(scene)ss-
 [11]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 283.
+(hyperref)                removing `\@ifnextchar' on input line 285.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 286.
+(hyperref)                removing `\@ifnextchar' on input line 288.
 
-[12] [13] [14]
-Overfull \hbox (4.73569pt too wide) in paragraph at lines 448--452
+[12] [13]
+Overfull \hbox (4.73569pt too wide) in paragraph at lines 450--454
 []\T1/lmr/m/n/10 ''Box'' ''('' [] '','' [] '','' [] '','' []
  []
 
-
+[14] 
 AED: lastpage setting LastPage
 [15]
-Package atveryend Info: Empty hook `BeforeClearDocument' on input line 502.
-Package atveryend Info: Empty hook `AfterLastShipout' on input line 502.
+Package atveryend Info: Empty hook `BeforeClearDocument' on input line 504.
+Package atveryend Info: Empty hook `AfterLastShipout' on input line 504.
  (./projekttdp019.aux)
-Package atveryend Info: Empty hook `AtVeryEndDocument' on input line 502.
-Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 502.
+Package atveryend Info: Empty hook `AtVeryEndDocument' on input line 504.
+Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 504.
 Package rerunfilecheck Info: File `projekttdp019.out' has not changed.
 (rerunfilecheck)             Checksum: D2211FE91E4AE858CD1929A5B9108785;3614.
 
@@ -937,7 +937,7 @@ LaTeX Font Warning: Size substitutions with differences
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
-Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 502.
+Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 504.
  ) 
 Here is how much of TeX's memory you used:
  24320 strings out of 479819
@@ -948,4 +948,4 @@ Here is how much of TeX's memory you used:
  1348 hyphenation exceptions out of 8191
  68i,12n,64p,975b,640s stack positions out of 5000i,500n,10000p,200000b,80000s
 
-Output written on projekttdp019.xdv (16 pages, 89556 bytes).
+Output written on projekttdp019.xdv (16 pages, 89508 bytes).

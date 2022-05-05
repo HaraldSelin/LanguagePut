@@ -177,7 +177,7 @@ När ett program skrivet i Put exekveras så renderas ett fönster och inom det 
 
 För att flytta kameran i 3D världen så används knapparna W, A, S, D, samt Pil-Upp, Pil-Ner, Pil-Höger, Pil-Vänster, Vänster-Shift, Vänster-Ctrl och Mellanslag.
 
-\begin{wrapfigure}{r}{0.45\textwidth}
+\begin{wrapfigure}[12]{r}{0.45\textwidth}
   \centering
   \includegraphics[width=0.5\textwidth]{executedenvironment}
   \caption{Exekverad 3D miljö}
@@ -213,17 +213,17 @@ Mellanslag = Rör kameran uppåt
 \newpage
 
 \section{Systemdokumentation}
-Denna sektionen kommer att förklara uppbyggnaden av Put och vad som sker när ett Put program exekveras.
+Denna sektionen kommer att förklara uppbyggnaden av Put och vad som sker när ett Put-program exekveras.
 
 \subsection{Körbart program}
-För att exekvera en fil med Put så anges filens namn som ett argument till filen "Put.rb". Filens existens kommer då att verifieras för att sedan bli inläst och tolkad av språket.
+För att exekvera en fil med Put så anges filens namn som ett argument till filen ``Put.rb''. Filens existens kommer då att verifieras för att sedan bli inläst och tolkad av språket.
 
 \subsection{Tokens och parsning}
-Put använder sig av filen "rdparser.rd", som blev tillhandahållen i kursen TDP007: Konstruktion av datorspråk, för att utföra den lexikaliska analysen. 
+Put använder sig av filen ``rdparser.rd'', som blev tillhandahållen i kursen \emph{TDP007: Konstruktion av datorspråk}, för att utföra den lexikaliska analysen. 
 
 I den lexikaliska analysen bryts källkoden ner till tokens genom matchningar mot reguljära uttryck. De tokens som skapas är antingen siffertal (heltal eller decimaltal), ord, blanksteg eller enskilda specialtecken.
 
-Efter att den lexikaliska analysen har omvandlat källkoden till tokens så skickas alla tokens till parsern. Parsern kommer att matcha tokens mot reglerna i grammatiken, se sektion \ref{bnf}, och skapar därefter noder utifrån vilken regel som matchades. Dessa noderna sätts sedan ihop och tillsammans skapar de ett abstrakt syntaxträd.
+Efter att den lexikaliska analysen har omvandlat källkoden till tokens så skickas alla tokens till parsern. Parsern kommer att matcha tokens mot reglerna i grammatiken, se sektion \ref{bnf}, för att sedan skapa noder utifrån vilken regel som matchades. Dessa noderna sätts ihop och tillsammans skapar de ett abstrakt syntaxträd.
 
 \subsection{Abstrakt syntaxträd}
 Det abstrakta syntaxträdet är resultatet efter att både lexern och parsern har arbetat med källkoden. Syntaxträdet kommer att bestå av noder som är länkade till varandra där alla noder i grunden utgår ifrån en rot-nod. Denna noden är startpunkten av programmet. Alla noder i trädet har en evalueringsfunktion, "eval(scene)", och det är med hjälp av den evalueringsfunktionen hela programmet kan köras utifrån rot-noden.
@@ -231,15 +231,15 @@ Det abstrakta syntaxträdet är resultatet efter att både lexern och parsern ha
 Lägg till bild av ett träd av noder HÄR
 
 \subsection{Evaluering}
-När rot-nodens evalueringsfunktion kallas så kommer den att gå igenom alla noder som ligger direkt under den och kalla på deras evalueringsfunktion. Dessa noderna kommer sedan i sin tur kalla på evalueringsfunktionen i de noderna de är kopplade med dem o.s.v. Denna kedjereaktion kommer få hela trädet att bli evaluerat ända ut i löv-noderna, vilket är de noder som inte håller i andra noder utan bara ren data. Alla de noderna som ligger i mitten av trädet kommer att tolka och/eller modifiera resultatet av evalueringen från de noderna under dem. Exakt vad som händer i dessa noder beror på vilken typ av nod de är, ett exempel för att beskriva detta är NegaBool nodens evaluering. 
+När rot-nodens evalueringsfunktion kallas så kommer den att gå igenom alla noder som ligger direkt under den och kalla på deras evalueringsfunktion. Dessa noderna kommer sedan i sin tur kalla på evalueringsfunktionen i de noderna som är kopplade med dem o.s.v. Denna kedjereaktion kommer få hela trädet att bli evaluerat ända ut i löv-noderna, vilket är de noder som inte håller i andra noder utan bara ren data. Alla de noderna som ligger i mitten av trädet kommer att tolka och/eller modifiera resultatet av evalueringen från de noderna under dem. Exakt vad som händer i dessa noder beror på vilken typ av nod de är, ett exempel för att förtydliga detta är NegaBool-nodens evaluering. 
 
-I NegaBool nodens evalueringsfunktion så evaluerar den noden som är kopplad till den. NegaBool vet att resultatet från den nodens evaluering kommer vara i form av ett sant eller falskt värde. NegaBool nodens uppgift är sedan att ta negationen av det värdet, d.v.s. byta sant mot falskt och vice versa, för att sedan returnera det nya värdet som svar på sin egna evalueringsmetod. Alla noders funktionalitet och retur-värden kommer att beskrivas utförligt under sektion \ref{nodeFunk}.
+I NegaBools evalueringsfunktion så evaluerar den noden som är kopplad till den. NegaBool vet att resultatet från den nodens evaluering kommer vara i form av ett sant eller falskt värde. NegaBools uppgift är sedan att ta negationen av det värdet, d.v.s. byta sant mot falskt och vice versa, för att sedan returnera det nya värdet som svar på sin egna evalueringsmetod. Alla noders funktionalitet och retur-värden kommer att beskrivas utförligt under sektion \ref{nodeFunk}.
 
 \subsection{Kodstandard}
-Put har en kodstandard där syntaxen liknar Java. Variablers datatyp ska nämnas vid skapande av variabler och det måste vara en godkänd datatyp för språket (float, bool, Box). Variabelnamn kan enbart bestå av en sekvens av bokstäver och följer därför camelCase standarden. Block identifieras genom måsvingar {} där allt mellan vingarna ingår i blocken. Punkt-operatorn kan användas på en box-nod för att rotera, förflytta och skala den. Indentering är bra för läsbarheten i språket men kommer inte att påverka hur källkoden tolkas då blanksteg ignoreras efter den lexikaliska analysen. Operatorer använder sig av symboler istället för ord, d.v.s. \&\& istället för "and", ! istället för "not" o.s.v. 
+Put har en kodstandard där syntaxen liknar Java. Variablers datatyp ska nämnas vid skapande av variabler och det måste vara en godkänd datatyp för språket (float, bool eller Box). Variabelnamn kan enbart bestå av en sekvens av bokstäver och följer därför camelCase standarden. Block identifieras genom måsvingar \{\} där allt mellan vingarna ingår i blocken. Punkt-operatorn kan användas på en box-nod för att rotera, förflytta och skala den. Indentering är bra för läsbarheten i språket men kommer inte att påverka hur källkoden tolkas då blanksteg ignoreras av parsern. Operatorer använder sig av symboler istället för ord, d.v.s. \&\& istället för ''and'', ! istället för ``not'' o.s.v. 
 
 \subsection{Använda algoritmer}
-Put är skrivet i Ruby och använder Rubys inbyggda funktioner. Put använder sig även av mittsu-ramverket och dess algorithmer och funktioner kring modelleringen av 3D-objekt och skapande av en 3D kanvas. Perspektiv och viewpoint på kanvasen hanteras också utav mittu-ramverkets kameraobjekt och vi har enbart skrivit lättare funktioner för att förflytta kameran i rymden. 
+Put är skrivet i Ruby och använder Rubys inbyggda funktioner. Put använder även mittsu-ramverket och dess algorithmer och funktioner för modelleringen av 3D-objekt och skapande av en 3D-kanvas. Perspektiv och synfältet på kanvasen hanteras också utav mittsu-ramverkets kameraobjekt, men i Put finns det enbart lättare funktioner för att förflytta kameran i rymden inuti. 
 
 \subsection{Noders funktionalitet} \label{nodeFunk}
 Det abstrakta syntaxträdet är uppbyggt av flera noder. Denna sektionen kommer att gå igenom alla noder som finns i språket och beskriva deras funktionalitet samt vad som händer när de evalueras.
@@ -256,11 +256,12 @@ Function\_Call-noden hanterar funktionsanrop. Noden samlar in information om vad
 \subsubsection{Param}
 Param-noden agerar likt en behållare för de argument som ska användas i en funktionskallelse. När noden evalueras så händer inget utan den har två extra stödfunktioner. Den ena returnerar hur många argument som sparats, "get\_len()", och den andra returnerar ett argument som en nod utifrån en index-baserad sökning, "get\_node(index)". Stödfunktionen som hämtar argumentet ersätter även en Variabel\_Call-nod med den faktiska noden som ligger sparad under variabelnamnet.
 
+
 \subsubsection{Block}
 Block-noden är en behållare för de noderna som ska evalueras inuti någon styrstruktur. Noden är ganska lik Program-noden i den mening att den kan hålla massa noder under sig och kan ses om en sub-rot-nod. När Block-noden evalueras så går den igenom alla noder som är kopplade till den och evaluerar dem, fast med undantaget att om en Return-nod har påträffats så slutar den att evaluera övriga noder och returnerar Return-noden direkt.
 
 \subsubsection{Return}
-Return-noden är en styrstrukturnod. Blir den påträffad under en Function\_Call-nods evaluering så håller den i data som ska returneras tillbaka till Function\_Call-noden. När noden evalueras så returnerar den sig själv så att andra styrstrukturer lättare kan verifiera om en Return-nod har blivit påträffad. Det finns en extra stödfunktion, "value(scene)", för att få ut den evaluerade datan som finns inuti noden, d.v.s. datan som Function\_Call-noden vill åt.
+Return-noden är en styrstrukturnod. Blir den påträffad under en Function\_Call-nods evaluering så håller den i data som ska returneras tillbaka till Function\_Call-noden. När noden evalueras så returnerar den sig själv så att andra styrstrukturer lättare kan verifiera om en Return-nod har blivit påträffad. Det finns en extra stödfunktion, ``value(scene)'', för att få ut den evaluerade datan som finns inuti noden, d.v.s. datan som Function\_Call-noden vill åt.
 
 \subsubsection{IfNode}
 IfNode-noden är en styrstruktursnod. Den har alltid ett påstående i form av en BoolChain-nod och en Block-nod om påståendet är sant samt eventuellt en Block-nod om påståendet är falskt. När noden evalueras så evaluerar den BoolChain-noden och om resultatet blev sant så evaluerar den sant-Block-noden. Om resultatet från evalueringen var falskt så evaluerar falskt-Block-noden om en sådan existerar.
@@ -277,6 +278,7 @@ WhileNode-noden är en styrstruktursnod. Den har ett påstående i form av en Bo
 \subsubsection{Put}
 Put-noden ansvarar för utskriften av 3D objekt. Put håller i antingen en Box-nod eller en Vaiable\_Call-nod som refererar till en Box-nod. När noden evalueras så kallar den på Box-nodens stödfunktion "add\_to\_scene(scene)" som lägger till en kopia av den nuvarande boxen till rendreraren inuti Scene-noden. Detta är funktionen som får saker att bli placerade på kanvasen.
 
+
 \subsubsection{Variable}
 Variable-noden skapar variabler i programmet. Den håller koll på variabelns namn och dess värde i form av en nod. När noden evalueras så läggs det till en ny variabel i det befintliga scope med variabelnamnet och värdet från Variable-noden.
 
@@ -287,7 +289,7 @@ Variable\_Update-noden fungerar ungefär som en Variable-nod förutom att det re
 Variable\_Call-noden hanterar en kallelse på en variabel. Den sparar namnet på variabeln som ska användas. När noden evalueras så hämtar den variabeln med samma namn samt evaluerar noden som låg sparad under det variabelnamnet.
 
 \subsubsection{Box}
-Box-noden är en användargränssnitts-nod till mittsu-ramverket och den symboliserar en låda. Den håller all data rörande en mittsu-box (ett Mittsu::Mesh objekt med både en Mittsu::BoxGeometry och en Mittsu::MeshBasicMaterial), men i språket Put kan man enbart ändra positionen i rymden, skalningen, färgen samt dess rotationer kring olika axlar. När noden evalueras så uppdaterar den sin position och skalning utifrån nodens internt sparad data och därefter returnerar den sig själv så att andra noder kan använda sig utav Box-noden. Den har stödfunktioner för att påverka rotationen, positionen och skalningen. 
+Box-noden är en användargränssnitts-nod till mittsu-ramverket och den symboliserar en låda. Den håller all data rörande en mittsu-box (ett Mittsu::Mesh objekt med både en Mittsu::BoxGeometry och en Mittsu::MeshBasicMaterial), men i språket Put kan boxen enbart ändra position i rymden, skalningen, färgen samt dess rotationer kring olika axlar. När noden evalueras så uppdaterar den sin position och skalning utifrån nodens internt sparad data och därefter returnerar den sig själv så att andra noder kan använda sig utav Box-noden. Den har stödfunktioner för att påverka rotationen, positionen och skalningen. 
 
 \subsubsection{RotationNode}
 RotationNode-noden är en nod som samspelar med användargränssnitts-noder. Den samlar in information om vilken Box-nod som ska roteras, vilken axel den noden ska roteras kring samt hur många radianer den ska roteras, alternativt hur många radianer den ska rotera kring alla tre axlarna. När noden evalueras så roterar den boxen kring den angivna axeln alternativt kring alla tre axlarna om alla tre blivit angivna.
