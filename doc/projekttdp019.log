@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.14159265-2.6-0.999991 (TeX Live 2019/Debian) (preloaded format=xelatex 2021.9.7)  5 MAY 2022 11:12
+This is XeTeX, Version 3.14159265-2.6-0.999991 (TeX Live 2019/Debian) (preloaded format=xelatex 2021.9.7)  5 MAY 2022 14:10
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -839,11 +839,11 @@ File: se-ascii-print.def 2019/11/29 v1.12 stringenc: Printable ASCII characters
 )
 [1
 
-] [1] (./projekttdp019.toc)
+] [1] (./projekttdp019.toc [2])
 \tf@toc=\write5
 \openout5 = `projekttdp019.toc'.
 
- [2]
+ [3]
 File: rubyversion.png Graphic file (type bmp)
 <rubyversion.png>
 
@@ -855,7 +855,7 @@ File: newfile.png Graphic file (type bmp)
 <newfile.png>
 File: firstline.png Graphic file (type bmp)
 <firstline.png>
-[3]
+[4]
 File: execute.png Graphic file (type bmp)
 <execute.png>
 
@@ -865,19 +865,19 @@ Overfull \hbox (28.40271pt too wide) in paragraph at lines 88--89
 
 File: var.png Graphic file (type bmp)
 <var.png>
-[4]
+[5]
 File: aritmeticop.png Graphic file (type bmp)
 <aritmeticop.png>
 File: if.png Graphic file (type bmp)
 <if.png>
- [5]
+ [6]
 File: while.png Graphic file (type bmp)
 <while.png>
 File: function.png Graphic file (type bmp)
 <function.png>
 File: return.png Graphic file (type bmp)
 <return.png>
- [6]
+ [7]
 File: executedenvironment.png Graphic file (type bmp)
 <executedenvironment.png>
 
@@ -885,16 +885,50 @@ Overfull \hbox (23.48918pt too wide) in paragraph at lines 182--183
  [][] 
  []
 
+[8] [9]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@ifnextchar' on input line 250.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@ifnextchar' on input line 253.
+
+[10]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@ifnextchar' on input line 268.
+
+
+Overfull \hbox (30.66203pt too wide) in paragraph at lines 278--279
+\T1/lmr/m/n/10 som re-fe-re-rar till en Box-nod. När no-den eva-lue-ras så kal-
+lar den på Box-nodens stöd-funk-tion ädd_to_scene(scene)ss-
+ []
+
+[11]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@ifnextchar' on input line 283.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@ifnextchar' on input line 286.
+
+[12] [13] [14]
+Overfull \hbox (4.73569pt too wide) in paragraph at lines 448--452
+[]\T1/lmr/m/n/10 ''Box'' ''('' [] '','' [] '','' [] '','' []
+ []
+
 
 AED: lastpage setting LastPage
-[7]
-Package atveryend Info: Empty hook `BeforeClearDocument' on input line 216.
-Package atveryend Info: Empty hook `AfterLastShipout' on input line 216.
+[15]
+Package atveryend Info: Empty hook `BeforeClearDocument' on input line 502.
+Package atveryend Info: Empty hook `AfterLastShipout' on input line 502.
  (./projekttdp019.aux)
-Package atveryend Info: Empty hook `AtVeryEndDocument' on input line 216.
-Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 216.
+Package atveryend Info: Empty hook `AtVeryEndDocument' on input line 502.
+Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 502.
 Package rerunfilecheck Info: File `projekttdp019.out' has not changed.
-(rerunfilecheck)             Checksum: 0356FC50BF1F41E5880DACCBD3DFB349;1137.
+(rerunfilecheck)             Checksum: D2211FE91E4AE858CD1929A5B9108785;3614.
 
 
 LaTeX Font Warning: Size substitutions with differences
@@ -903,15 +937,15 @@ LaTeX Font Warning: Size substitutions with differences
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
-Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 216.
+Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 502.
  ) 
 Here is how much of TeX's memory you used:
- 24311 strings out of 479819
- 480709 string characters out of 5895847
- 789941 words of memory out of 5000000
- 41005 multiletter control sequences out of 15000+600000
- 558941 words of font info for 41 fonts, out of 8000000 for 9000
+ 24320 strings out of 479819
+ 480819 string characters out of 5895847
+ 798788 words of memory out of 5000000
+ 41013 multiletter control sequences out of 15000+600000
+ 563204 words of font info for 42 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  68i,12n,64p,975b,640s stack positions out of 5000i,500n,10000p,200000b,80000s
 
-Output written on projekttdp019.xdv (8 pages, 30808 bytes).
+Output written on projekttdp019.xdv (16 pages, 89556 bytes).

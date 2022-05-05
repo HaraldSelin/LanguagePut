@@ -296,6 +296,7 @@ INPUT while.png
 INPUT function.png
 INPUT return.png
 INPUT executedenvironment.png
+INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmri10.tfm
 INPUT projekttdp019.aux
 INPUT ./projekttdp019.out
 INPUT ./projekttdp019.out

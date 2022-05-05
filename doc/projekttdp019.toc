@@ -1,17 +1,53 @@
 \babel@toc {swedish}{}
-\contentsline {section}{\numberline {1}Användarhanledning}{3}{section.1}%
-\contentsline {subsection}{\numberline {1.1}Krav}{3}{subsection.1.1}%
-\contentsline {subsection}{\numberline {1.2}Installation}{3}{subsection.1.2}%
-\contentsline {subsection}{\numberline {1.3}Första programmet}{3}{subsection.1.3}%
-\contentsline {subsubsection}{\numberline {1.3.1}Skapa filen}{3}{subsubsection.1.3.1}%
-\contentsline {subsubsection}{\numberline {1.3.2}Exekvera programmet}{4}{subsubsection.1.3.2}%
-\contentsline {subsection}{\numberline {1.4}Konstruktioner}{4}{subsection.1.4}%
-\contentsline {subsubsection}{\numberline {1.4.1}Datatyper}{4}{subsubsection.1.4.1}%
-\contentsline {subsubsection}{\numberline {1.4.2}Språkstruktur}{4}{subsubsection.1.4.2}%
-\contentsline {subsubsection}{\numberline {1.4.3}Variabeldeklaration och tilldelning}{4}{subsubsection.1.4.3}%
-\contentsline {subsubsection}{\numberline {1.4.4}Operatorer}{4}{subsubsection.1.4.4}%
-\contentsline {subsubsection}{\numberline {1.4.5}Villkorsatser}{5}{subsubsection.1.4.5}%
-\contentsline {subsubsection}{\numberline {1.4.6}Repititionssats}{6}{subsubsection.1.4.6}%
-\contentsline {subsubsection}{\numberline {1.4.7}Funktioner och Retursatser}{6}{subsubsection.1.4.7}%
-\contentsline {subsubsection}{\numberline {1.4.8}Scopehantering}{7}{subsubsection.1.4.8}%
-\contentsline {subsection}{\numberline {1.5}3D Miljö}{7}{subsection.1.5}%
+\contentsline {section}{\numberline {1}Användarhanledning}{4}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Krav}{4}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Installation}{4}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Första programmet}{4}{subsection.1.3}%
+\contentsline {subsubsection}{\numberline {1.3.1}Skapa filen}{4}{subsubsection.1.3.1}%
+\contentsline {subsubsection}{\numberline {1.3.2}Exekvera programmet}{5}{subsubsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.4}Konstruktioner}{5}{subsection.1.4}%
+\contentsline {subsubsection}{\numberline {1.4.1}Datatyper}{5}{subsubsection.1.4.1}%
+\contentsline {subsubsection}{\numberline {1.4.2}Språkstruktur}{5}{subsubsection.1.4.2}%
+\contentsline {subsubsection}{\numberline {1.4.3}Variabeldeklaration och tilldelning}{5}{subsubsection.1.4.3}%
+\contentsline {subsubsection}{\numberline {1.4.4}Operatorer}{5}{subsubsection.1.4.4}%
+\contentsline {subsubsection}{\numberline {1.4.5}Villkorsatser}{6}{subsubsection.1.4.5}%
+\contentsline {subsubsection}{\numberline {1.4.6}Repititionssats}{7}{subsubsection.1.4.6}%
+\contentsline {subsubsection}{\numberline {1.4.7}Funktioner och Retursatser}{7}{subsubsection.1.4.7}%
+\contentsline {subsubsection}{\numberline {1.4.8}Scopehantering}{8}{subsubsection.1.4.8}%
+\contentsline {subsection}{\numberline {1.5}3D Miljö}{8}{subsection.1.5}%
+\contentsline {section}{\numberline {2}Systemdokumentation}{9}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Körbart program}{9}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Tokens och parsning}{9}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Abstrakt syntaxträd}{9}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Evaluering}{9}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Kodstandard}{9}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.6}Använda algoritmer}{10}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.7}Noders funktionalitet}{10}{subsection.2.7}%
+\contentsline {subsubsection}{\numberline {2.7.1}Program}{10}{subsubsection.2.7.1}%
+\contentsline {subsubsection}{\numberline {2.7.2}Function\@uscore .declaration}{10}{subsubsection.2.7.2}%
+\contentsline {subsubsection}{\numberline {2.7.3}Function\@uscore .Call}{10}{subsubsection.2.7.3}%
+\contentsline {subsubsection}{\numberline {2.7.4}Param}{10}{subsubsection.2.7.4}%
+\contentsline {subsubsection}{\numberline {2.7.5}Block}{11}{subsubsection.2.7.5}%
+\contentsline {subsubsection}{\numberline {2.7.6}Return}{11}{subsubsection.2.7.6}%
+\contentsline {subsubsection}{\numberline {2.7.7}IfNode}{11}{subsubsection.2.7.7}%
+\contentsline {subsubsection}{\numberline {2.7.8}If\@uscore .ElseIfNode}{11}{subsubsection.2.7.8}%
+\contentsline {subsubsection}{\numberline {2.7.9}ElseIFNode}{11}{subsubsection.2.7.9}%
+\contentsline {subsubsection}{\numberline {2.7.10}WhileNode}{11}{subsubsection.2.7.10}%
+\contentsline {subsubsection}{\numberline {2.7.11}Put}{11}{subsubsection.2.7.11}%
+\contentsline {subsubsection}{\numberline {2.7.12}Variable}{12}{subsubsection.2.7.12}%
+\contentsline {subsubsection}{\numberline {2.7.13}Variable\@uscore .Update}{12}{subsubsection.2.7.13}%
+\contentsline {subsubsection}{\numberline {2.7.14}Variable\@uscore .Call}{12}{subsubsection.2.7.14}%
+\contentsline {subsubsection}{\numberline {2.7.15}Box}{12}{subsubsection.2.7.15}%
+\contentsline {subsubsection}{\numberline {2.7.16}RotationNode}{12}{subsubsection.2.7.16}%
+\contentsline {subsubsection}{\numberline {2.7.17}BoolChain}{12}{subsubsection.2.7.17}%
+\contentsline {subsubsection}{\numberline {2.7.18}Comparison}{12}{subsubsection.2.7.18}%
+\contentsline {subsubsection}{\numberline {2.7.19}NegaBool}{13}{subsubsection.2.7.19}%
+\contentsline {subsubsection}{\numberline {2.7.20}Adder}{13}{subsubsection.2.7.20}%
+\contentsline {subsubsection}{\numberline {2.7.21}Subtracter}{13}{subsubsection.2.7.21}%
+\contentsline {subsubsection}{\numberline {2.7.22}Multiplier}{13}{subsubsection.2.7.22}%
+\contentsline {subsubsection}{\numberline {2.7.23}Divider}{13}{subsubsection.2.7.23}%
+\contentsline {subsubsection}{\numberline {2.7.24}FloatNode}{13}{subsubsection.2.7.24}%
+\contentsline {subsubsection}{\numberline {2.7.25}BoolNode}{13}{subsubsection.2.7.25}%
+\contentsline {subsubsection}{\numberline {2.7.26}Scene}{13}{subsubsection.2.7.26}%
+\contentsline {subsubsection}{\numberline {2.7.27}Globala funktioner}{13}{subsubsection.2.7.27}%
+\contentsline {subsection}{\numberline {2.8}Grammatik}{13}{subsection.2.8}%

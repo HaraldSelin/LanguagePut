@@ -248,16 +248,16 @@ Det abstrakta syntaxträdet är uppbyggt av flera noder. Denna sektionen kommer 
 Program-noden är rot-noden för det abstrakta syntaxträdet. Den håller en lista med alla noder som skapats i programmets globala scope. När noden evalueras så går den igenom alla noder som är kopplade till den och evaluerar dem. 
 
 \subsubsection{Function_declaration}
-Function\_declaration-noden är noden som skapar en funktion i programmet. Noden samlar in information om vad funktionen ska heta, vilka argument som ska användas och deras namn samt sparar en Block-nod med den kod som ska köras när funktionen kallas. När noden evalueras så lägger den till funktionen i en hash-tabell av de funktioner som är tillgängliga i programmet. Den använder funktionens namn som nyckel och noden själv som värde. 
+Function\_declaration-noden skapar en funktion i programmet. Noden samlar in information om vad funktionen ska heta, vilka argument som ska användas och deras namn samt sparar en Block-nod med den kod som ska köras när funktionen kallas. När noden evalueras så lägger den till funktionen i en hash-tabell av de funktioner som är tillgängliga i programmet. Den använder funktionens namn som nyckel och noden själv som värde. 
 
 \subsubsection{Function_Call}
-Function\_Call-noden är noden som hanterar ett funktionsanrop. Noden samlar in information om vad funktionen heter samt de eventuella argumenten som ska skickas in i funktionen. Den sparar argumenten den samlat in i en Param-nod. När noden evalueras skapas ett nytt högre scope och den hämtar function\_declaration-noden ur hash-tabellen genom funktionsnamnet. Därefter överför den de eventuella parametrarna som nya variabler till det skapta scope genom att matcha variabelnamnet ur Function\_declaration-noden med värdena i Param-noden. Den evaluerar sedan Block-noden från Function\_declaration-noden. Slutligen tar noden bort det aktuella scope och returnerar resultatet från Block-nodens evaluering, antingen i form av en evaluerad Return-nod eller som den sista raden med kod som evaluerades i Block-noden.
+Function\_Call-noden hanterar funktionsanrop. Noden samlar in information om vad funktionen heter samt de eventuella argumenten som ska skickas in i funktionen. Den sparar argumenten den samlat in i en Param-nod. När noden evalueras skapas ett nytt högre scope och den hämtar function\_declaration-noden ur hash-tabellen genom funktionsnamnet. Därefter överför den de eventuella parametrarna som nya variabler till det skapta scope genom att matcha variabelnamnet ur Function\_declaration-noden med värdena i Param-noden. Den evaluerar sedan Block-noden från Function\_declaration-noden. Slutligen tar noden bort det aktuella scope och returnerar resultatet från Block-nodens evaluering, antingen i form av en evaluerad Return-nod eller som den sista raden med kod som evaluerades i Block-noden.
 
 \subsubsection{Param}
-Param-noden agera en behållare för de argument som ska användas i en funktionskallelse. När noden evalueras så händer inget utan den har två extra stödfunktioner. Den ena returnerar hur många argument som sparats, "get\_len()", och den andra returnerar ett argument som en nod utifrån en index-baserad sökning, "get\_node(index)". Stödfunktionen som hämtar argumentet ersätter även en Variabel\_Call-nod med den faktiska noden som ligger sparad under variabelnamnet.
+Param-noden agerar likt en behållare för de argument som ska användas i en funktionskallelse. När noden evalueras så händer inget utan den har två extra stödfunktioner. Den ena returnerar hur många argument som sparats, "get\_len()", och den andra returnerar ett argument som en nod utifrån en index-baserad sökning, "get\_node(index)". Stödfunktionen som hämtar argumentet ersätter även en Variabel\_Call-nod med den faktiska noden som ligger sparad under variabelnamnet.
 
 \subsubsection{Block}
-Block-noden är en behållare för den noderna som ska evalueras inuti någon styrstruktur. Noden är ganska lik Program-noden i den mening att den kan hålla massa noder under sig och kan ses om en sub-rot-nod. När Block-noden evalueras så går den igenom alla noder som är kopplade till den och evaluerar dem, fast med undantaget att om en Return-nod har påträffats så slutar den att evaluera övriga noder och returnerar Return-noden direkt.
+Block-noden är en behållare för de noderna som ska evalueras inuti någon styrstruktur. Noden är ganska lik Program-noden i den mening att den kan hålla massa noder under sig och kan ses om en sub-rot-nod. När Block-noden evalueras så går den igenom alla noder som är kopplade till den och evaluerar dem, fast med undantaget att om en Return-nod har påträffats så slutar den att evaluera övriga noder och returnerar Return-noden direkt.
 
 \subsubsection{Return}
 Return-noden är en styrstrukturnod. Blir den påträffad under en Function\_Call-nods evaluering så håller den i data som ska returneras tillbaka till Function\_Call-noden. När noden evalueras så returnerar den sig själv så att andra styrstrukturer lättare kan verifiera om en Return-nod har blivit påträffad. Det finns en extra stödfunktion, "value(scene)", för att få ut den evaluerade datan som finns inuti noden, d.v.s. datan som Function\_Call-noden vill åt.
@@ -275,16 +275,16 @@ ElseIfNode-noden är en styrstruktursnod. Den är också lik IfNode-noden men ha
 WhileNode-noden är en styrstruktursnod. Den har ett påstående i form av en BoolChain-nod och en Block-nod. När noden evalueras så körs en vanlig while-loop i Ruby, den kommer att köras så länge BoolChain-noden evalueras till sant och det som händer inuti loopen är att Block-noden evalueras gång på gång. Loopen bryts om antingen en Return-nod har påträffats inuti loopen eller när BoolChain-noden inte längre evalueras till sant.
 
 \subsubsection{Put}
-Put-noden är en utskriftsnod mellan språket Put och mittsu-ramverket. Put håller i antingen en Box-nod eller en Vaiable\_Call-nod som refererar till en Box-nod. När noden evalueras så kallar den på Box-nodens stödfunktion "add\_to\_scene(scene)" som lägger till en kopia av den nuvarande boxen till rendreraren inuti Scene-noden. Detta är funktionen som får saker att bli placerade på kanvasen.
+Put-noden ansvarar för utskriften av 3D objekt. Put håller i antingen en Box-nod eller en Vaiable\_Call-nod som refererar till en Box-nod. När noden evalueras så kallar den på Box-nodens stödfunktion "add\_to\_scene(scene)" som lägger till en kopia av den nuvarande boxen till rendreraren inuti Scene-noden. Detta är funktionen som får saker att bli placerade på kanvasen.
 
 \subsubsection{Variable}
-Variable-noden är den noden som skapar en variabel i programmet. Den håller koll på variabelns namn och dess värde i form av en nod. När noden evalueras så läggs det till en ny variabel i det befintliga scope med variabelnamnet och värdet från Variable-noden.
+Variable-noden skapar variabler i programmet. Den håller koll på variabelns namn och dess värde i form av en nod. När noden evalueras så läggs det till en ny variabel i det befintliga scope med variabelnamnet och värdet från Variable-noden.
 
 \subsubsection{Variable_Update}
 Variable\_Update-noden fungerar ungefär som en Variable-nod förutom att det redan måste finnas en variabel med det namnet för att den ska uppdateras. När noden evalueras så ersätts värdet på variabeln med samma variabelnamn till det nya värdet. Noden ser också till att om en sparad variabel i listan bland variabler inte är en Variable\_Call-nod utan enbart är noder med faktisk data. Om värdet i Variable\_Update-noden är en Variable\_Call-nod så kollar den upp vilken nod-typ som blir kallad på och sparar den direkt istället för en kallelse till en kallelse o.s.v.
 
 \subsubsection{Variable_Call}
-Variable\_Call-noden är den nod som hanterar en kallelse på en variabel. Den sparar namnet på variabeln som ska användas. När noden evalueras så hämtar den variabeln med samma namn samt evaluerar noden som låg sparad under det variabelnamnet.
+Variable\_Call-noden hanterar en kallelse på en variabel. Den sparar namnet på variabeln som ska användas. När noden evalueras så hämtar den variabeln med samma namn samt evaluerar noden som låg sparad under det variabelnamnet.
 
 \subsubsection{Box}
 Box-noden är en användargränssnitts-nod till mittsu-ramverket och den symboliserar en låda. Den håller all data rörande en mittsu-box (ett Mittsu::Mesh objekt med både en Mittsu::BoxGeometry och en Mittsu::MeshBasicMaterial), men i språket Put kan man enbart ändra positionen i rymden, skalningen, färgen samt dess rotationer kring olika axlar. När noden evalueras så uppdaterar den sin position och skalning utifrån nodens internt sparad data och därefter returnerar den sig själv så att andra noder kan använda sig utav Box-noden. Den har stödfunktioner för att påverka rotationen, positionen och skalningen. 
@@ -293,31 +293,31 @@ Box-noden är en användargränssnitts-nod till mittsu-ramverket och den symboli
 RotationNode-noden är en nod som samspelar med användargränssnitts-noder. Den samlar in information om vilken Box-nod som ska roteras, vilken axel den noden ska roteras kring samt hur många radianer den ska roteras, alternativt hur många radianer den ska rotera kring alla tre axlarna. När noden evalueras så roterar den boxen kring den angivna axeln alternativt kring alla tre axlarna om alla tre blivit angivna.
 
 \subsubsection{BoolChain}
-BoolChain-noden är en nod som jämför två booleska uttryck. Den samlar in information om de två uttrycken samt en jämförelseoperator mellan dessa uttryck. När noden evalueras så evaluerar den de båda booleska uttrycken och jämför dess värden med jämförelseoperatorn. Om de två evaluerade uttrycken förhåller sig till varandra på samma sätt som jämförelseoperatorn antyder så returneras sant annars så returneras falskt.
+BoolChain-noden jämför två booleska uttryck. Den samlar in information om de två uttrycken samt en jämförelseoperator mellan dessa uttryck. När noden evalueras så evaluerar den de båda booleska uttrycken och jämför dess värden med jämförelseoperatorn. Om de två evaluerade uttrycken förhåller sig till varandra på samma sätt som jämförelseoperatorn antyder så returneras sant annars så returneras falskt.
 
 \subsubsection{Comparison}
 Comparison-noden är lik BoolChain-noden fast för två artimetiska uttryck istället för booleska. Den samlar in information om de två uttrycken samt en jämförelseoperator mellan dessa uttryck. När noden evalueras så evaluerar den de båda artimetiska uttrycken och jämför dess värden med jämförelseoperatorn. Om de två evaluerade uttrycken förhåller sig till varandra på samma sätt som jämförelseoperatorn antyder så returneras sant annars så returneras falskt.
 
 \subsubsection{NegaBool}
-NegaBool-noden är en nod som tar negationen av ett sant eller falskt värde. När noden evalueras så returneras motsatsen till vad evalueringen av dess egna nod blev. 
+NegaBool-noden tar negationen av ett sant eller falskt värde. När noden evalueras så returneras motsatsen till vad evalueringen av dess egna nod blev. 
 
 \subsubsection{Adder}
-Adder-noden är en nod som adderar två artimetiska uttryck. När noden evalueras så returneras summan av de två artimetiska uttrycken.
+Adder-noden adderar två artimetiska uttryck. När noden evalueras så returneras summan av de två artimetiska uttrycken.
 
 \subsubsection{Subtracter}
-Subtracter-noden är en nod som subtraherar två artimetiska uttryck. När noden evalueras så returneras differensen av de två artimetiska uttrycken.
+Subtracter-noden subtraherar två artimetiska uttryck. När noden evalueras så returneras differensen av de två artimetiska uttrycken.
 
 \subsubsection{Multiplier}
-Multiplier-noden är en nod som multiplicerar två artimetiska uttryck. När noden evalueras så returneras produkten av de två artimetiska uttrycken.
+Multiplier-noden multiplicerar två artimetiska uttryck. När noden evalueras så returneras produkten av de två artimetiska uttrycken.
 
 \subsubsection{Divider}
-Divider-noden är en nod som dividerar två artimetiska uttryck. När noden evalueras så returneras kvoten av de två artimetiska uttrycken.
+Divider-noden dividerar två artimetiska uttryck. När noden evalueras så returneras kvoten av de två artimetiska uttrycken.
 
 \subsubsection{FloatNode}
-FloatNode-noden är en nod representation av ett float-tal i Ruby. När noden evalueras så returneras den flyt-talet som noden håller i.
+FloatNode-noden är en representation av ett float-tal i Ruby. När noden evalueras så returneras den flyt-talet som noden håller i.
 
 \subsubsection{BoolNode}
-BoolNode-noden är en nod representation av ett bool-värde i Ruby. När noden evalueras så returneras den sant eller falskt beroende på vilken typ noden är.
+BoolNode-noden är en representation av ett bool-värde i Ruby. När noden evalueras så returneras den sant eller falskt beroende på vilken typ noden är.
 
 \subsubsection{Scene}
 Scene-noden är en användargränssnitts-nod till mittsu-ramverket. Noden symboliserar den kanvas som används för att rita ut de visuella delarna. Noden blir aldrig evaluerad utan skickas runt som ett objekt när andra noder evalueras ifall de noderna behöver tillgång till kanvasen för att lägga till och måla ut objekt.
