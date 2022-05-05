@@ -1,0 +1,9 @@
+Function myFunc() {
+
+return 20
+
+}
+
+float x = myFunc()
+
+(x blir 20)

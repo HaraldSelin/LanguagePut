@@ -82,7 +82,7 @@ module Nodes
     def initialize(name, block, args=nil)
       @name = name
       if args != nil
-        @args = args[0]
+        @args = args
       end
       @block = block
       
@@ -114,9 +114,10 @@ module Nodes
       @func_args = @function.get_args()
 
       if @args != nil && @func_args != nil
+
         if @args.get_len() == @func_args.length()
         
-          for i in (0..@args.get_len()) do
+          for i in (0..@args.get_len() - 1) do
             Nodes::add_variable(@func_args[i], @args.get_node(i))
           end
         
@@ -140,7 +141,7 @@ module Nodes
 
   class Param
     def initialize(args)
-      @args = args[0]
+      @args = args
     end
 
     def get_len()
@@ -153,7 +154,7 @@ module Nodes
     end
 
     def get_node(index)
-      a = @args[index]
+      a = @args[index][0]
       if a.class == Nodes::Variable_Call
         return a.eval_get_node()
       else

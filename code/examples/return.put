@@ -1,0 +1,17 @@
+Function myFunc() {
+
+return 20
+
+float y = 10
+
+return y
+
+}
+
+float x = myFunc()
+
+put Box(x, x, x)
+
+
+
+

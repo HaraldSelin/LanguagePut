@@ -29,14 +29,16 @@ class Scene_parser
       end
 
       rule :function_declaration do
+
         match("Function", String, "(", ")", "{", :block, "}") {|_, name, _, _, _, block, _| Nodes::Function_declaration.new(name, block)}
 
         match("Function", String, "(", :function_declaration_params, ")", "{", :block, "}") {|_, name, _, args, _, _, block, _| Nodes::Function_declaration.new(name, block, args)}
+
         
       end
 
       rule :function_declaration_params do
-        match(:function_declaration_params, :words) {|a, b| a + [b]}
+        match(:function_declaration_params, ",", :words) {|a, _, b| a + [b]}
         match(:words) {|m| [m]}
       end
       rule :words do
@@ -107,7 +109,7 @@ class Scene_parser
       end
 
       rule :arguments do
-        match(:arguments, :argument) {|a, b| a + [b]}
+        match(:arguments, ",", :argument) {|a, _, b| a + [b]}
         match(:argument) {|a| [a]}
       end
 
@@ -123,7 +125,7 @@ class Scene_parser
       
       rule :data_identifier do
         match("shape") {|m| m}
-        match("int") {|m| m}
+        match("float") {|m| m}
         match("bool") {|m| m}
       end
    
@@ -251,5 +253,5 @@ class Scene_parser
 end
 
 s = Scene_parser.new
-#s.log
+s.log
 s.start

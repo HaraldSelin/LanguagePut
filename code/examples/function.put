@@ -1,0 +1,14 @@
+
+
+float y = 1
+
+Function myFunc(var) {
+
+put Box(var, var, var)
+
+}
+
+
+myFunc(y)
+
+

@@ -1,0 +1,4 @@
+float x = 2
+
+shape y = Box(x, x, x)
+

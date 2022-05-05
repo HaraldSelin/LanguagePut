@@ -1,7 +1,10 @@
 \documentclass{projekttdp019}
 \usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
 \usepackage{syntax}
 \usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\usepackage{wrapfig}
 
 
 
@@ -100,59 +103,89 @@ Alla datatyper är statisk typning, detta innebär att ``float'' måste skrivas 
 Put är uppbyggt med mås-vingar vilket indikerar start och slut på ett kodblock. Variabeldeklaration samt variabeltilldelning behöver inga start eller slut indikationer.
 
 \subsubsection{Variabeldeklaration och tilldelning}
-Variabel-namn kan endast bestå av ord, det vill säga inga nummer. En variabel deklareras genom att skriva typen av variabeln, t.ex. ``float'', sedan namnet på variabeln och vad det är lika med.
+Variabel-namn kan endast bestå av ord, det vill säga inga nummer. En variabel deklareras genom att skriva typen av variabeln, t.ex. ``float'', sedan namnet på variabeln och vad det är lika med. Variabler kan bli uppdaterade genom att skriva på samma sätt utan att använda typning. Se figur 5 för ett exempel på variabeldeklaration och omdeklaration, boxen som skrivs ut i exemplet hamnar på position (0, 0, 0).
 
-(SÄTT IN EXEMPEL HÄR)
+\begin{figure} [h]
+  \includegraphics[scale=0.5]{var}
+  \caption{Variabeldeklaration och omdeklaration}
+\end{figure}
 
 \subsubsection{Operatorer}
-Put innehåller två olika typer av operatorer, aritmetiska operatorer och jämförelseoperatorer.
+Put innehåller tre olika typer av operatorer, aritmetiska operatorer, jämförelseoperatorer och logiska operatorer. Priotiteringarna i de aritmetiska operationerna följer matematisk standard.
 
 \begin{itemize}
 
 \item Aritmetiska operatorer: +  -  *  /
 \item Jämförelseoperatorer: ==  !=  <=  >=  <  >
-
-
-  (SÄTT IN EXEMPEL HÄR)
+\item Logiska operatorer: \&\& \(\vert \vert\)
 
 \end{itemize}
+
+\begin{figure} [h]
+  \includegraphics[scale=0.5]{aritmeticop}
+  \caption{Aritmetiska operationer}
+\end{figure}
+
 
 \subsubsection{Villkorsatser}
 I Put så finns det If-satser, dessa if-satser beter sig precis som if-satser gör i andra språk. En if-sats är uppbyggd av tre delar där de sista två är valfria. Dessa delar är IF, ELSE IF och ELSE.
 
 IF och ELSE IF tar in villkor och körs endast om villkoret är sannt. ELSE är endast till för om IF eller ELSE IF inte är sannt.
 
-(SÄTT IN EXEMPEL HÄR)
+\begin{figure} [h]
+  \includegraphics[scale=0.5]{if}
+  \caption{If, Elseif och Else exempel. Skriver ut i else-satsen}
+\end{figure}
+
+\newpage
 
 \subsubsection{Repititionssats}
 Put innehåller repitionssatsen ``while'' vilket fungerar snarlikt andra språk. ``While'' har ett villkorsuttryck vilket omberäknas varje varv, om villkorsuttrycket är sannt så körs while-loopen om inte så stannas den.
 
-(SÄTT IN EXEMPEL HÄR)
+\begin{figure} [h]
+  \includegraphics[scale=0.5]{while}
+  \caption{Skriver ut 10 boxar från koordinaterna (1, 1, 1) till (10, 10, 10) }
+\end{figure}
+
+
 
 \subsubsection{Funktioner och Retursatser}
 I Put så defineras funktioner med hjälp av fyra delar, ordet ``Function'' i början, följt av namnet på funktionen och sedan en parameterlista inom paranteser. Därefter kommer blocket som är inkapslat av mås-vingar. Put har dynamisk scope hantering, detta innebär att om en variabel anropas innuti en funktion men inte hittas så kommer programmet leta i det globala scopet också. När en funktion har kört färdigt (markeras antingen med slutet av blocket eller en retursats) så kastas alla variabler i funktionens scope.
 
-(EXEMPEL PÅ FUNKTION)
+\begin{figure} [h]
+  \includegraphics[scale=0.5]{function}
+  \caption{Skriver ut en box på koordinaterna (1, 1, 1)}
+\end{figure}
 
-Retursatser används inom funktioner för att returnera en variabel, dessa är uppbyga med ordet ``return'' följ av den variabel som ska returneras. Denna variabel kan då fångas vid funktionsanropet och sedan användas.
+Retursatser används inom funktioner för att returnera en variabel, dessa är uppbyga med ordet ``return'' följt av den variabel eller float som ska returneras. Denna variabel eller float kan då fångas vid funktionsanropet och sedan användas. Se figur 10.
 
-(EXEMPEL PÅ RETURSATS)
+\begin{figure} [h]
+  \includegraphics[scale=0.4]{return}
+  \caption{Return exempel}
+\end{figure}
+
 
 \subsubsection{Scopehantering}
-Put har dynamisk scope hantering. Detta innebär att variabler som ligger i ett scope som enkapsulerar ditt nuvarande scope kan fortfarande nås. Men variabler som ligger i ett scope under dig kan inte nås.
+Put har dynamisk scopehantering. Detta innebär att variabler som ligger i ett scope som enkapsulerar ditt nuvarande scope kan fortfarande nås. Men variabler som ligger i ett scope under dig kan inte nås.
 
 Oavsett hur många nivåer över dig en variabel är deklarerad så kan du fortfarande nå den så länge den inte omdeklareras i ett tidigare scope, då nås den variabeln istället.
 
 
-\subsubsection{3D Miljö}
+\subsection{3D Miljö}
 När ett program skrivet i Put exekveras så renderas ett fönster och inom det fönstret figurerna som blivit specificerade i programmet.
 
-\begin{figure} [h]
-  \includegraphics[scale=0.3]{executedenvironment}
-  \caption{3D Miljö}
-\end{figure}
 
 För att flytta kameran i 3D världen så används knapparna W, A, S, D, samt Pil-Upp, Pil-Ner, Pil-Höger, Pil-Vänster, Vänster-Shift, Vänster-Ctrl och Mellanslag.
+
+\begin{wrapfigure}{r}{0.45\textwidth}
+  \centering
+  \includegraphics[width=0.5\textwidth]{executedenvironment}
+  \caption{Exekverad 3D miljö}
+\end{wrapfigure}
+
+
+
+
 
 W = Rör kameran framåt
 
@@ -176,178 +209,8 @@ Vänster-Ctrl = Rör kameran nedåt
 
 Mellanslag = Rör kameran uppåt
 
-\setlength{\grammarparsep}{20pt plus 1pt minus 1pt} % increase separation between rules
-\setlength{\grammarindent}{12em} % increase separation between LHS/RHS
 
-\section{BNF}
 
-\paragraph{Här börjar vår BNF}
-\begin{grammar}
-<program> ::= <instructions>
-\end{grammar}
 
-\begin{grammar}
-<instructions> ::= <instructions> <instruction>
-\alt <instruction>
-\end{grammar}
-
-\begin{grammar}
-<instruction> ::= <function_declaration>
-\alt <statements>
-\end{grammar}
-
-\begin{grammar}
-<function_declaration> ::= ''Function'' <String> ''('' <function_declaration_params> '')'' ''\{'' <block> ''\}''
-\end{grammar}
-
-\begin{grammar}
-<function_declaration_params> ::= <function_declaration_params> <words>
-\end{grammar}
-
-\begin{grammar}
-<words> ::= /\textbackslash w+/
-\end{grammar}
-
-\begin{grammar}
-<block> ::= <statements> 
-\end{grammar}
-
-\begin{grammar}
-<statements> ::= <statements> <statement>
-\alt <statement>
-\end{grammar}
-
-\begin{grammar}
-<statement> ::= <return>
-\alt <if>
-\alt <while>
-\alt <function_call>
-\alt <variable_declaration>
-\alt <put>
-\alt <rotate>
-\end{grammar}
-
-\begin{grammar}
-<return> ::= ''return'' <datatypes>
-\end{grammar}
-
-\begin{grammar}
-<if> ::= ''if'' ''('' <comparison> '')'' ''\{'' <block> ''\}'' <elseif_multiple> ''else'' ''\{'' <block> ''\}''
-\alt ''if'' ''('' <comparison> '')'' ''\{'' <block> ''\}'' <elseif_multiple>
-\alt ''if'' ''('' <comparison> '')'' ''\{'' <block> ''\}'' ''else'' ''\{'' <block> ''\}''
-\alt ''if'' ''('' <comparison> '')'' ''\{'' <block> ''\}'' 
-\end{grammar}
-
-\begin{grammar}
-<elseif_multiple> ::= <elseif_multiple> <else_if>
-\alt <else_if>
-\end{grammar}
-
-\begin{grammar}
-<else_if> ::= ''elseif'' ''('' <comparison> '')'' ''\{'' <block> ''\}'' 
-\end{grammar}
-
-\begin{grammar}
-<while> ::= ''while'' ''('' <comparison> '')'' ''\{'' <block> ''\}''
-\end{grammar}
-
-\begin{grammar}
-<function_call> ::= <arguments>
-\end{grammar}
-
-\begin{grammar}
-<arguments> ::= <arguments> <argument>
-\alt <argument>
-\end{grammar}
-
-\begin{grammar}
-<arguments> ::= <datatypes>
-\end{grammar}
-
-\begin{grammar}
-<variable_declaration> ::= <data_identifier> /\textbackslash w+/ ''='' <datatypes>
-\end{grammar}
-
-\begin{grammar}
-<data_identifier> ::= ''shape''
-\alt ''int''
-\alt ''bool''
-\end{grammar}
-
-\begin{grammar}
-<put> ::= ''put'' <shapes>
-\alt ''put'' <variable>
-\end{grammar}
-
-\begin{grammar}
-<rotate> ::= <datatypes> ''.'' ''rotate'' ''('' <simple_math> '','' <simple_math> '','' <simple_math> '')''
-\alt <datatypes> ''.'' ''rotateX'' ''('' <simple_math>'')''
-\alt <datatypes> ''.'' ''rotateY'' ''('' <simple_math>'')''
-\alt <datatypes> ''.'' ''rotateZ'' ''('' <simple_math>'')''
-\end{grammar}
-
-\begin{grammar}
-<datatypes> ::= <shapes>
-\alt <function_call>
-\alt <expr>
-\end{grammar}
-
-\begin{grammar}
-<shapes> ::= <box>
-\end{grammar}
-
-\begin{grammar}
-<box> ::= ''Box'' ''('' <simple_math> '','' <simple_math> '','' <simple_math> '','' <str> '','' <simple_math> '','' <simple_math> '','' <simple_math> '')''
-\alt ''Box'' ''('' <simple_math> '','' <simple_math> '','' <simple_math> '','' <str> '')''
-\alt ''Box'' ''('' <simple_math> '','' <simple_math> '','' <simple_math> '','' <simple_math> '','' <simple_math> '','' <simple_math> '')''
-\alt ''Box'' ''('' <simple_math> '','' <simple_math> '','' <simple_math> '')''
-\end{grammar}
-
-\begin{grammar}
-<str> ::= ''''' <String> ''''''
-\end{grammar}
-
-\begin{grammar}
-<expr> ::= <simple_math>
-\end{grammar}
-
-\begin{grammar}
-<simple_math> ::= <simple_math> ''+'' <complicated_math>
-\alt <simple_math> ''-'' <complicated_math>
-\end{grammar}
-
-\begin{grammar}
-<complicated_math> ::=  <complicated_math> ''*'' <atom>
-\alt <complicated_math> ''/'' <atom>
-\end{grammar}
-
-\begin{grammar}
-<atom> ::= <Float> 
-\alt ''('' <expr> '')''
-\alt <vatiable>
-\end{grammar}
-
-\begin{grammar}
-<variable> ::= /\textbackslash w+/
-\end{grammar}
-
-\begin{grammar}
-<comparison> ::= <bool>
-\alt <simple_math> <compare> <simple_math>
-\end{grammar}
-
-\begin{grammar}
-<bool> ::= ''true''
-\alt ''false''
-\end{grammar}
-
-\begin{grammar}
-<compare> ::= ''==''
-\alt ''!=''
-\alt ''\textless=''
-\alt ''\textgreater=''
-\alt ''\textless''
-\alt ''\textgreater''
-\end{grammar}
 
 \end{document}
