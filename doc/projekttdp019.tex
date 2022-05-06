@@ -82,7 +82,7 @@ Detta kommer att skriva ut en box på koordinaterna (0, 0, 0) med standardfärge
 \newpage
 
 \subsubsection{Exekvera programmet}
-För att köra en Put fil så skrivs ``ruby parser.rb <filnamn>'' i en terminal stående i mappen där språket ligger. Se figur 4.
+För att köra en Put fil så skrivs ``ruby Put.rb <filnamn>'' i en terminal stående i mappen där språket ligger. Se figur 4.
 
 \begin{figure} [h]
   \includegraphics[scale=0.7]{execute}
@@ -128,9 +128,9 @@ Put innehåller tre olika typer av operatorer, aritmetiska operatorer, jämföre
 
 
 \subsubsection{Villkorsatser}
-I Put så finns det If-satser, dessa if-satser beter sig precis som if-satser gör i andra språk. En if-sats är uppbyggd av tre delar där de sista två är valfria. Dessa delar är IF, ELSE IF och ELSE.
+I Put så finns det If-satser, dessa if-satser beter sig precis som if-satser gör i andra språk. En if-sats är uppbyggd av tre delar där de sista två är valfria. Dessa delar är IF, ELSEIF och ELSE.
 
-IF och ELSE IF tar in villkor och körs endast om villkoret är sannt. ELSE är endast till för om IF eller ELSE IF inte är sannt.
+IF och ELSEIF tar in villkor och körs endast om villkoret är sant. ELSE är endast till för om IF eller ELSEIF inte är sant.
 
 \begin{figure} [h]
   \includegraphics[scale=0.5]{if}
@@ -140,7 +140,7 @@ IF och ELSE IF tar in villkor och körs endast om villkoret är sannt. ELSE är 
 \newpage
 
 \subsubsection{Repititionssats}
-Put innehåller repitionssatsen ``while'' vilket fungerar snarlikt andra språk. ``While'' har ett villkorsuttryck vilket omberäknas varje varv, om villkorsuttrycket är sannt så körs while-loopen om inte så stannas den.
+Put innehåller repitionssatsen ``while'' vilket fungerar snarlikt andra språk. ``While'' har ett villkorsuttryck vilket omberäknas varje varv, om villkorsuttrycket är sant så körs while-loopen om inte så stannas den.
 
 \begin{figure} [h]
   \includegraphics[scale=0.5]{while}
@@ -216,7 +216,7 @@ Mellanslag = Rör kameran uppåt
 Denna sektionen kommer att förklara uppbyggnaden av Put och vad som sker när ett Put-program exekveras.
 
 \subsection{Körbart program}
-För att exekvera en fil med Put så anges filens namn som ett argument till filen ``Put.rb''. Filens existens kommer då att verifieras för att sedan bli inläst och tolkad av språket.
+För att exekvera en fil med Put så anges filens namn som ett argument till filen ``Put.rb'' med filändelsen ``example.put''. Filens existens kommer då att verifieras för att sedan bli inläst och tolkad av språket.
 
 \subsection{Tokens och parsning}
 Put använder sig av filen ``rdparser.rd'', som blev tillhandahållen i kursen \emph{TDP007: Konstruktion av datorspråk}, för att utföra den lexikaliska analysen. 
@@ -226,21 +226,21 @@ I den lexikaliska analysen bryts källkoden ner till tokens genom matchningar mo
 Efter att den lexikaliska analysen har omvandlat källkoden till tokens så skickas alla tokens till parsern. Parsern kommer att matcha tokens mot reglerna i grammatiken, se sektion \ref{bnf}, för att sedan skapa noder utifrån vilken regel som matchades. Dessa noderna sätts ihop och tillsammans skapar de ett abstrakt syntaxträd.
 
 \subsection{Abstrakt syntaxträd}
-Det abstrakta syntaxträdet är resultatet efter att både lexern och parsern har arbetat med källkoden. Syntaxträdet kommer att bestå av noder som är länkade till varandra där alla noder i grunden utgår ifrån en rot-nod. Denna noden är startpunkten av programmet. Alla noder i trädet har en evalueringsfunktion, "eval(scene)", och det är med hjälp av den evalueringsfunktionen hela programmet kan köras utifrån rot-noden. Ett exempel på ett syntaxträd kan ses i figur \ref{AST}, trädet visar noderna av en funktion med en if-sats som ger olika svar beroende på påståendets sanningsvärde. Svaret av denna funktionen sparas sedan ner som en ny variabel. 
+Det abstrakta syntaxträdet är resultatet efter att både lexern och parsern har arbetat med källkoden. Syntaxträdet kommer att bestå av noder som är länkade till varandra där alla noder i grunden utgår ifrån en rot-nod. Denna noden är startpunkten av programmet. Alla noder i trädet har en evalueringsfunktion, ``eval(scene)'', och det är med hjälp av den evalueringsfunktionen hela programmet kan köras utifrån rot-noden. Ett exempel på ett syntaxträd kan ses i figur \ref{AST}, trädet visar noderna av en funktion med en if-sats som ger olika svar beroende på påståendets sanningsvärde. Svaret av denna funktionen sparas sedan ner som en ny variabel. 
 
 \begin{figure} [h]
   \includegraphics[width = \textwidth]{ASTExample}
-  \caption{Exempel på ett abstrakt syntaxträd}
+  \caption{Abstrakt syntaxträd över en funktion som skapats och blir kallad på}
   \label{AST}
 \end{figure}
 
 \subsection{Evaluering}
-När rot-nodens evalueringsfunktion kallas så kommer den att gå igenom alla noder som ligger direkt under den och kalla på deras evalueringsfunktion. Dessa noderna kommer sedan i sin tur kalla på evalueringsfunktionen i de noderna som är kopplade med dem o.s.v. Denna kedjereaktion kommer få hela trädet att bli evaluerat ända ut i löv-noderna, vilket är de noder som inte håller i andra noder utan bara ren data. Alla de noderna som ligger i mitten av trädet kommer att tolka och/eller modifiera resultatet av evalueringen från de noderna under dem. Exakt vad som händer i dessa noder beror på vilken typ av nod de är, ett exempel för att förtydliga detta är NegaBool-nodens evaluering. 
+När rot-nodens evalueringsfunktion kallas så kommer den att gå igenom alla noder som ligger direkt under den och kalla på deras evalueringsfunktion. Dessa noderna kommer sedan i sin tur kalla på evalueringsfunktionen i de noderna som är kopplade med dem o.s.v. Denna kedjereaktion kommer få hela trädet att bli evaluerat ända ut i löv-noderna, vilket är de noder som inte håller i andra noder utan bara ren data. Alla de noderna som ligger i mitten av trädet kommer att tolka och/eller modifiera resultatet av evalueringen från de noderna under dem. Exakt vad som händer i dessa noder beror på vilken typ av nod de är, ett exempel för att förtydliga detta är Nega\_Bool-nodens evaluering. 
 
-I NegaBools evalueringsfunktion så evaluerar den noden som är kopplad till den. NegaBool vet att resultatet från den nodens evaluering kommer vara i form av ett sant eller falskt värde. NegaBools uppgift är sedan att ta negationen av det värdet, d.v.s. byta sant mot falskt och vice versa, för att sedan returnera det nya värdet som svar på sin egna evalueringsmetod. Alla noders funktionalitet och retur-värden kommer att beskrivas utförligt under sektion \ref{nodeFunk}.
+I Nega\_Bools evalueringsfunktion så evaluerar den noden som är kopplad till den. NegaBool vet att resultatet från den nodens evaluering kommer vara i form av ett sant eller falskt värde. Nega\_Bools uppgift är sedan att ta negationen av det värdet, d.v.s. byta sant mot falskt och vice versa, för att sedan returnera det nya värdet som svar på sin egna evalueringsmetod. Alla noders funktionalitet och retur-värden kommer att beskrivas utförligt under sektion \ref{nodeFunk}.
 
 \subsection{Kodstandard}
-Put har en kodstandard där syntaxen liknar Java. Variablers datatyp ska nämnas vid skapande av variabler och det måste vara en godkänd datatyp för språket (float, bool eller Box). Variabelnamn kan enbart bestå av en sekvens av bokstäver och följer därför camelCase standarden. Block identifieras genom måsvingar \{\} där allt mellan vingarna ingår i blocken. Punkt-operatorn kan användas på en box-nod för att rotera, förflytta och skala den. Indentering är bra för läsbarheten i språket men kommer inte att påverka hur källkoden tolkas då blanksteg ignoreras av parsern. Operatorer använder sig av symboler istället för ord, d.v.s. \&\& istället för ''and'', ! istället för ``not'' o.s.v. 
+Put har en kodstandard där syntaxen liknar Java. Variablers datatyp ska nämnas vid skapande av variabler och det måste vara en godkänd datatyp för språket (float, bool eller Box). Variabelnamn kan enbart bestå av en sekvens av bokstäver och följer därför camelCase standarden. Block identifieras genom mås-vingar \{\} där allt mellan vingarna ingår i blocken. Punkt-operatorn kan användas på en box-nod för att rotera, förflytta och skala den. Indentering är bra för läsbarheten i språket men kommer inte att påverka hur källkoden tolkas då blanksteg ignoreras av parsern. Operatorer använder sig av symboler istället för ord, d.v.s. \&\& istället för ''and'', ! istället för ``not'' o.s.v. 
 
 \subsection{Använda algoritmer}
 Put är skrivet i Ruby och använder Rubys inbyggda funktioner. Put använder även mittsu-ramverket och dess algorithmer och funktioner för modelleringen av 3D-objekt och skapande av en 3D-kanvas. Perspektiv och synfältet på kanvasen hanteras också utav mittsu-ramverkets kameraobjekt, men i Put finns det enbart lättare funktioner för att förflytta kameran i rymden inuti. 
@@ -249,7 +249,7 @@ Put är skrivet i Ruby och använder Rubys inbyggda funktioner. Put använder ä
 Det abstrakta syntaxträdet är uppbyggt av flera noder. Denna sektionen kommer att gå igenom alla noder som finns i språket och beskriva deras funktionalitet samt vad som händer när de evalueras.
 
 \subsubsection{Program}
-Program-noden är rot-noden för det abstrakta syntaxträdet. Den håller en lista med alla noder som skapats i programmets globala scope. När noden evalueras så går den igenom alla noder som är kopplade till den och evaluerar dem. 
+Program är rot-noden för det abstrakta syntaxträdet. Den håller en lista med alla noder som skapats i programmets globala scope. När noden evalueras så går den igenom alla noder som är kopplade till den och evaluerar dem. 
 
 \subsubsection{Function_declaration}
 Function\_declaration-noden skapar en funktion i programmet. Noden samlar in information om vad funktionen ska heta, vilka argument som ska användas och deras namn samt sparar en Block-nod med den kod som ska köras när funktionen kallas. När noden evalueras så lägger den till funktionen i en hash-tabell av de funktioner som är tillgängliga i programmet. Den använder funktionens namn som nyckel och noden själv som värde. 
@@ -267,17 +267,17 @@ Block-noden är en behållare för de noderna som ska evalueras inuti någon sty
 \subsubsection{Return}
 Return-noden är en styrstrukturnod. Blir den påträffad under en Function\_Call-nods evaluering så håller den i data som ska returneras tillbaka till Function\_Call-noden. När noden evalueras så returnerar den sig själv så att andra styrstrukturer lättare kan verifiera om en Return-nod har blivit påträffad. Det finns en extra stödfunktion, ``value(scene)'', för att få ut den evaluerade datan som finns inuti noden, d.v.s. datan som Function\_Call-noden vill åt.
 
-\subsubsection{IfNode}
-IfNode-noden är en styrstruktursnod. Den har alltid ett påstående i form av en BoolChain-nod och en Block-nod om påståendet är sant samt eventuellt en Block-nod om påståendet är falskt. När noden evalueras så evaluerar den BoolChain-noden och om resultatet blev sant så evaluerar den sant-Block-noden. Om resultatet från evalueringen var falskt så evaluerar falskt-Block-noden om en sådan existerar.
+\subsubsection{If}
+If-noden är en styrstruktursnod. Den har alltid ett påstående i form av en BoolChain-nod och en Block-nod om påståendet är sant samt eventuellt en Block-nod om påståendet är falskt. När noden evalueras så evaluerar den BoolChain-noden och om resultatet blev sant så evaluerar den sant-Block-noden. Om resultatet från evalueringen var falskt så evaluerar falskt-Block-noden om en sådan existerar.
 
-\subsubsection{If_ElseIfNode}
-If\_ElseIfNode-noden en styrstruktursnod. Den är väldigt lik IfNode-noden men har utöver den även en lista med ElseIfNode-noder. När noden evalueras så evaluerar den BoolChain-noden och om resultatet blev sant så evaluerar den sant-Block-noden, precis som IfNode-noden. Däremot om resultatet från evalueringen blev falskt så går den igenom alla ElseIfNode-noder och evaluerar dem en efter en. Om en evaluering resulterar i en Return-nod så returneras den noden direkt och restrerande evalueringar upphör, om evalueringen resulterar i ett sant värde så körs inte heller restrerande evalueringar. Om resultaten från alla evalueringar var falska så evaluerar noden dess falskt-Block-nod om en sådan existerar.
+\subsubsection{If_ElseIf}
+If\_ElseIf-noden en styrstruktursnod. Den är väldigt lik If-noden men har utöver den även en lista med ElseIfNode-noder. När noden evalueras så evaluerar den Bool\_Chain-noden och om resultatet blev sant så evaluerar den sant-Block-noden, precis som If-noden. Däremot om resultatet från evalueringen blev falskt så går den igenom alla ElseIfNode-noder och evaluerar dem en efter en. Om en evaluering resulterar i en Return-nod så returneras den noden direkt och restrerande evalueringar upphör, om evalueringen resulterar i ett sant värde så körs inte heller restrerande evalueringar. Om resultaten från alla evalueringar var falska så evaluerar noden dess falskt-Block-nod om en sådan existerar.
 
-\subsubsection{ElseIFNode}
-ElseIfNode-noden är en styrstruktursnod. Den är också lik IfNode-noden men har ingen Block-nod om påståendet skulle vara falskt. När noden evalueras så evaluerar den BoolChain-noden och om resultatet blev sant så evaluerar den Block-noden. Om evalueringen av Block-noden resulterade i en Return-Nod så returneras den noden, annars så returneras hurvida påståendet i BoolChain-noden var sant eller inte.
+\subsubsection{ElseIF}
+ElseIf-noden är en styrstruktursnod. Den är också lik If-noden men har ingen Block-nod om påståendet skulle vara falskt. När noden evalueras så evaluerar den BoolChain-noden och om resultatet blev sant så evaluerar den Block-noden. Om evalueringen av Block-noden resulterade i en Return-Nod så returneras den noden, annars så returneras hurvida påståendet i BoolChain-noden var sant eller inte.
 
-\subsubsection{WhileNode}
-WhileNode-noden är en styrstruktursnod. Den har ett påstående i form av en BoolChain-nod och en Block-nod. När noden evalueras så körs en vanlig while-loop i Ruby, den kommer att köras så länge BoolChain-noden evalueras till sant och det som händer inuti loopen är att Block-noden evalueras gång på gång. Loopen bryts om antingen en Return-nod har påträffats inuti loopen eller när BoolChain-noden inte längre evalueras till sant.
+\subsubsection{While}
+While-noden är en styrstruktursnod. Den har ett påstående i form av en Bool\_Chain-nod och en Block-nod. När noden evalueras så körs en vanlig while-loop i Ruby, den kommer att köras så länge Bool\_Chain-noden evalueras till sant och det som händer inuti loopen är att Block-noden evalueras gång på gång. Loopen bryts om antingen en Return-nod har påträffats inuti loopen eller när BoolChain-noden inte längre evalueras till sant.
 
 \subsubsection{Put}
 Put-noden ansvarar för utskriften av 3D objekt. Put håller i antingen en Box-nod eller en Vaiable\_Call-nod som refererar till en Box-nod. När noden evalueras så kallar den på Box-nodens stödfunktion "add\_to\_scene(scene)" som lägger till en kopia av den nuvarande boxen till rendreraren inuti Scene-noden. Detta är funktionen som får saker att bli placerade på kanvasen.
