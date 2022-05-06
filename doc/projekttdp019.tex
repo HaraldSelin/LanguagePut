@@ -1,10 +1,18 @@
 \documentclass{projekttdp019}
 \usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
 \usepackage{syntax}
 \usepackage{graphicx}
 \usepackage[export]{adjustbox}
 \usepackage{wrapfig}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstloadlanguages{Ruby}
+\lstset{%
+basicstyle=\ttfamily\color{black},
+commentstyle = \ttfamily\color{red},
+keywordstyle=\ttfamily\color{blue},
+stringstyle=\color{orange}}
 
 
 
@@ -237,7 +245,7 @@ Det abstrakta syntaxträdet är resultatet efter att både lexern och parsern ha
 \subsection{Evaluering}
 När rot-nodens evalueringsfunktion kallas så kommer den att gå igenom alla noder som ligger direkt under den och kalla på deras evalueringsfunktion. Dessa noderna kommer sedan i sin tur kalla på evalueringsfunktionen i de noderna som är kopplade med dem o.s.v. Denna kedjereaktion kommer få hela trädet att bli evaluerat ända ut i löv-noderna, vilket är de noder som inte håller i andra noder utan bara ren data. Alla de noderna som ligger i mitten av trädet kommer att tolka och/eller modifiera resultatet av evalueringen från de noderna under dem. Exakt vad som händer i dessa noder beror på vilken typ av nod de är, ett exempel för att förtydliga detta är Nega\_Bool-nodens evaluering. 
 
-I Nega\_Bools evalueringsfunktion så evaluerar den noden som är kopplad till den. NegaBool vet att resultatet från den nodens evaluering kommer vara i form av ett sant eller falskt värde. Nega\_Bools uppgift är sedan att ta negationen av det värdet, d.v.s. byta sant mot falskt och vice versa, för att sedan returnera det nya värdet som svar på sin egna evalueringsmetod. Alla noders funktionalitet och retur-värden kommer att beskrivas utförligt under sektion \ref{nodeFunk}.
+I Nega\_Bools evalueringsfunktion så evaluerar den noden som är kopplad till den. Nega\_Bool vet att resultatet från den nodens evaluering kommer vara i form av ett sant eller falskt värde. Nega\_Bools uppgift är sedan att ta negationen av det värdet, d.v.s. byta sant mot falskt och vice versa, för att sedan returnera det nya värdet som svar på sin egna evalueringsmetod. Alla noders funktionalitet och retur-värden kommer att beskrivas utförligt under sektion \ref{nodeFunk}.
 
 \subsection{Kodstandard}
 Put har en kodstandard där syntaxen liknar Java. Variablers datatyp ska nämnas vid skapande av variabler och det måste vara en godkänd datatyp för språket (float, bool eller Box). Variabelnamn kan enbart bestå av en sekvens av bokstäver och följer därför camelCase standarden. Block identifieras genom mås-vingar \{\} där allt mellan vingarna ingår i blocken. Punkt-operatorn kan användas på en box-nod för att rotera, förflytta och skala den. Indentering är bra för läsbarheten i språket men kommer inte att påverka hur källkoden tolkas då blanksteg ignoreras av parsern. Operatorer använder sig av symboler istället för ord, d.v.s. \&\& istället för ''and'', ! istället för ``not'' o.s.v. 
@@ -268,16 +276,16 @@ Block-noden är en behållare för de noderna som ska evalueras inuti någon sty
 Return-noden är en styrstrukturnod. Blir den påträffad under en Function\_Call-nods evaluering så håller den i data som ska returneras tillbaka till Function\_Call-noden. När noden evalueras så returnerar den sig själv så att andra styrstrukturer lättare kan verifiera om en Return-nod har blivit påträffad. Det finns en extra stödfunktion, ``value(scene)'', för att få ut den evaluerade datan som finns inuti noden, d.v.s. datan som Function\_Call-noden vill åt.
 
 \subsubsection{If}
-If-noden är en styrstruktursnod. Den har alltid ett påstående i form av en BoolChain-nod och en Block-nod om påståendet är sant samt eventuellt en Block-nod om påståendet är falskt. När noden evalueras så evaluerar den BoolChain-noden och om resultatet blev sant så evaluerar den sant-Block-noden. Om resultatet från evalueringen var falskt så evaluerar falskt-Block-noden om en sådan existerar.
+If-noden är en styrstruktursnod. Den har alltid ett påstående i form av en Bool\_Chain-nod och en Block-nod om påståendet är sant samt eventuellt en Block-nod om påståendet är falskt. När noden evalueras så evaluerar den Bool\_Chain-noden och om resultatet blev sant så evaluerar den sant-Block-noden. Om resultatet från evalueringen var falskt så evaluerar falskt-Block-noden om en sådan existerar.
 
 \subsubsection{If_ElseIf}
-If\_ElseIf-noden en styrstruktursnod. Den är väldigt lik If-noden men har utöver den även en lista med ElseIfNode-noder. När noden evalueras så evaluerar den Bool\_Chain-noden och om resultatet blev sant så evaluerar den sant-Block-noden, precis som If-noden. Däremot om resultatet från evalueringen blev falskt så går den igenom alla ElseIfNode-noder och evaluerar dem en efter en. Om en evaluering resulterar i en Return-nod så returneras den noden direkt och restrerande evalueringar upphör, om evalueringen resulterar i ett sant värde så körs inte heller restrerande evalueringar. Om resultaten från alla evalueringar var falska så evaluerar noden dess falskt-Block-nod om en sådan existerar.
+If\_ElseIf-noden en styrstruktursnod. Den är väldigt lik If-noden men har utöver den även en lista med ElseIf-noder. När noden evalueras så evaluerar den Bool\_Chain-noden och om resultatet blev sant så evaluerar den sant-Block-noden, precis som If-noden. Däremot om resultatet från evalueringen blev falskt så går den igenom alla ElseIf-noder och evaluerar dem en efter en. Om en evaluering resulterar i en Return-nod så returneras den noden direkt och restrerande evalueringar upphör, om evalueringen resulterar i ett sant värde så körs inte heller restrerande evalueringar. Om resultaten från alla evalueringar var falska så evaluerar noden dess falskt-Block-nod om en sådan existerar.
 
 \subsubsection{ElseIF}
-ElseIf-noden är en styrstruktursnod. Den är också lik If-noden men har ingen Block-nod om påståendet skulle vara falskt. När noden evalueras så evaluerar den BoolChain-noden och om resultatet blev sant så evaluerar den Block-noden. Om evalueringen av Block-noden resulterade i en Return-Nod så returneras den noden, annars så returneras hurvida påståendet i BoolChain-noden var sant eller inte.
+ElseIf-noden är en styrstruktursnod. Den är också lik If-noden men har ingen Block-nod om påståendet skulle vara falskt. När noden evalueras så evaluerar den Bool\_Chain-noden och om resultatet blev sant så evaluerar den Block-noden. Om evalueringen av Block-noden resulterade i en Return-Nod så returneras den noden, annars så returneras hurvida påståendet i Bool\_Chain-noden var sant eller inte.
 
 \subsubsection{While}
-While-noden är en styrstruktursnod. Den har ett påstående i form av en Bool\_Chain-nod och en Block-nod. När noden evalueras så körs en vanlig while-loop i Ruby, den kommer att köras så länge Bool\_Chain-noden evalueras till sant och det som händer inuti loopen är att Block-noden evalueras gång på gång. Loopen bryts om antingen en Return-nod har påträffats inuti loopen eller när BoolChain-noden inte längre evalueras till sant.
+While-noden är en styrstruktursnod. Den har ett påstående i form av en Bool\_Chain-nod och en Block-nod. När noden evalueras så körs en vanlig while-loop i Ruby, den kommer att köras så länge Bool\_Chain-noden evalueras till sant och det som händer inuti loopen är att Block-noden evalueras gång på gång. Loopen bryts om antingen en Return-nod har påträffats inuti loopen eller när Bool\_Chain-noden inte längre evalueras till sant.
 
 \subsubsection{Put}
 Put-noden ansvarar för utskriften av 3D objekt. Put håller i antingen en Box-nod eller en Vaiable\_Call-nod som refererar till en Box-nod. När noden evalueras så kallar den på Box-nodens stödfunktion "add\_to\_scene(scene)" som lägger till en kopia av den nuvarande boxen till rendreraren inuti Scene-noden. Detta är funktionen som får saker att bli placerade på kanvasen.
@@ -295,17 +303,17 @@ Variable\_Call-noden hanterar en kallelse på en variabel. Den sparar namnet på
 \subsubsection{Box}
 Box-noden är en användargränssnitts-nod till mittsu-ramverket och den symboliserar en låda. Den håller all data rörande en mittsu-box (ett Mittsu::Mesh objekt med både en Mittsu::BoxGeometry och en Mittsu::MeshBasicMaterial), men i språket Put kan boxen enbart ändra position i rymden, skalningen, färgen samt dess rotationer kring olika axlar. När noden evalueras så uppdaterar den sin position och skalning utifrån nodens internt sparad data och därefter returnerar den sig själv så att andra noder kan använda sig utav Box-noden. Den har stödfunktioner för att påverka rotationen, positionen och skalningen. 
 
-\subsubsection{RotationNode}
-RotationNode-noden är en nod som samspelar med användargränssnitts-noder. Den samlar in information om vilken Box-nod som ska roteras, vilken axel den noden ska roteras kring samt hur många radianer den ska roteras, alternativt hur många radianer den ska rotera kring alla tre axlarna. När noden evalueras så roterar den boxen kring den angivna axeln alternativt kring alla tre axlarna om alla tre blivit angivna.
+\subsubsection{Rotation}
+Rotation-noden är en nod som samspelar med användargränssnitts-noder. Den samlar in information om vilken Box-nod som ska roteras, vilken axel den noden ska roteras kring samt hur många radianer den ska roteras, alternativt hur många radianer den ska rotera kring alla tre axlarna. När noden evalueras så roterar den boxen kring den angivna axeln alternativt kring alla tre axlarna om alla tre blivit angivna.
 
-\subsubsection{BoolChain}
-BoolChain-noden jämför två booleska uttryck. Den samlar in information om de två uttrycken samt en jämförelseoperator mellan dessa uttryck. När noden evalueras så evaluerar den de båda booleska uttrycken och jämför dess värden med jämförelseoperatorn. Om de två evaluerade uttrycken förhåller sig till varandra på samma sätt som jämförelseoperatorn antyder så returneras sant annars så returneras falskt.
+\subsubsection{Bool_Chain}
+Bool\_Chain-noden jämför två booleska uttryck. Den samlar in information om de två uttrycken samt en jämförelseoperator mellan dessa uttryck. När noden evalueras så evaluerar den de båda booleska uttrycken och jämför dess värden med jämförelseoperatorn. Om de två evaluerade uttrycken förhåller sig till varandra på samma sätt som jämförelseoperatorn antyder så returneras sant annars så returneras falskt.
 
 \subsubsection{Comparison}
-Comparison-noden är lik BoolChain-noden fast för två artimetiska uttryck istället för booleska. Den samlar in information om de två uttrycken samt en jämförelseoperator mellan dessa uttryck. När noden evalueras så evaluerar den de båda artimetiska uttrycken och jämför dess värden med jämförelseoperatorn. Om de två evaluerade uttrycken förhåller sig till varandra på samma sätt som jämförelseoperatorn antyder så returneras sant annars så returneras falskt.
+Comparison-noden är lik Bool\_Chain-noden fast för två artimetiska uttryck istället för booleska. Den samlar in information om de två uttrycken samt en jämförelseoperator mellan dessa uttryck. När noden evalueras så evaluerar den de båda artimetiska uttrycken och jämför dess värden med jämförelseoperatorn. Om de två evaluerade uttrycken förhåller sig till varandra på samma sätt som jämförelseoperatorn antyder så returneras sant annars så returneras falskt.
 
-\subsubsection{NegaBool}
-NegaBool-noden tar negationen av ett sant eller falskt värde. När noden evalueras så returneras motsatsen till vad evalueringen av dess egna nod blev. 
+\subsubsection{Nega_Bool}
+Nega\_Bool-noden tar negationen av ett sant eller falskt värde. När noden evalueras så returneras motsatsen till vad evalueringen av dess egna nod blev. 
 
 \subsubsection{Adder}
 Adder-noden adderar två artimetiska uttryck. När noden evalueras så returneras summan av de två artimetiska uttrycken.
@@ -514,5 +522,295 @@ Våra mål var att klara funktioner, while-loopar samt alla kombinationer av if-
 Vi är väldigt nöjda med vad vi fick ut i slutändan, både eftersom det är väldigt nära vår vision som vi hade i början (självklart inte helt där) och då vi båda var sjuka i början av projektet. Vi har lärt oss otroligt mycket om hur man kan bygga upp ett klass-system representerat av noder, något som vi inte hade någon koll på när vi började det här projektet.
 
 Vi har lärt oss mer om hur ett språk är uppbyggt och hur en parser faktiskt fungerar men trotts det, så känns det fortfarande rätt magiskt hur rdparse fungerar. Hur den lyckas sätta ihop alla noderna och bygga upp det abstrakta syntaxträdet genom att vi enbart ger regler för hur vi vill matcha tokens. Sedan att ``sätta igång'' hela trädet genom att evaluera rot-noden som petar på nästa nod o.s.v. ända ut i löv-noderna är också ett fascinerade fenomen och att förstå hur det fungerar och hänger ihop. Det känns nästan som att man säger till en nod att evalueras och så löser sig alla problemen magiskt, man skjuter upp problemen till en senare nod tills det nästan löser sig automatiskt.
+
+\section{Bilagor}
+
+\begin{lstlisting}[language=Ruby]
+require_relative 'rdparse.rb'
+require_relative 'modules.rb'
+
+class Scene_parser
+  def initialize()
+    @Scene_parser = Parser.new("Scene_parser") do
+      token(/\s*[+-]?([0-9]*[.])?[0-9]+\s*/) {|m| m.to_f }
+      token(/\w+/) {|m| m.to_s}
+      token(/\s+/)
+      token(/./) {|m| m }
+
+      start :program do
+        match(:instructions) {|root_node| Nodes::Program.new(root_node)}
+      end
+      
+      rule :instructions do
+        match(:instructions, :instruction) {|a, b| a + [b]}
+        match(:instruction) {|a| [a]}
+      end
+      
+      rule :instruction do        
+        match(:function_declaration) {|m| [m]}
+        match(:statements) {|m| m}
+      end
+
+      rule :function_declaration do
+      match("Function", String, "(", ")", "{", :block, "}") {|_, name,
+        _, _, _, block, _| Nodes::Function_declaration.new(name, block)}
+      
+      match("Function", String, "(", :function_declaration_params, ")",
+      "{", :block, "}") {|_, name, _, args, _, _, block, _|
+        Nodes::Function_declaration.new(name, block, args)}        
+      end
+
+      rule :function_declaration_params do
+        match(:function_declaration_params, ",", :words) {|a, _, b| a + [b]}
+        match(:words) {|m| [m]}
+      end
+      rule :words do
+        match(/\w+/) {|m| m}
+      end
+
+      rule :block do
+        match(:statements) {|a| Nodes::Block.new(a)}
+      end
+
+      rule :statements do
+        match(:statements, :statement) {|a, b| a + [b]}
+        match(:statement) {|a| [a]}
+      end
+
+      rule :statement do
+        match(:return) {|m| m}
+        match(:if) {|m| m}
+        match(:while) {|m| m}
+        match(:variable_declaration) {|m| m}
+        match(:function_call) {|m| m}
+        match(:put){|m| m}
+        match(:rotate){|m| m}
+      end
+
+      rule :return do
+        match("return", :datatypes) {|_, data| Nodes::Return.new(data)}
+      end   
+
+      rule :if do
+      match("if", "(", :bool_chain, ")", "{", :block, "}", :elseif_multiple,
+      "else", "{", :block, "}") {|_, _, compare, _, _, block, _, nodes, _, _,
+        elseblock, _| Nodes::If_ElseIf.new(compare, block, nodes, elseblock)}
+
+      match("if", "(", :bool_chain, ")", "{", :block, "}", :elseif_multiple)
+      {|_, _, compare, _, _, block, _, nodes| Nodes::If_ElseIf.new(compare,
+        block, nodes)}
+
+      match("if", "(", :bool_chain, ")", "{", :block, "}", "else", "{", :block,
+        "}") {|_, _, compare, _, _, block, _, _, _, elseblock, _|
+        Nodes::If.new(compare, block, elseblock)}
+
+      match("if", "(", :bool_chain, ")", "{", :block, "}") {|_, _, compare,
+        _, _, block, _| Nodes::If.new(compare, block)}       
+      end
+
+      rule :elseif_multiple do
+      match(:elseif_multiple, :elseif) {|a, b| a + [b]}
+      match(:elseif) {|a| [a]}
+      end
+
+      rule :elseif do
+      match("elseif", "(", :bool_chain, ")", "{",:block, "}"){|_, _, compare,
+        _, _, block, _| Nodes::ElseIf.new(compare, block)}
+      end
+
+      rule :while do
+      match("while", "(", :comparison, ")", "{", :block, "}") {|_, _, compare,
+        _, _, block, _| Nodes::While.new(compare, block)}
+      end
+         
+      rule :function_call do
+        match(/\w+/, "(", ")") {|name, _, _| Nodes::Function_Call.new(name)}
+        match(/\w+/, "(", :function_call_params, ")") {|name, _, args, _|
+          Nodes::Function_Call.new(name, args)}
+      end
+
+      rule :function_call_params do
+        match(:arguments) {|m| Nodes::Param.new(m)}
+      end
+
+      rule :arguments do
+        match(:arguments, ",", :argument) {|a, _, b| a + [b]}
+        match(:argument) {|a| [a]}
+      end
+
+      rule :argument do
+        match(:datatypes) {|a| [a]}
+      end
+
+      rule :variable_declaration do
+      match(:data_identifier, /\w+/, "=", :datatypes){| _, name, _, type|
+        Nodes::Variable.new(name, type)}
+      
+      match(/\w+/, "=", :datatypes){| name, _, type|
+        Nodes::Variable_Update.new(name, type)}        
+      end
+      
+      rule :data_identifier do
+        match("shape") {|m| m}
+        match("float") {|m| m}
+        match("bool") {|m| m}
+      end   
+      
+      rule :put do
+        match("put", :shapes) {|_, m| Nodes::Put.new(m)}
+        match("put", :variable) {|_, m| Nodes::Put.new(m)}
+      end
+
+      rule :rotate do
+      match(:datatypes, ".", "rotate", "(", :simple_math, ",", :simple_math,
+      ",",:simple_math,")"){|shape, _, _, _, x_axis, _, y_axis, _, z_axis, _|
+        Nodes::Rotation.new(shape, "all", x_axis, y_axis, z_axis)}
+      
+      match(:datatypes, ".", "rotateX", "(", :simple_math, ")"){|shape,
+        _, _, _, degree, _| Nodes::Rotation.new(shape, "x", degree)}
+      
+      match(:datatypes, ".", "rotateY", "(", :simple_math, ")"){|shape,
+        _, _, _, degree, _| Nodes::Rotation.new(shape, "y", degree)}
+      
+      match(:datatypes, ".", "rotateZ", "(", :simple_math, ")"){|shape,
+        _, _, _, degree, _| Nodes::Rotation.new(shape, "z", degree)}
+      end
+      
+      rule :datatypes do
+        match(:shapes){|m| m}
+        match(:function_call) {|m| m}
+        match(:expr) {|m| m}
+      end
+      
+      rule :shapes do
+        match(:box){|m| m}
+      end
+      
+      rule :box do  
+      match("Box", "(", :simple_math, ",", :simple_math, ",", :simple_math, ",",
+      :str, ",", :simple_math, ",", :simple_math, ",", :simple_math, ")")
+      {|_, _,  pos_x, _, pos_y, _, pos_z, _, color, _, size_x, _, size_y, _, size_z,
+        _| Nodes::Box.new(pos_x, pos_y, pos_z, color, size_x, size_y, size_z)}
+         
+      match("Box", "(", :simple_math, ",", :simple_math, ",", :simple_math, ",",
+      :str, ")") {|_, _,  pos_x, _, pos_y, _, pos_z, _, color, _,|
+        Nodes::Box.new(pos_x, pos_y, pos_z, color, Nodes::FloatNode.new(1),
+        Nodes::FloatNode.new(1), Nodes::FloatNode.new(1))}
+         
+      match("Box", "(", :simple_math, ",", :simple_math, ",", :simple_math, ",",
+      :simple_math, ",", :simple_math, ",", :simple_math,  ")") {|_, _,  pos_x, _,
+        pos_y, _, pos_z, _, size_x, _, size_y, _, size_z, _| Nodes::Box.new(pos_x,
+        pos_y, pos_z, "white", size_x, size_y, size_z)}
+         
+      match("Box", "(", :simple_math, ",", :simple_math, ",", :simple_math, ")")
+      {|_, _,  pos_x, _, pos_y, _, pos_z, _,| Nodes::Box.new(pos_x, pos_y, pos_z,
+        "white", Nodes::FloatNode.new(1), Nodes::FloatNode.new(1),
+        Nodes::FloatNode.new(1))} 
+      end
+
+      rule :str do
+        match("\"", String, "\"") {|_, m, _| m}
+      end
+
+      rule :expr do
+        match(:simple_math) {|m| m}  
+      end
+
+      rule :simple_math do
+      match(:simple_math, "+", :complicated_math) {|a, _, b|
+        Nodes::Adder.new(a, b)}
+      
+      match(:simple_math, "-", :complicated_math) {|a,_,b|
+        Nodes::Subtracter.new(a,b)}
+      
+        match(:complicated_math)
+      end
+
+      rule :complicated_math do
+      match(:complicated_math, "*", :atom) {|a, _, b|
+        Nodes::Multiplier.new(a,b)}
+      
+      match(:complicated_math, "/", :atom) {|a, _, b|
+        Nodes::Divider.new(a,b)}
+        match(:atom)
+      end
+
+      rule :comparison do
+        match("!", :comparison){|_, a| Nodes::Nega_Bool.new(a)}
+        match(:bool) {|m| m}
+        match(:simple_math, :compare, :simple_math) {|a, b, c|
+          Nodes::Comparison.new(a, b, c)}
+      end
+
+      rule :bool_chain do
+      match(:bool_chain, :bool_compare, :comparison){|a, b, c|
+        Nodes::Bool_Chain.new(a, b, c)}
+      
+        match(:comparison)
+      end      
+
+      rule :bool do
+        match("true") {|m| Nodes::BoolNode.new(m)}
+        match("false") {|m| Nodes::BoolNode.new(m)}
+      end
+      
+      rule :compare do
+        match("=", "=") {|m, n| m + n}
+        match("!", "=") {|m, n| m + n}
+        match(">", "=") {|m, n| m + n}
+        match("<", "=") {|m, n| m + n}
+        match("<") {|m| m}
+        match(">") {|m| m}
+      end
+
+      rule :bool_compare do
+        match("&", "&") {|m, n| m + n}
+        match("|", "|") {|m, n| m + n}
+      end
+      
+      rule :atom do
+        match(Float) {|m| Nodes::FloatNode.new(m)}
+        match("(", :expr, ")") {|_, m, _| m}
+        match(:variable) {|m| m}
+      end
+  
+      rule :variable do
+        match(/\w+/){|m| Nodes::Variable_Call.new(m)}
+      end
+    end
+  end
+  
+  def start
+    if ARGV.length >= 1 
+      file = File.open(ARGV[0])
+      text = file.read
+      if(file.eof?)
+        root_node = @Scene_parser.parse text
+        scene = Nodes::Scene.new()
+        puts "#{root_node.eval(scene)}"
+      end
+    else
+      puts "Wrong number of arguments"
+    end
+  end
+  
+  def log(state = false)
+    if state
+      @Scene_parser.logger.level = Logger::DEBUG
+    else
+      @Scene_parser.logger.level = Logger::WARN
+    end
+  end 
+end
+
+def main()
+  s = Scene_parser.new
+  s.log
+  s.start
+end
+
+main
+
+\end{lstlisting}
 
 \end{document}
