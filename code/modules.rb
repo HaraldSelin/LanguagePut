@@ -1,4 +1,3 @@
-# coding: utf-8
 require 'mittsu'
 
 module Nodes
@@ -144,8 +143,6 @@ module Nodes
       end
     end
   end
-
-
 
   class Block
     def initialize(content)

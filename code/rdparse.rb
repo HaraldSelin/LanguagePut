@@ -227,5 +227,4 @@ class Parser
     # Basically calls memberfunction "match(*pattern, &block)
     @current_rule.send(:match, *pattern, &block)
   end
-
 end

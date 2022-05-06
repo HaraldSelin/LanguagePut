@@ -90,7 +90,7 @@ Detta kommer att skriva ut en box på koordinaterna (0, 0, 0) med standardfärge
 \newpage
 
 \subsubsection{Exekvera programmet}
-För att köra en Put fil så skrivs ``ruby Put.rb <filnamn>'' i en terminal stående i mappen där språket ligger. Se figur 4.
+För att köra en Put-fil så skrivs ``ruby Put.rb <filnamn>'' i en terminal stående i mappen där språket ligger. Se figur 4.
 
 \begin{figure} [h]
   \includegraphics[scale=0.7]{execute}
@@ -119,7 +119,7 @@ Variabel-namn kan endast bestå av ord, det vill säga inga nummer. En variabel 
 \end{figure}
 
 \subsubsection{Operatorer}
-Put innehåller tre olika typer av operatorer, aritmetiska operatorer, jämförelseoperatorer och logiska operatorer. Priotiteringarna i de aritmetiska operationerna följer matematisk standard.
+Put innehåller tre olika typer av operatorer, aritmetiska operatorer, jämförelseoperatorer och logiska operatorer. Prioriteringarna i de aritmetiska operationerna följer matematisk standard.
 
 \begin{itemize}
 
@@ -142,7 +142,7 @@ IF och ELSEIF tar in villkor och körs endast om villkoret är sant. ELSE är en
 
 \begin{figure} [h]
   \includegraphics[scale=0.5]{if}
-  \caption{If, Elseif och Else exempel. Skriver ut i else-satsen}
+  \caption{If, ElseIf och Else exempel. Skriver ut i else-satsen}
 \end{figure}
 
 \newpage
@@ -221,13 +221,13 @@ Mellanslag = Rör kameran uppåt
 \newpage
 
 \section{Systemdokumentation}
-Denna sektionen kommer att förklara uppbyggnaden av Put och vad som sker när ett Put-program exekveras.
+Denna sektionen förklara uppbyggnaden av Put och vad som sker när ett Put-program exekveras. För full källkod av projektet se sektioner \ref{bilaga1}, \ref{bilaga2} och \ref{bilaga3}
 
 \subsection{Körbart program}
 För att exekvera en fil med Put så anges filens namn som ett argument till filen ``Put.rb'' med filändelsen ``example.put''. Filens existens kommer då att verifieras för att sedan bli inläst och tolkad av språket.
 
 \subsection{Tokens och parsning}
-Put använder sig av filen ``rdparser.rd'', som blev tillhandahållen i kursen \emph{TDP007: Konstruktion av datorspråk}, för att utföra den lexikaliska analysen. 
+Put använder sig av filen ``rdparser.rd'', som blev tillhandahållen i kursen \emph{TDP007: Konstruktion av datorspråk}, för att utföra den lexikaliska analysen. Se sektion \ref{bilaga3} för filens innehåll. 
 
 I den lexikaliska analysen bryts källkoden ner till tokens genom matchningar mot reguljära uttryck. De tokens som skapas är antingen siffertal (heltal eller decimaltal), ord, blanksteg eller enskilda specialtecken.
 
@@ -245,7 +245,7 @@ Det abstrakta syntaxträdet är resultatet efter att både lexern och parsern ha
 \subsection{Evaluering}
 När rot-nodens evalueringsfunktion kallas så kommer den att gå igenom alla noder som ligger direkt under den och kalla på deras evalueringsfunktion. Dessa noderna kommer sedan i sin tur kalla på evalueringsfunktionen i de noderna som är kopplade med dem o.s.v. Denna kedjereaktion kommer få hela trädet att bli evaluerat ända ut i löv-noderna, vilket är de noder som inte håller i andra noder utan bara ren data. Alla de noderna som ligger i mitten av trädet kommer att tolka och/eller modifiera resultatet av evalueringen från de noderna under dem. Exakt vad som händer i dessa noder beror på vilken typ av nod de är, ett exempel för att förtydliga detta är Nega\_Bool-nodens evaluering. 
 
-I Nega\_Bools evalueringsfunktion så evaluerar den noden som är kopplad till den. Nega\_Bool vet att resultatet från den nodens evaluering kommer vara i form av ett sant eller falskt värde. Nega\_Bools uppgift är sedan att ta negationen av det värdet, d.v.s. byta sant mot falskt och vice versa, för att sedan returnera det nya värdet som svar på sin egna evalueringsmetod. Alla noders funktionalitet och retur-värden kommer att beskrivas utförligt under sektion \ref{nodeFunk}.
+I Nega\_Bools evalueringsfunktion så evaluerar den noden som är kopplad till den. Nega\_Bool vet att resultatet från den nodens evaluering kommer vara i form av ett sant eller falskt värde. Nega\_Bools uppgift är sedan att ta negationen av det värdet, d.v.s. byta sant mot falskt och vice versa, för att sedan returnera det nya värdet som svar på sin egna evalueringsmetod. Alla noders funktionalitet och retur-värden beskrivs utförligare under sektion \ref{nodeFunk}.
 
 \subsection{Kodstandard}
 Put har en kodstandard där syntaxen liknar Java. Variablers datatyp ska nämnas vid skapande av variabler och det måste vara en godkänd datatyp för språket (float, bool eller Box). Variabelnamn kan enbart bestå av en sekvens av bokstäver och följer därför camelCase standarden. Block identifieras genom mås-vingar \{\} där allt mellan vingarna ingår i blocken. Punkt-operatorn kan användas på en box-nod för att rotera, förflytta och skala den. Indentering är bra för läsbarheten i språket men kommer inte att påverka hur källkoden tolkas då blanksteg ignoreras av parsern. Operatorer använder sig av symboler istället för ord, d.v.s. \&\& istället för ''and'', ! istället för ``not'' o.s.v. 
@@ -279,7 +279,7 @@ Return-noden är en styrstrukturnod. Blir den påträffad under en Function\_Cal
 If-noden är en styrstruktursnod. Den har alltid ett påstående i form av en Bool\_Chain-nod och en Block-nod om påståendet är sant samt eventuellt en Block-nod om påståendet är falskt. När noden evalueras så evaluerar den Bool\_Chain-noden och om resultatet blev sant så evaluerar den sant-Block-noden. Om resultatet från evalueringen var falskt så evaluerar falskt-Block-noden om en sådan existerar.
 
 \subsubsection{If_ElseIf}
-If\_ElseIf-noden en styrstruktursnod. Den är väldigt lik If-noden men har utöver den även en lista med ElseIf-noder. När noden evalueras så evaluerar den Bool\_Chain-noden och om resultatet blev sant så evaluerar den sant-Block-noden, precis som If-noden. Däremot om resultatet från evalueringen blev falskt så går den igenom alla ElseIf-noder och evaluerar dem en efter en. Om en evaluering resulterar i en Return-nod så returneras den noden direkt och restrerande evalueringar upphör, om evalueringen resulterar i ett sant värde så körs inte heller restrerande evalueringar. Om resultaten från alla evalueringar var falska så evaluerar noden dess falskt-Block-nod om en sådan existerar.
+If\_ElseIf-noden en styrstruktursnod. Den är lik If-noden men har utöver den även en lista med ElseIf-noder. När noden evalueras så evaluerar den Bool\_Chain-noden och om resultatet blev sant så evaluerar den sant-Block-noden, precis som If-noden. Däremot om resultatet från evalueringen blev falskt så går den igenom alla ElseIf-noder och evaluerar dem en efter en. Om en evaluering resulterar i en Return-nod så returneras den noden direkt och restrerande evalueringar upphör, om evalueringen resulterar i ett sant värde så körs inte heller restrerande evalueringar. Om resultaten från alla evalueringar var falska så evaluerar noden dess falskt-Block-nod om en sådan existerar.
 
 \subsubsection{ElseIF}
 ElseIf-noden är en styrstruktursnod. Den är också lik If-noden men har ingen Block-nod om påståendet skulle vara falskt. När noden evalueras så evaluerar den Bool\_Chain-noden och om resultatet blev sant så evaluerar den Block-noden. Om evalueringen av Block-noden resulterade i en Return-Nod så returneras den noden, annars så returneras hurvida påståendet i Bool\_Chain-noden var sant eller inte.
@@ -523,7 +523,9 @@ Vi är väldigt nöjda med vad vi fick ut i slutändan, både eftersom det är v
 
 Vi har lärt oss mer om hur ett språk är uppbyggt och hur en parser faktiskt fungerar men trotts det, så känns det fortfarande rätt magiskt hur rdparse fungerar. Hur den lyckas sätta ihop alla noderna och bygga upp det abstrakta syntaxträdet genom att vi enbart ger regler för hur vi vill matcha tokens. Sedan att ``sätta igång'' hela trädet genom att evaluera rot-noden som petar på nästa nod o.s.v. ända ut i löv-noderna är också ett fascinerade fenomen och att förstå hur det fungerar och hänger ihop. Det känns nästan som att man säger till en nod att evalueras och så löser sig alla problemen magiskt, man skjuter upp problemen till en senare nod tills det nästan löser sig automatiskt.
 
+\newpage
 \section{Bilagor}
+\subsection{Bilaga 1: Put.rb} \label{bilaga1}
 
 \begin{lstlisting}[language=Ruby]
 require_relative 'rdparse.rb'
@@ -813,4 +815,817 @@ main
 
 \end{lstlisting}
 
+\newpage
+\subsection{Bilaga 2: modules.rb} \label{bilaga2}
+
+\begin{lstlisting}[language=Ruby]
+require 'mittsu'
+
+module Nodes
+  @@functions = Hash.new
+
+  def self.add_function(name, node)
+    @@functions[name] = node
+  end
+
+  def self.get_function(name)
+    return @@functions[name]
+  end
+
+  @@variables = [Hash.new]
+  @@scope_level = 0
+
+  def self.increment_scope()
+    @@variables.append(Hash.new)
+    @@scope_level += 1
+  end
+
+  def self.decrement_scope()
+    @@variables.pop(@@scope_level)
+    @@scope_level -= 1
+  end
+
+  def self.add_variable(name, object)
+    @@variables[@@scope_level][name] = object
+  end  
+
+  def self.get_variable(name)
+    @@scope_level.downto(0) do |level|
+      if @@variables[level][name]
+        return @@variables[level][name]
+      end      
+    end
+  end
+  
+   def self.get_color(color)
+      case color
+      when "green"
+        return (0x00ff00)
+      when "blue"
+        return (0x003cff)
+      when "red"
+        return (0xff0d00)
+      when "yellow"
+        return (0xffee00)
+      when "black"
+        return (0x000000)
+      when "white"
+        return (0xffffff)
+      else
+        "Color #{color} isn't a valid choice"
+        return (0xffffff)
+      end
+    end
+  
+  class Program
+    def initialize(operations)
+      @operations = operations
+    end
+
+    def eval(scene)
+      @operations.each{|a|
+        a.each {|node| node.eval(scene)}}
+      scene.render()
+    end
+  end
+
+  class Function_declaration 
+    def initialize(name, block, args=nil)
+      @name = name
+      if args != nil
+        @args = args
+      end
+      @block = block      
+    end
+
+     def get_args()
+      return @args
+    end
+
+    def get_block()
+      return @block
+    end
+
+    def eval(scene)
+      Nodes::add_function(@name, self)
+    end   
+  end
+
+  class Function_Call
+    def initialize(name, args=nil)
+      @name = name
+      @args = args
+    end
+
+    def eval(scene)
+      Nodes::increment_scope()
+      @function = Nodes::get_function(@name)
+      @function_args = @function.get_args()
+
+      if @args != nil && @function_args != nil
+        if @args.get_len() == @function_args.length()
+          for i in (0..@args.get_len() - 1) do
+            Nodes::add_variable(@function_args[i], @args.get_node(i))
+          end
+          
+          @return = @function.get_block().eval(scene)
+        else
+        end
+      else
+        @return = @function.get_block().eval(scene)
+      end
+
+      if(@return.class == Nodes::Return)
+        @return = @return.value(scene)
+      end
+     Nodes::decrement_scope()
+      return @return
+    end    
+  end
+
+  class Param
+    def initialize(args)
+      @args = args
+    end
+
+    def get_len()
+      return @args.length()
+    end
+    
+    def eval(scene)            
+    end
+
+    def get_node(index)
+      node = @args[index][0]
+      if node.class == Nodes::Variable_Call
+        return node.eval_get_node()
+      else
+        return node
+      end
+    end
+  end
+
+  class Block
+    def initialize(content)
+      @content = content
+    end
+    
+    def eval(scene)
+      @content.each do |node|
+        if node.class == Nodes::Return
+          return node
+        else
+          eval_node = node.eval(scene)
+          if eval_node.class == Nodes::Return
+            return eval_node
+          end
+        end   
+      end
+    end
+  end
+
+  class Return
+    def initialize(data)
+      @data = data
+    end
+    
+    def eval(scene)
+      self
+    end
+
+    def value(scene)
+      @data.eval(scene)
+    end
+  end
+
+  class If
+    def initialize(compare, block, elseblock=nil)
+      @compare = compare
+      @block = block
+      @elseblock = elseblock     
+    end
+
+    def eval(scene)
+      if @compare.eval(scene)
+        return @block.eval(scene)
+      elsif @elseblock != nil
+        return @elseblock.eval(scene)
+      end
+    end
+  end
+
+  class If_ElseIf
+    def initialize(compare, block, elseifnodes, elseblock=nil)
+      @compare = compare
+      @block = block
+      @elseifnodes = elseifnodes
+      @elseblock = elseblock      
+    end
+
+    def eval(scene)
+      if @compare.eval(scene)
+        return @block.eval(scene)
+      else
+        @elseifnodes.each do |node|
+          @temp = node.eval(scene)
+          if @temp.class == Nodes::Return
+            return @temp
+          else
+            if @temp
+              return -1
+            end
+          end
+        end
+
+        if @elseblock != nil
+          return @elseblock.eval(scene)
+        end
+      end
+    end
+  end
+
+  class ElseIf
+    def initialize(compare, block)
+      @compare = compare
+      @block = block
+    end
+
+    def eval(scene)
+      if @compare.eval(scene)
+        @return = @block.eval(scene)
+        if @return.class == Nodes::Return
+          return @return
+        else
+          return true
+        end
+      else
+        return false
+      end      
+    end
+  end
+
+  class While
+    def initialize(compare, block)
+      @compare = compare
+      @block = block
+    end
+    
+    def eval(scene)
+      while(@compare.eval(scene))
+        @return = @block.eval(scene)
+        
+        if @return.class == Nodes::Return
+          return @return
+        end
+      end      
+    end
+  end
+  
+  class Put
+    def initialize(object)
+      @object = object
+    end
+    
+    def eval(scene)
+      @object = @object.eval(scene)
+      @object.add_to_scene(scene)
+    end
+  end
+
+  class Variable
+    def initialize(name, type)
+      @name = name
+      @type = type
+    end
+
+    def eval(scene)
+      Nodes::add_variable(@name, @type)
+      @type.eval(scene)
+    end
+
+    def get_name()
+      return @name
+    end   
+  end
+
+  class Variable_Update
+    def initialize(name, type)
+      @name = name
+      @type = type    
+    end
+
+    def eval(scene)
+      if Nodes::get_variable(@name)
+        @value = @type.eval(scene)        
+        if @value.class == Float
+          Nodes::add_variable(@name, Nodes::FloatNode.new(@value))
+        elsif @value.class == TrueClass
+          Nodes::add_variable(@name, Nodes::BoolNode.new(@value))
+        elsif @value.class == FalseClass
+          Nodes::add_variable(@name, Nodes::BoolNode.new(@value))
+        else
+          Nodes::add_variable(@name, @type.eval(scene))
+        end
+      end
+    end
+  end
+
+  class Variable_Call
+    def initialize(variable_name)
+      @variable_name = variable_name
+    end
+
+    def get_name()
+      return @variable_name
+    end
+    
+    def eval(scene)
+      Nodes::get_variable(@variable_name).eval(scene)
+    end
+
+    def eval_get_node()  
+      if Nodes::get_variable(@variable_name).class == Nodes::Variable_Call
+        return Nodes::get_variable(@variable_name).eval_get_node()        
+      else
+        return Nodes::get_variable(@variable_name)
+      end
+    end
+  end
+
+  class Box    
+    def initialize(pos_x, pos_y, pos_z, color, size_x, size_y, size_z)
+
+      @pos_x = pos_x
+      @pos_y = pos_y
+      @pos_z = pos_z
+      @color = color
+      @size_x = size_x
+      @size_y = size_y
+      @size_z = size_z
+
+      @box =  Mittsu::Mesh.new(
+        Mittsu::BoxGeometry.new(1, 1, 1),
+        Mittsu::MeshBasicMaterial.new(color: Nodes::get_color(@color))
+      )      
+    end
+
+    def eval(scene)
+      @box.position.set(@pos_x.eval(scene), @pos_y.eval(scene), @pos_z.eval(scene))
+      @box.scale.set(@size_x.eval(scene), @size_y.eval(scene), @size_z.eval(scene))
+     self
+    end
+
+    def rotate(x_axis, y_axis, z_axis)
+      @box.rotation.x += x_axis
+      @box.rotation.y += y_axis
+      @box.rotation.z += z_axis
+    end
+
+    def rotateX(axis)
+      @box.rotation.x += axis
+    end
+    
+    def rotateY(axis)
+      @box.rotation.y += axis      
+    end
+    
+    def rotateZ(axis)
+      @box.rotation.z += axis
+    end
+
+    def add_to_scene(scene)
+      scene.objects << @box.clone
+    end
+  end
+  
+  class Rotation
+    def initialize(shape, axis, x_rotation, y_rotation = nil, z_rotation = nil)
+      @shape = shape
+      @axis = axis
+      @x_rotation = x_rotation
+      @y_rotation = y_rotation
+      @z_rotation = z_rotation
+    end
+    
+    def eval(scene)
+      if @axis == "all"
+      @shape.eval(scene).rotate(@x_rotation.eval(scene),
+      @y_rotation.eval(scene), @z_rotation.eval(scene))
+      
+      elsif  @axis == "x"
+        @shape.eval(scene).rotateX(@x_rotation.eval(scene))
+      elsif  @axis == "y"
+        @shape.eval(scene).rotateY(@x_rotation.eval(scene))
+      elsif   @axis == "z"
+        @shape.eval(scene).rotateZ(@x_rotation.eval(scene))
+      end
+    end
+  end
+  
+  class Comparison
+    def initialize(a, b, c)
+      @a = a
+      @b = b
+      @c = c
+    end
+    
+    def eval(scene)
+      return instance_eval("#{@a.eval(scene)} #{@b} #{@c.eval(scene)}")
+    end
+  end
+
+
+  class Adder
+    def initialize(a, b)
+      @a = a
+      @b = b
+    end
+
+    def eval(scene)
+      return @a.eval(scene) + @b.eval(scene)
+    end    
+  end
+  
+  class Subtracter
+    def initialize(a, b)
+      @a = a
+      @b = b
+    end
+
+    def eval(scene)
+      return @a.eval(scene) - @b.eval(scene)
+    end    
+  end
+
+  class Multiplier
+    def initialize(a, b)
+      @a = a
+      @b = b
+    end
+
+    def eval(scene)
+      return @a.eval(scene) * @b.eval(scene)
+    end   
+  end
+
+  class Divider
+    def initialize(a, b)
+      @a = a
+      @b = b
+    end
+
+    def eval(scene)
+      return @a.eval(scene) / @b.eval(scene)
+    end   
+  end
+
+  class FloatNode
+    def initialize(a)
+      @a = a
+    end
+
+    def eval(scene)
+      return @a
+    end    
+  end
+
+  class Nega_Bool
+    def initialize(a)
+      @a = a
+    end
+
+    def eval(scene)
+       return (not @a.eval(scene))
+    end
+  end
+
+  class Bool_Chain
+    def initialize(a, b, c)
+      @a = a
+      @b = b
+      @c = c
+    end
+
+    def eval(scene)
+      return instance_eval("#{@a.eval(scene)} #{@b} #{@c.eval(scene)}")
+    end
+  end  
+  
+  class BoolNode
+    def initialize(a)
+      case a
+      when "true"
+        @a = true
+      when "false"
+        @a = false
+      else
+        print("Could not assign a value to the BoolNode")
+      end      
+    end
+    
+    def eval(scene)
+      return @a
+    end
+  end
+
+  class Scene
+    attr_accessor :objects
+    def initialize()
+      @objects = []
+      @SCREEN_WIDTH = 800
+      @SCREEN_HEIGHT = 600
+      @ASPECT = @SCREEN_WIDTH.to_f / @SCREEN_HEIGHT.to_f
+      @renderer = Mittsu::OpenGLRenderer.new width: @SCREEN_WIDTH,
+      height: @SCREEN_HEIGHT, title: 'PUT'
+      
+      @mittsuscene = Mittsu::Scene.new
+      @camera = Mittsu::PerspectiveCamera.new(75.0, @ASPECT, 0.1, 1000.0)
+      @camera.position.z = 10.0
+    end
+    
+    def render()
+      for object in objects
+        @mittsuscene.add(object)
+      end
+      
+      @renderer.window.run do
+        if @renderer.window.key_down?(GLFW_KEY_W)
+          @camera.translate_z(-0.1)
+        end
+        if @renderer.window.key_down?(GLFW_KEY_S)
+          @camera.translate_z(0.1)
+        end
+        if @renderer.window.key_down?(GLFW_KEY_A)
+          @camera.translate_x(-0.1)
+        end
+        if @renderer.window.key_down?(GLFW_KEY_D)
+          @camera.translate_x(0.1)
+        end
+        if @renderer.window.key_down?(GLFW_KEY_SPACE)
+          @camera.translate_y(0.1)
+        end
+        if @renderer.window.key_down?(GLFW_KEY_LEFT_CONTROL) or
+        @renderer.window.key_down?(GLFW_KEY_LEFT_SHIFT)
+        
+         @camera.translate_y(-0.1)
+        end
+        
+        if @renderer.window.key_down?(GLFW_KEY_UP)
+          @camera.rotate_x(0.05)
+        end
+        if @renderer.window.key_down?(GLFW_KEY_DOWN)
+          @camera.rotate_x(-0.05)
+        end
+        if @renderer.window.key_down?(GLFW_KEY_LEFT)
+           @camera.rotate_y(0.05)
+        end
+        if @renderer.window.key_down?(GLFW_KEY_RIGHT)
+          @camera.rotate_y(-0.05)
+        end
+        
+        @renderer.render(@mittsuscene, @camera)
+      end
+    end
+  end
+end
+\end{lstlisting}
+
+\newpage
+\subsection{Bilaga 3: rdparse.rb} \label{bilaga3}
+
+\begin{lstlisting}[language=Ruby]
+#!/usr/bin/env ruby
+
+# This file is called rdparse.rb because it implements a Recursive
+# Descent Parser. Read more about the theory on e.g.
+# http://en.wikipedia.org/wiki/Recursive_descent_parser
+
+# 2010-02-11 New version of this file for the 2010 instance of TDP007
+#   which handles false return values during parsing, and has an easy way
+#   of turning on and off debug messages.
+# 2014-02-16 New version that handles { false } blocks and :empty tokens.
+
+require 'logger'
+
+class Rule
+
+  # A rule is created through the rule method of the Parser class, like this:
+  #   rule :term do
+  #     match(:term, '*', :dice) {|a, _, b| a * b }
+  #     match(:term, '/', :dice) {|a, _, b| a / b }
+  #     match(:dice)
+  #   end
+  
+  Match = Struct.new :pattern, :block
+  
+  def initialize(name, parser)
+    @logger = parser.logger
+    # The name of the expressions this rule matches
+    @name = name
+    # We need the parser to recursively parse sub-expressions occurring 
+    # within the pattern of the match objects associated with this rule
+    @parser = parser
+    @matches = []
+    # Left-recursive matches
+    @lrmatches = []
+  end
+  
+  # Add a matching expression to this rule, as in this example:
+  #   match(:term, '*', :dice) {|a, _, b| a * b }
+  # The arguments to 'match' describe the constituents of this expression.
+  def match(*pattern, &block)
+    match = Match.new(pattern, block)
+    # If the pattern is left-recursive, then add it to the left-recursive set
+    if pattern[0] == @name
+      pattern.shift
+      @lrmatches << match
+    else
+      @matches << match
+    end
+  end
+  
+  def parse
+    # Try non-left-recursive matches first, to avoid infinite recursion
+    match_result = try_matches(@matches)
+    return nil if match_result.nil?
+    loop do
+      result = try_matches(@lrmatches, match_result)
+      return match_result if result.nil?
+      match_result = result
+    end
+  end
+
+  private
+  
+  # Try out all matching patterns of this rule
+  def try_matches(matches, pre_result = nil)
+    match_result = nil
+    # Begin at the current position in the input string of the parser
+    start = @parser.pos
+    matches.each do |match|
+      # pre_result is a previously available result from evaluating expressions
+      result = pre_result.nil? ? [] : [pre_result]
+
+      # We iterate through the parts of the pattern, which may be e.g.
+      #   [:expr,'*',:term]
+      match.pattern.each_with_index do |token,index|
+        
+        # If this "token" is a compound term, add the result of
+        # parsing it to the "result" array
+        if @parser.rules[token]
+          result << @parser.rules[token].parse
+          if result.last.nil?
+            result = nil
+            break
+          end
+          @logger.debug("Matched '#{@name} = #{match.pattern[index..-1].inspect}'")
+        else
+          # Otherwise, we consume the token as part of applying this rule
+          nt = @parser.expect(token)
+          if nt
+            result << nt
+            if @lrmatches.include?(match.pattern) then
+              pattern = [@name]+match.pattern
+            else
+              pattern = match.pattern
+            end
+            @logger.debug("Matched token '#{nt}' as part of rule '#{@name}
+            <= #{pattern.inspect}'")
+          else
+            result = nil
+            break
+          end
+        end # pattern.each
+      end # matches.each
+      if result
+        if match.block
+          match_result = match.block.call(*result)
+        else
+          match_result = result[0]
+        end
+        @logger.debug("'#{@parser.string[start..@parser.pos-1]}' matched '#{@name}' and
+        generated '#{match_result.inspect}'") unless match_result.nil?
+        break
+      else
+        # If this rule did not match the current token list, move
+        # back to the scan position of the last match
+        @parser.pos = start
+      end
+    end
+    
+    return match_result
+  end
+end
+
+class Parser
+
+  attr_accessor :pos
+  attr_reader :rules, :string, :logger
+
+  class ParseError < RuntimeError
+  end
+
+  def initialize(language_name, &block)
+    @logger = Logger.new(STDOUT)
+    @lex_tokens = []
+    @rules = {}
+    @start = nil
+    @language_name = language_name
+    instance_eval(&block)
+  end
+  
+  # Tokenize the string into small pieces
+  def tokenize(string)
+    @tokens = []
+    @string = string.clone
+    until string.empty?
+      # Unless any of the valid tokens of our language are the prefix of
+      # 'string', we fail with an exception
+      raise ParseError, "unable to lex '#{string}" unless @lex_tokens.any? do |tok|
+        match = tok.pattern.match(string)
+        # The regular expression of a token has matched the beginning of 'string'
+        if match
+          @logger.debug("Token #{match[0]} consumed")
+          # Also, evaluate this expression by using the block
+          # associated with the token
+          @tokens << tok.block.call(match.to_s) if tok.block
+          # consume the match and proceed with the rest of the string
+          string = match.post_match
+          true
+        else
+          # this token pattern did not match, try the next
+          false
+        end # if
+      end # raise
+    end # until
+  end
+  
+  def parse(string)
+    # First, split the string according to the "token" instructions given.
+    # Afterwards @tokens contains all tokens that are to be parsed. 
+    tokenize(string)
+
+    # These variables are used to match if the total number of tokens
+    # are consumed by the parser
+    @pos = 0
+    @max_pos = 0
+    @expected = []
+    # Parse (and evaluate) the tokens received
+    result = @start.parse
+    # If there are unparsed extra tokens, signal error
+    if @pos != @tokens.size
+      raise ParseError, "Parse error. expected: '#{@expected.join(', ')}',
+      found '#{@tokens[@max_pos]}'"
+    end
+    return result
+  end
+  
+  def next_token
+    @pos += 1
+    return @tokens[@pos - 1]
+  end
+
+  # Return the next token in the queue
+  def expect(tok)
+    return tok if tok == :empty
+    t = next_token
+    if @pos - 1 > @max_pos
+      @max_pos = @pos - 1
+      @expected = []
+    end
+    return t if tok === t
+    @expected << tok if @max_pos == @pos - 1 && !@expected.include?(tok)
+    return nil
+  end
+  
+  def to_s
+    "Parser for #{@language_name}"
+  end
+
+  private
+  
+  LexToken = Struct.new(:pattern, :block)
+  
+  def token(pattern, &block)
+    @lex_tokens << LexToken.new(Regexp.new('\\A' + pattern.source), block)
+  end
+  
+  def start(name, &block)
+    rule(name, &block)
+    @start = @rules[name]
+  end
+  
+  def rule(name,&block)
+    @current_rule = Rule.new(name, self)
+    @rules[name] = @current_rule
+    instance_eval &block # In practise, calls match 1..N times
+    @current_rule = nil
+  end
+  
+  def match(*pattern, &block)
+    # Basically calls memberfunction "match(*pattern, &block)
+    @current_rule.send(:match, *pattern, &block)
+  end
+end
+\end{lstlisting}
 \end{document}
