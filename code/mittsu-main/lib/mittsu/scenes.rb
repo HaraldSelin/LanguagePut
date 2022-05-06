@@ -1,1 +1,0 @@
-require 'mittsu/scenes/scene'
