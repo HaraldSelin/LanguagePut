@@ -2,7 +2,6 @@
 require 'mittsu'
 
 module Nodes
-
   @@functions = Hash.new
 
   def self.add_function(name, node)
@@ -12,8 +11,6 @@ module Nodes
   def self.get_function(name)
     return @@functions[name]
   end
-
-  
 
   @@variables = [Hash.new]
   @@scope_level = 0
@@ -30,19 +27,15 @@ module Nodes
 
   def self.add_variable(name, object)
     @@variables[@@scope_level][name] = object
-  end
-
-  
+  end  
 
   def self.get_variable(name)
     @@scope_level.downto(0) do |level|
       if @@variables[level][name]
         return @@variables[level][name]
-      end
-      
+      end      
     end
   end
-
   
    def self.get_color(color)
       case color
@@ -64,7 +57,6 @@ module Nodes
       end
     end
   
-  
   class Program
     def initialize(operations)
       @operations = operations
@@ -72,8 +64,7 @@ module Nodes
 
     def eval(scene)
       @operations.each{|a|
-          a.each {|b| b.eval(scene)}
-      }
+        a.each {|node| node.eval(scene)}}
       scene.render()
     end
   end
@@ -84,8 +75,7 @@ module Nodes
       if args != nil
         @args = args
       end
-      @block = block
-      
+      @block = block      
     end
 
      def get_args()
@@ -98,8 +88,7 @@ module Nodes
 
     def eval(scene)
       Nodes::add_function(@name, self)
-    end
-    
+    end   
   end
 
   class Function_Call
@@ -111,17 +100,14 @@ module Nodes
     def eval(scene)
       Nodes::increment_scope()
       @function = Nodes::get_function(@name)
-      @func_args = @function.get_args()
+      @function_args = @function.get_args()
 
-      if @args != nil && @func_args != nil
-
-        if @args.get_len() == @func_args.length()
-        
+      if @args != nil && @function_args != nil
+        if @args.get_len() == @function_args.length()
           for i in (0..@args.get_len() - 1) do
-            Nodes::add_variable(@func_args[i], @args.get_node(i))
+            Nodes::add_variable(@function_args[i], @args.get_node(i))
           end
-        
-        
+          
           @return = @function.get_block().eval(scene)
         else
         end
@@ -132,11 +118,9 @@ module Nodes
       if(@return.class == Nodes::Return)
         @return = @return.value(scene)
       end
-
-      Nodes::decrement_scope()
+     Nodes::decrement_scope()
       return @return
-    end
-    
+    end    
   end
 
   class Param
@@ -148,17 +132,15 @@ module Nodes
       return @args.length()
     end
     
-    def eval(scene)
-      
-      
+    def eval(scene)            
     end
 
     def get_node(index)
-      a = @args[index][0]
-      if a.class == Nodes::Variable_Call
-        return a.eval_get_node()
+      node = @args[index][0]
+      if node.class == Nodes::Variable_Call
+        return node.eval_get_node()
       else
-        return a
+        return node
       end
     end
   end
@@ -169,24 +151,17 @@ module Nodes
     def initialize(content)
       @content = content
     end
+    
     def eval(scene)
-      
-     # print("Calling block eval \n\n\n\n\n\n")
-      @content.each do |a|
-       # print(a.class)
-       # print("\n\n")
-        if a.class == Nodes::Return
-          return a
+      @content.each do |node|
+        if node.class == Nodes::Return
+          return node
         else
-
-          eval_node = a.eval(scene)
+          eval_node = node.eval(scene)
           if eval_node.class == Nodes::Return
             return eval_node
           end
-        end
-        
-        
-          
+        end   
       end
     end
   end
@@ -195,22 +170,21 @@ module Nodes
     def initialize(data)
       @data = data
     end
+    
     def eval(scene)
       self
     end
 
     def value(scene)
-      
       @data.eval(scene)
     end
   end
 
-  class IfNode
+  class If
     def initialize(compare, block, elseblock=nil)
       @compare = compare
       @block = block
-      @elseblock = elseblock
-      
+      @elseblock = elseblock     
     end
 
     def eval(scene)
@@ -222,30 +196,25 @@ module Nodes
     end
   end
 
-  class If_ElseIfNode
+  class If_ElseIf
     def initialize(compare, block, elseifnodes, elseblock=nil)
       @compare = compare
       @block = block
       @elseifnodes = elseifnodes
-      @elseblock = elseblock
-      
+      @elseblock = elseblock      
     end
 
     def eval(scene)
-
       if @compare.eval(scene)
         return @block.eval(scene)
-
       else
         @elseifnodes.each do |node|
-
           @temp = node.eval(scene)
-
           if @temp.class == Nodes::Return
             return @temp
           else
             if @temp
-              return 0
+              return -1
             end
           end
         end
@@ -253,13 +222,11 @@ module Nodes
         if @elseblock != nil
           return @elseblock.eval(scene)
         end
-        
       end
-      
     end
   end
 
-  class ElseIfNode
+  class ElseIf
     def initialize(compare, block)
       @compare = compare
       @block = block
@@ -270,50 +237,45 @@ module Nodes
         @return = @block.eval(scene)
         if @return.class == Nodes::Return
           return @return
-
         else
           return true
         end
       else
         return false
-      end
-        
+      end      
     end
   end
 
-  class WhileNode
+  class While
     def initialize(compare, block)
       @compare = compare
       @block = block
     end
+    
     def eval(scene)
-
       while(@compare.eval(scene))
         @return = @block.eval(scene)
-
+        
         if @return.class == Nodes::Return
           return @return
         end
-      end
-      
+      end      
     end
   end
-
   
   class Put
-    def initialize(var)
-      @var = var
+    def initialize(object)
+      @object = object
     end
+    
     def eval(scene)
-      
-      @var = @var.eval(scene)
-      @var.add_to_scene(scene)
+      @object = @object.eval(scene)
+      @object.add_to_scene(scene)
     end
   end
 
   class Variable
-    def initialize(name, type, identifier)
-
+    def initialize(name, type)
       @name = name
       @type = type
     end
@@ -325,22 +287,18 @@ module Nodes
 
     def get_name()
       return @name
-    end
-    
+    end   
   end
 
   class Variable_Update
     def initialize(name, type)
       @name = name
-      @type = type
-
-      
-      
+      @type = type    
     end
+
     def eval(scene)
       if Nodes::get_variable(@name)
-        @value = @type.eval(scene)
-        
+        @value = @type.eval(scene)        
         if @value.class == Float
           Nodes::add_variable(@name, Nodes::FloatNode.new(@value))
         elsif @value.class == TrueClass
@@ -369,16 +327,14 @@ module Nodes
 
     def eval_get_node()  
       if Nodes::get_variable(@variable_name).class == Nodes::Variable_Call
-        return Nodes::get_variable(@variable_name).eval_get_node()
-        
+        return Nodes::get_variable(@variable_name).eval_get_node()        
       else
         return Nodes::get_variable(@variable_name)
       end
     end
   end
 
-  class Box
-    
+  class Box    
     def initialize(pos_x, pos_y, pos_z, color, size_x, size_y, size_z)
 
       @pos_x = pos_x
@@ -389,11 +345,10 @@ module Nodes
       @size_y = size_y
       @size_z = size_z
 
-     @box =  Mittsu::Mesh.new(
+      @box =  Mittsu::Mesh.new(
         Mittsu::BoxGeometry.new(1, 1, 1),
         Mittsu::MeshBasicMaterial.new(color: Nodes::get_color(@color))
-      )
-      
+      )      
     end
 
     def eval(scene)
@@ -413,8 +368,7 @@ module Nodes
     end
     
     def rotateY(axis)
-      @box.rotation.y += axis
-      
+      @box.rotation.y += axis      
     end
     
     def rotateZ(axis)
@@ -426,7 +380,7 @@ module Nodes
     end
   end
   
-  class RotationNode
+  class Rotation
     def initialize(shape, axis, x_rotation, y_rotation = nil, z_rotation = nil)
       @shape = shape
       @axis = axis
@@ -469,8 +423,7 @@ module Nodes
 
     def eval(scene)
       return @a.eval(scene) + @b.eval(scene)
-    end
-    
+    end    
   end
   
   class Subtracter
@@ -481,8 +434,7 @@ module Nodes
 
     def eval(scene)
       return @a.eval(scene) - @b.eval(scene)
-    end
-    
+    end    
   end
 
   class Multiplier
@@ -493,8 +445,7 @@ module Nodes
 
     def eval(scene)
       return @a.eval(scene) * @b.eval(scene)
-    end
-    
+    end   
   end
 
   class Divider
@@ -505,8 +456,7 @@ module Nodes
 
     def eval(scene)
       return @a.eval(scene) / @b.eval(scene)
-    end
-    
+    end   
   end
 
   class FloatNode
@@ -516,11 +466,10 @@ module Nodes
 
     def eval(scene)
       return @a
-    end
-    
+    end    
   end
 
-  class NegaBool
+  class Nega_Bool
     def initialize(a)
       @a = a
     end
@@ -530,7 +479,7 @@ module Nodes
     end
   end
 
-  class BoolChain
+  class Bool_Chain
     def initialize(a, b, c)
       @a = a
       @b = b
@@ -540,49 +489,39 @@ module Nodes
     def eval(scene)
       return instance_eval("#{@a.eval(scene)} #{@b} #{@c.eval(scene)}")
     end
-  end
-  
+  end  
   
   class BoolNode
     def initialize(a)
-
       case a
       when "true"
         @a = true
       when "false"
         @a = false
       else
-        print("hejsan du gjore lite fel nu hörru")
-      end
-        
-        
+        print("Could not assign a value to the BoolNode")
+      end      
     end
+    
     def eval(scene)
       return @a
     end
   end
 
   class Scene
-
-    attr_accessor :objects, :mittsuscene, :camera, :renderer
+    attr_accessor :objects
     def initialize()
-      @datatypes = []
       @objects = []
       @SCREEN_WIDTH = 800
       @SCREEN_HEIGHT = 600
       @ASPECT = @SCREEN_WIDTH.to_f / @SCREEN_HEIGHT.to_f
-
       @renderer = Mittsu::OpenGLRenderer.new width: @SCREEN_WIDTH, height: @SCREEN_HEIGHT, title: 'PUT'
-
       @mittsuscene = Mittsu::Scene.new
-
       @camera = Mittsu::PerspectiveCamera.new(75.0, @ASPECT, 0.1, 1000.0)
       @camera.position.z = 10.0
-
     end
     
     def render()
-
       for object in objects
         @mittsuscene.add(object)
       end
@@ -600,15 +539,12 @@ module Nodes
         if @renderer.window.key_down?(GLFW_KEY_D)
           @camera.translate_x(0.1)
         end
-
         if @renderer.window.key_down?(GLFW_KEY_SPACE)
           @camera.translate_y(0.1)
         end
-
         if @renderer.window.key_down?(GLFW_KEY_LEFT_CONTROL) or @renderer.window.key_down?(GLFW_KEY_LEFT_SHIFT)
          @camera.translate_y(-0.1)
         end
-
         
         if @renderer.window.key_down?(GLFW_KEY_UP)
           @camera.rotate_x(0.05)
@@ -622,6 +558,7 @@ module Nodes
         if @renderer.window.key_down?(GLFW_KEY_RIGHT)
           @camera.rotate_y(-0.05)
         end
+        
         @renderer.render(@mittsuscene, @camera)
       end
     end

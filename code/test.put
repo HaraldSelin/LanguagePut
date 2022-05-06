@@ -1,0 +1,34 @@
+if(true)
+{
+put Box(0,0,0, "green")
+}
+
+if(false)
+{
+put Box(-2,0,0, "red")
+}
+
+if(false && true)
+{
+put Box(-1, -1, -1, "red")
+}
+
+if(true && true)
+{
+put Box(2,0,0, "green")
+}
+
+if(false || true)
+{
+put Box(2,2,0, "green")
+}
+
+if(!false)
+{
+put Box(1,1,0, "green")
+}
+
+if(!true)
+{
+put Box(-1,-1,0, "red")
+}
