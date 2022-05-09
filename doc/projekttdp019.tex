@@ -30,9 +30,9 @@ Linus Carlqvist}
 \projectpage
 
 \section*{Sammanfattning}
-Syftet med projektet var att skapa ett programmeringsspråk utifrån riktlinjerna i kursen \emph{TDP019 Projekt: Datorspråk}.
+Syftet med detta projekt var att skapa ett programmeringsspråk utifrån riktlinjerna i kursen \emph{TDP019 Projekt: Datorspråk}.
 
-Språket kallat 'Put' tar beskrivningar från användaren och genererar en 3D-miljö. Put är skapat för att ge möjlighet till att uttrycka sin artistiska sida samtidigt som sin programmerarsida. Språket kombinerar egenskaper från flera olika programmeringsspråk, som t.ex. dynamisk scope hantering från Python och statisk typning från C++. Put använder sig av ett grafiskt bibliotek kallat ``mittsu". Mittsu använder sig av OpenGL samt bygger på dokumentationen av THREE.js. Mittsu hanterar all grafisk rendering i Put.
+Språket kallat 'Put' tar beskrivningar från användaren och genererar en 3D-miljö. Put är skapat för att ge möjlighet till att uttrycka sin artistiska sida samtidigt som sin programmerarsida. Språket kombinerar egenskaper från flera olika programmeringsspråk som t.ex. dynamisk scope hantering från Python och statisk typning från C++. Put använder sig av ett grafiskt bibliotek kallat ``mittsu". Mittsu använder sig av OpenGL samt bygger på dokumentationen av THREE.js. Mittsu hanterar all grafisk rendering i Put.
 
 Put använder sig även av rdparse för att omvandla Put-källkod till Ruby-kod. Rdparse ansvarar för att skapa tokens som används för att identifiera nyckelord i koden. I parsern så byggs dessa tokens ihop och noder skapas som tillsammans utgör ett abstrakt syntaxträd. När noderna i trädet evalueras så ``körs'' programmet.
 
@@ -46,11 +46,12 @@ Put använder sig även av rdparse för att omvandla Put-källkod till Ruby-kod.
 
 \subsection{Krav}
 
-En Ruby-version på minst 2.7.0 krävs för att köra Put.
+En Ruby-version på minst 2.7.0 krävs för att köra Put, Se figur \ref{version} för att kontrollera Ruby-versionen på ett Linux-system.
 
 \begin{figure} [h]
   \includegraphics[scale=0.8]{rubyversion}
   \caption{Kontrollera Ruby-version}
+  \label{version}
 \end{figure}
 Om ingen Ruby-version kommer upp så installeras Ruby genom att skriva ``sudo apt install ruby-full''. Det krävs även en textredigerare för att programmera i Put, programmet Emacs rekommenderas.
 
@@ -69,7 +70,7 @@ Invänta att GLWF3 laddas ned (GLWF3 är det grafiska hjälpmedlet Mittsu använ
 \subsubsection{Skapa filen}
 När allting är installerat och redo kan det första programmet skrivas.
 
-Första steget är skapa en fil med filändelsen ``.put'' i mappen där allting är installerat. Detta görs genom att skriva ``emacs firstprogram.put`` i terminalen, se figur \ref{skapaFil}.
+Första steget är skapa en fil med filändelsen ``.put'' i mappen där allting är installerat. Detta görs genom att skriva ``emacs filnamn.put`` i terminalen, se figur \ref{skapaFil}.
 
 \begin{figure} [h]
   \includegraphics[scale=0.8]{newfile}
@@ -144,7 +145,6 @@ IF och ELSEIF tar in villkor och körs endast om villkoret är sant. ELSE är en
   \label{ifExample}
 \end{figure}
 
-\newpage
 
 \subsubsection{Repititionssats}
 Put innehåller repitionssatsen ``while'' vilket fungerar snarlikt andra språk. ``While'' har ett villkorsuttryck vilket omberäknas varje varv, om villkorsuttrycket är sant så körs while-loopen, om inte så stannas den. Se figur \ref{whileExample} för ett exempel på en while-loop.
@@ -172,19 +172,20 @@ Retursatser används inom funktioner för att returnera en variabel, dessa är u
   \label{returnExample}
 \end{figure}
 
-\newpage
 
 \subsubsection{Scopehantering}
 Put har dynamisk scopehantering. Detta innebär att variabler som ligger i ett scope som enkapsulerar ditt nuvarande scope kan fortfarande nås. Men variabler som ligger i ett scope under dig kan inte nås. Oavsett hur många nivåer över dig en variabel är deklarerad i så kan du fortfarande nå den, så länge den inte omdeklareras i ett närmare scope, då nås den variabeln istället.
+
+\newpage
 
 \subsection{3D-Miljö}
 När ett program skrivet i Put exekveras så renderas ett fönster och det är inom det fönstret som figurerna specificerade i programmet blir utmålade, se figur \ref{3DEnv}.
 
 För att flytta kameran i 3D-världen så används knapparna W, A, S, D, samt Pil-Upp, Pil-Ner, Pil-Höger, Pil-Vänster, Vänster-Shift, Vänster-Ctrl och Mellanslag.
 
-\begin{wrapfigure}[12]{r}{0.45\textwidth}
+\begin{wrapfigure}[12]{r}{0.5\textwidth}
   \centering
-  \includegraphics[width=0.5\textwidth]{executedenvironment}
+  \includegraphics[width=0.6\textwidth]{executedenvironment}
   \caption{Exekverad 3D-miljö}
   \label{3DEnv}
 \end{wrapfigure}
@@ -505,7 +506,6 @@ Detta är BNF-grammatiken för språket:
 \alt ''\textgreater''
 \end{grammar}
 
-\newpage
 
 \section{Reflektion}
 I början av projektet så var vi båda sjuka emellanåt vilket gjorde så att projektet fick en förskjuten start. Vi visste direkt vad vi ville att slutprodukten skulle bli men planeringen på hur vi skulle nå den slutprodukten var näst intill obefintlig.

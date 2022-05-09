@@ -7,14 +7,13 @@
 \contentsline {subsubsection}{\numberline {1.3.2}Exekvera programmet}{5}{subsubsection.1.3.2}%
 \contentsline {subsection}{\numberline {1.4}Konstruktioner}{5}{subsection.1.4}%
 \contentsline {subsubsection}{\numberline {1.4.1}Datatyper}{5}{subsubsection.1.4.1}%
-\contentsline {subsubsection}{\numberline {1.4.2}Språkstruktur}{5}{subsubsection.1.4.2}%
-\contentsline {subsubsection}{\numberline {1.4.3}Variabeldeklaration och tilldelning}{5}{subsubsection.1.4.3}%
-\contentsline {subsubsection}{\numberline {1.4.4}Operatorer}{5}{subsubsection.1.4.4}%
-\contentsline {subsubsection}{\numberline {1.4.5}Villkorsatser}{6}{subsubsection.1.4.5}%
-\contentsline {subsubsection}{\numberline {1.4.6}Repititionssats}{7}{subsubsection.1.4.6}%
-\contentsline {subsubsection}{\numberline {1.4.7}Funktioner och Retursatser}{7}{subsubsection.1.4.7}%
-\contentsline {subsubsection}{\numberline {1.4.8}Scopehantering}{8}{subsubsection.1.4.8}%
-\contentsline {subsection}{\numberline {1.5}3D Miljö}{8}{subsection.1.5}%
+\contentsline {subsubsection}{\numberline {1.4.2}Variabeldeklaration och tilldelning}{5}{subsubsection.1.4.2}%
+\contentsline {subsubsection}{\numberline {1.4.3}Operatorer}{5}{subsubsection.1.4.3}%
+\contentsline {subsubsection}{\numberline {1.4.4}Villkorsatser}{6}{subsubsection.1.4.4}%
+\contentsline {subsubsection}{\numberline {1.4.5}Repititionssats}{6}{subsubsection.1.4.5}%
+\contentsline {subsubsection}{\numberline {1.4.6}Funktioner och Retursatser}{7}{subsubsection.1.4.6}%
+\contentsline {subsubsection}{\numberline {1.4.7}Scopehantering}{7}{subsubsection.1.4.7}%
+\contentsline {subsection}{\numberline {1.5}3D-Miljö}{8}{subsection.1.5}%
 \contentsline {section}{\numberline {2}Systemdokumentation}{9}{section.2}%
 \contentsline {subsection}{\numberline {2.1}Körbart program}{9}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}Tokens och parsning}{9}{subsection.2.2}%
@@ -51,8 +50,8 @@
 \contentsline {subsubsection}{\numberline {2.7.26}Scene}{14}{subsubsection.2.7.26}%
 \contentsline {subsubsection}{\numberline {2.7.27}Globala funktioner}{14}{subsubsection.2.7.27}%
 \contentsline {subsection}{\numberline {2.8}Grammatik}{14}{subsection.2.8}%
-\contentsline {section}{\numberline {3}Reflektion}{17}{section.3}%
-\contentsline {section}{\numberline {4}Bilagor}{18}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Bilaga 1: Put.rb}{18}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Bilaga 2: modules.rb}{24}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Bilaga 3: rdparse.rb}{36}{subsection.4.3}%
+\contentsline {section}{\numberline {3}Reflektion}{16}{section.3}%
+\contentsline {section}{\numberline {4}Bilagor}{17}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Bilaga 1: Put.rb}{17}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Bilaga 2: modules.rb}{23}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Bilaga 3: rdparse.rb}{35}{subsection.4.3}%
