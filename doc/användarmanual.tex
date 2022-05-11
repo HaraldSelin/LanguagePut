@@ -1,0 +1,215 @@
+\documentclass{projekttdp019}
+\usepackage[utf8]{inputenc}
+\usepackage{syntax}
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\usepackage{wrapfig}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstloadlanguages{Ruby}
+\lstset{%
+basicstyle=\ttfamily\color{black},
+commentstyle = \ttfamily\color{red},
+keywordstyle=\ttfamily\color{blue},
+stringstyle=\color{orange}}
+
+
+
+\newcommand{\version}{Version 1.0}
+\author{Harald Selin, \url{harse180@student.liu.se}\\
+  Linus Carlqvist, \url{linca324@student.liu.se}}
+\title{Put}
+\date{2022-05-06}
+\rhead{Harald Selin\\
+Linus Carlqvist}
+
+
+
+\begin{document}
+\projectpage
+
+\section*{Sammanfattning}
+Syftet med detta projekt var att skapa ett programmeringsspråk utifrån riktlinjerna i kursen \emph{TDP019 Projekt: Datorspråk}.
+
+Språket kallat 'Put' tar beskrivningar från användaren och genererar en 3D-miljö. Put är skapat för att ge möjlighet till att uttrycka sin artistiska sida samtidigt som sin programmerarsida. Språket kombinerar egenskaper från flera olika programmeringsspråk som t.ex. dynamisk scope hantering från Python och statisk typning från C++. Put använder sig av ett grafiskt bibliotek kallat ``mittsu". Mittsu använder sig av OpenGL samt bygger på dokumentationen av THREE.js. Mittsu hanterar all grafisk rendering i Put.
+
+Put använder sig även av rdparse för att omvandla Put-källkod till Ruby-kod. Rdparse ansvarar för att skapa tokens som används för att identifiera nyckelord i koden. I parsern så byggs dessa tokens ihop och noder skapas som tillsammans utgör ett abstrakt syntaxträd. När noderna i trädet evalueras så ``körs'' programmet.
+
+\newpage
+
+\tableofcontents
+
+\newpage
+
+\section{Användarhanledning}
+
+\subsection{Krav}
+
+En Ruby-version på minst 2.7.0 krävs för att köra Put, Se figur \ref{version} för att kontrollera Ruby-versionen på ett Linux-system.
+
+\begin{figure} [h]
+  \includegraphics[scale=0.8]{rubyversion}
+  \caption{Kontrollera Ruby-version}
+  \label{version}
+\end{figure}
+Om ingen Ruby-version kommer upp så installeras Ruby genom att skriva ``sudo apt install ruby-full''. Det krävs även en textredigerare för att programmera i Put, programmet Emacs rekommenderas.
+
+\subsection{Installation}
+
+Första steget är att ladda ned hela Put och packa upp det i en lämplig mapp. Sedan ställ dig i mappen med Put i och skriv:
+
+\textbf{sudo apt-get install libglfw3}
+
+Invänta att GLWF3 laddas ned (GLWF3 är det grafiska hjälpmedlet Mittsu använder sig av). Efter nedladdningen är färdig så skriv:
+
+\textbf{sudo gem install mittsu}
+
+\subsection{Första programmet}
+
+\subsubsection{Skapa filen}
+När allting är installerat och redo kan det första programmet skrivas.
+
+Första steget är skapa en fil med filändelsen ``.put'' i mappen där allting är installerat. Detta görs genom att skriva ``emacs filnamn.put`` i terminalen, se figur \ref{skapaFil}.
+
+\begin{figure} [h]
+  \includegraphics[scale=0.8]{newfile}
+  \caption{Skapa en .put fil}
+  \label{skapaFil}
+\end{figure}
+
+Skriv sedan ``put Box(0, 0, 0)'' inuti den skapta filen och spara, se figur \ref{firstBox}.
+
+\begin{figure} [h]
+  \includegraphics[scale=0.5]{firstline}
+  \caption{Skriv ut en box}
+  \label{firstBox}
+\end{figure}
+
+Detta kommer att skriva ut en box på koordinaterna (0, 0, 0) med standardfärgen (vit) och standardstorleken (1, 1, 1)
+
+\subsubsection{Exekvera programmet}
+För att köra en Put-fil så skrivs ``ruby Put.rb <filnamn>'' i en terminal stående i mappen där språket ligger, se figur \ref{exekvera}.
+
+\begin{figure} [h]
+  \includegraphics[scale=0.7]{execute}
+  \caption{Exekvera programmet}
+  \label{exekvera}
+\end{figure}
+
+\subsection{Konstruktioner}
+Put innehåller villkorssatser, tilldelnings- och omtilldelningssatser, repetitionssatser, datatyper, operatorer och funktioner.
+
+\subsubsection{Datatyper}
+De primitiva datatyperna i Put är Bool och Float. Språket innehåller även komplexa datatypen ``Shape".
+
+Shape är en komplex datatyp som representerar ett 3D-objekt i biblioteket mittsu. Alla datatyper är statisk typning, detta innebär exempelvis att``float'' måste skrivas först när en variabel av float-värde deklareras. 
+
+\subsubsection{Variabeldeklaration och tilldelning}
+Variabel-namn kan endast bestå av ord, inga nummer. En variabel deklareras genom att skriva typen av variabeln, t.ex. ``float'', sedan namnet och värdet på variabeln. Variabler kan bli uppdaterade genom att skriva på samma sätt utan att använda typning. Se figur \ref{variable} för ett exempel på variabeldeklaration och omdeklaration, boxen som skrivs ut i exemplet hamnar på positionen (0, 0, 0).
+
+\begin{figure} [h]
+  \includegraphics[scale=0.5]{var}
+  \caption{Variabeldeklaration och omdeklaration}
+  \label{variable}
+\end{figure}
+
+\subsubsection{Operatorer}
+Put innehåller tre olika typer av operatorer, aritmetiska operatorer, jämförelseoperatorer och logiska operatorer. Prioriteringarna i de aritmetiska operationerna följer matematisk standard.
+
+\begin{itemize}
+
+\item Aritmetiska operatorer: +  -  *  /
+\item Jämförelseoperatorer: ==  !=  <=  >=  <  >
+\item Logiska operatorer: \&\& \(\vert \vert\) !
+
+\end{itemize}
+
+Se figur \ref{aritOp} för ett exempel på de artimetiska operationerna.
+
+\begin{figure} [h]
+  \includegraphics[scale=0.5]{aritmeticop}
+  \caption{Aritmetiska operationer}
+  \label{aritOp}
+\end{figure}
+
+
+\subsubsection{Villkorsatser}
+I Put så finns det If-satser, dessa if-satser beter sig precis som if-satser gör i andra språk. En if-sats är uppbyggd av tre delar där de sista två är valfria. Dessa delar är IF, ELSEIF och ELSE.
+
+IF och ELSEIF tar in villkor och körs endast om villkoret är sant. ELSE är endast till för om IF eller ELSEIF inte är sant. Se figur \ref{ifExample} för ett exempel på en if-sats.
+
+\begin{figure} [h]
+  \includegraphics[scale=0.5]{if}
+  \caption{If, ElseIf och Else exempel. Skriver ut i else-satsen}
+  \label{ifExample}
+\end{figure}
+
+
+\subsubsection{Repititionssats}
+Put innehåller repitionssatsen ``while'' vilket fungerar snarlikt andra språk. ``While'' har ett villkorsuttryck vilket omberäknas varje varv, om villkorsuttrycket är sant så körs while-loopen, om inte så stannas den. Se figur \ref{whileExample} för ett exempel på en while-loop.
+
+\begin{figure} [h]
+  \includegraphics[scale=0.5]{while}
+  \caption{Skriver ut 10 boxar från koordinaterna (1, 1, 1) till (10, 10, 10) }
+  \label{whileExample}
+\end{figure}
+
+\subsubsection{Funktioner och Retursatser}
+I Put så defineras funktioner med hjälp av fyra delar: ordet ``Function'', namnet på funktionen, en parameterlista inom paranteser och slutligen ett block som är inkapslat av mås-vingar. Put har dynamisk scope-hantering, detta innebär att om en variabel anropas inuti en funktion men inte hittas där så kommer programmet även leta i lägre scopes. När en funktion har kört färdigt (markeras antingen med slutet av blocket eller en retursats) så kastas alla variabler i funktionens scope. Se figur \ref{funcExample} för hur en funktion kan definieras. 
+
+\begin{figure} [h]
+  \includegraphics[scale=0.5]{function}
+  \caption{Skriver ut en box på koordinaterna (1, 1, 1)}
+  \label{funcExample}
+\end{figure}
+
+Retursatser används inom funktioner för att returnera en variabel, dessa är uppbyga med ordet ``return'' följt av den variabel eller float som ska returneras. Denna variabel eller float kan då fångas vid funktionsanropet och sedan användas. Se figur \ref{returnExample}.
+
+\begin{figure} [h]
+  \includegraphics[scale=0.3]{return}
+  \caption{Return exempel}
+  \label{returnExample}
+\end{figure}
+
+
+\subsubsection{Scopehantering}
+Put har dynamisk scopehantering. Detta innebär att variabler som ligger i ett scope som enkapsulerar ditt nuvarande scope kan fortfarande nås. Men variabler som ligger i ett scope under dig kan inte nås. Oavsett hur många nivåer över dig en variabel är deklarerad i så kan du fortfarande nå den, så länge den inte omdeklareras i ett närmare scope, då nås den variabeln istället.
+
+\newpage
+
+\subsection{3D-Miljö}
+När ett program skrivet i Put exekveras så renderas ett fönster och det är inom det fönstret som figurerna specificerade i programmet blir utmålade, se figur \ref{3DEnv}.
+
+För att flytta kameran i 3D-världen så används knapparna W, A, S, D, samt Pil-Upp, Pil-Ner, Pil-Höger, Pil-Vänster, Vänster-Shift, Vänster-Ctrl och Mellanslag.
+
+\begin{wrapfigure}[12]{r}{0.5\textwidth}
+  \centering
+  \includegraphics[width=0.6\textwidth]{executedenvironment}
+  \caption{Exekverad 3D-miljö}
+  \label{3DEnv}
+\end{wrapfigure}
+
+W = Rör kameran framåt
+
+A = Rör kameran åt vänster
+
+S = Rör kameran bakåt
+
+D = Rör kameran åt höger
+
+Pil-Upp = Roterar kameran upp
+
+Pil-Ner = Roterar kameran ner
+
+Pil-Höger = Roterar kameran höger
+
+Pil-Vänster = Roterar kameran vänster
+
+Vänster-Shift = Rör kameran nedåt
+
+Vänster-Ctrl = Rör kameran nedåt
+
+Mellanslag = Rör kameran uppåt
+
+\end{document}

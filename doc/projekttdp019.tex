@@ -101,12 +101,12 @@ För att köra en Put-fil så skrivs ``ruby Put.rb <filnamn>'' i en terminal st�
 Put innehåller villkorssatser, tilldelnings- och omtilldelningssatser, repetitionssatser, datatyper, operatorer och funktioner.
 
 \subsubsection{Datatyper}
-De simpla datatyperna i Put är Bool och Float. Språket innehåller även komplexa datatypen ``Shape".
+De primitiva datatyperna i Put är Bool och Float. Språket innehåller även komplexa datatypen ``Shape".
 
 Shape är en komplex datatyp som representerar ett 3D-objekt i biblioteket mittsu. Alla datatyper är statisk typning, detta innebär exempelvis att``float'' måste skrivas först när en variabel av float-värde deklareras. 
 
 \subsubsection{Variabeldeklaration och tilldelning}
-Variabel-namn kan endast bestå av ord, det vill säga inga nummer. En variabel deklareras genom att skriva typen av variabeln, t.ex. ``float'', sedan namnet på variabeln och sist variabelns värde. Variabler kan bli uppdaterade genom att skriva på samma sätt utan att använda typning. Se figur \ref{variable} för ett exempel på variabeldeklaration och omdeklaration, boxen som skrivs ut i exemplet hamnar på positionen (0, 0, 0).
+Variabel-namn kan endast bestå av ord, inga nummer. En variabel deklareras genom att skriva typen av variabeln, t.ex. ``float'', sedan namnet och värdet på variabeln. Variabler kan bli uppdaterade genom att skriva på samma sätt utan att använda typning. Se figur \ref{variable} för ett exempel på variabeldeklaration och omdeklaration, boxen som skrivs ut i exemplet hamnar på positionen (0, 0, 0).
 
 \begin{figure} [h]
   \includegraphics[scale=0.5]{var}
@@ -218,7 +218,7 @@ Mellanslag = Rör kameran uppåt
 Denna sektionen förklarar uppbyggnaden av Put och vad som sker när ett Put-program exekveras. För hela källkoden i projektet se sektionerna \ref{bilaga1}, \ref{bilaga2} och \ref{bilaga3}
 
 \subsection{Körbart program}
-För att exekvera en fil med Put så anges filens namn som ett argument till filen ``Put.rb'' med filändelsen ``example.put''. Filens existens kommer då att verifieras för att sedan bli inläst och tolkad av språket.
+För att exekvera en fil i Put så anges put-filen som ett argument, till exempel ``ruby Put.rb example.put''. Filens existens kommer då att verifieras för att sedan bli inläst och tolkad av språket.
 
 \subsection{Tokens och parsning}
 Put använder sig av filen ``rdparser.rd'', som blev tillhandahållen i kursen \emph{TDP007: Konstruktion av datorspråk}, för att utföra den lexikaliska analysen. Se sektion \ref{bilaga3} för filens innehåll. 
@@ -228,7 +228,7 @@ I den lexikaliska analysen bryts källkoden ner till tokens genom matchningar mo
 Efter att den lexikaliska analysen har omvandlat källkoden till tokens så skickas alla tokens till parsern. Parsern kommer att matcha tokens mot reglerna i grammatiken, se sektion \ref{bnf}, för att sedan skapa noder utifrån vilken regel som matchades. Dessa noderna sätts ihop och tillsammans skapar de ett abstrakt syntaxträd.
 
 \subsection{Abstrakt syntaxträd}
-Det abstrakta syntaxträdet är resultatet efter att både lexern och parsern har arbetat med källkoden. Syntaxträdet kommer att bestå av noder som är länkade till varandra där alla noder i grunden utgår ifrån en rot-nod. Denna noden är startpunkten av programmet. Alla noder i trädet har en evalueringsfunktion, ``eval(scene)'', och det är med hjälp av den evalueringsfunktionen hela programmet kan köras utifrån rot-noden. Ett exempel på ett syntaxträd kan ses i figur \ref{AST}, trädet visar noderna av en funktion med en if-sats som ger olika svar beroende på påståendets sanningsvärde. Svaret av denna funktionen sparas sedan ner som en ny variabel. 
+Det abstrakta syntaxträdet är resultatet efter att både lexern och parsern har arbetat med källkoden. Syntaxträdet kommer att bestå av noder som är länkade till varandra där alla noder i grunden utgår ifrån en rot-nod. Denna noden är startpunkten av programmet. Alla noder i trädet har en evalueringsfunktion, ``eval(scene)'', funktionens uppgift är att evaluera sig själv och sedan returnera svaret till noden som kallade på funktionen. Ett exempel på ett syntaxträd kan ses i figur \ref{AST}, trädet visar noderna av en funktion med en if-sats som ger olika svar beroende på påståendets sanningsvärde. Svaret av denna funktionen sparas sedan ner som en ny variabel. 
 
 \begin{figure} [h]
   \includegraphics[width = \textwidth]{ASTExample}
@@ -239,13 +239,13 @@ Det abstrakta syntaxträdet är resultatet efter att både lexern och parsern ha
 \subsection{Evaluering}
 När rot-nodens evalueringsfunktion kallas så kommer den att gå igenom alla noder som ligger direkt under den och kalla på deras evalueringsfunktion. Dessa noderna kommer sedan i sin tur kalla på evalueringsfunktionen i de noderna som är kopplade med dem o.s.v. Denna kedjereaktion kommer få hela trädet att bli evaluerat ända ut i löv-noderna, vilket är de noder som inte håller i andra noder utan bara ren data. Alla de noderna som ligger i mitten av trädet kommer att tolka och/eller modifiera resultatet av evalueringen från de noderna under dem. Exakt vad som händer i dessa noder beror på vilken typ av nod de är, ett exempel för att förtydliga detta är Nega\_Bool-nodens evaluering. 
 
-I Nega\_Bools evalueringsfunktion så evaluerar den noden som är kopplad till den. Nega\_Bool vet att resultatet från den nodens evaluering kommer vara i form av ett sant eller falskt värde. Nega\_Bools uppgift är sedan att ta negationen av det värdet, d.v.s. byta sant mot falskt och vice versa, för att sedan returnera det nya värdet som svar på sin egna evalueringsmetod. Alla noders funktionalitet och retur-värden beskrivs utförligare under sektion \ref{nodeFunk}.
+I Nega\_Bools evalueringsfunktion så evaluerar den noden som är kopplad till den. Nega\_Bool vet att resultatet från den nodens evaluering kommer vara i form av ett sant eller falskt värde. Nega\_Bools uppgift är sedan att ta negationen av det värdet, d.v.s. byta sant mot falskt och vice versa. Nega\_Bool returnerar sedan det nya värdet som svar på sin egna evalueringsmetod. Alla noders funktionalitet och retur-värden beskrivs utförligare under sektion \ref{nodeFunk}.
 
 \subsection{Kodstandard}
 Put har en kodstandard där syntaxen liknar Java. Variablers datatyp ska nämnas vid skapande av variabler och det måste vara en godkänd datatyp för språket (float, bool eller Box). Variabelnamn kan enbart bestå av en sekvens av bokstäver och följer därför camelCase standarden. Block identifieras genom mås-vingar \{\} där allt mellan vingarna ingår i blocken. Punkt-operatorn kan användas på en box-nod för att rotera, förflytta och skala den. Indentering är bra för läsbarheten i språket men kommer inte att påverka hur källkoden tolkas då blanksteg ignoreras av parsern. Operatorer använder sig av symboler istället för ord, d.v.s. \&\& istället för ''and'', ! istället för ``not'' o.s.v. 
 
 \subsection{Använda algoritmer}
-Put är skrivet i Ruby och använder Rubys inbyggda funktioner. Put använder även mittsu-ramverket och dess algorithmer och funktioner för modelleringen av 3D-objekt och skapande av en 3D-kanvas. Perspektiv och synfältet på kanvasen hanteras också utav mittsu-ramverkets kameraobjekt, men i Put finns det enbart lättare funktioner för att förflytta kameran i rymden inuti. 
+Put är skrivet i Ruby och använder Rubys inbyggda funktioner. Put använder även mittsu-ramverket och dess algoritmer och funktioner för modelleringen av 3D-objekt och skapande av en 3D-kanvas. Perspektiv och synfältet på kanvasen hanteras också utav mittsu-ramverkets kameraobjekt. Put innehåller enbart lättare funktioner för att förflytta kameran i rymden inuti. 
 
 \subsection{Noders funktionalitet} \label{nodeFunk}
 Det abstrakta syntaxträdet är uppbyggt av flera noder. Denna sektionen kommer att gå igenom alla noder som finns i språket och beskriva deras funktionalitet samt vad som händer när de evalueras.
@@ -260,7 +260,7 @@ Function\_declaration-noden skapar en funktion i programmet. Noden samlar in inf
 Function\_Call-noden hanterar funktionsanrop. Noden samlar in information om vad funktionen heter samt de eventuella argumenten som ska skickas in i funktionen. Den sparar argumenten den samlat in i en Param-nod. När noden evalueras skapas ett nytt högre scope och den hämtar function\_declaration-noden ur hash-tabellen genom funktionsnamnet. Därefter överför den de eventuella parametrarna som nya variabler till det skapta scope genom att matcha variabelnamnet ur Function\_declaration-noden med värdena i Param-noden. Den evaluerar sedan Block-noden från Function\_declaration-noden. Slutligen tar noden bort det aktuella scope och returnerar resultatet från Block-nodens evaluering, antingen i form av en evaluerad Return-nod eller som den sista raden med kod som evaluerades i Block-noden.
 
 \subsubsection{Param}
-Param-noden agerar likt en behållare för de argument som ska användas i en funktionskallelse. När noden evalueras så händer inget utan den har två extra stödfunktioner. Den ena returnerar hur många argument som sparats, "get\_len()", och den andra returnerar ett argument som en nod utifrån en index-baserad sökning, "get\_node(index)". Stödfunktionen som hämtar argumentet ersätter även en Variabel\_Call-nod med den faktiska noden som ligger sparad under variabelnamnet.
+Param-noden agerar likt en behållare för de argument som ska användas i en funktionskallelse. När noden evalueras så händer inget utan den har två extra stödfunktioner. Den ena returnerar hur många argument som sparats, ``get\_len()'', och den andra returnerar ett argument som en nod utifrån en index-baserad sökning, ``get\_node(index)''. Stödfunktionen som hämtar argumentet ersätter även en Variabel\_Call-nod med den faktiska noden som ligger sparad under variabelnamnet.
 
 
 \subsubsection{Block}
@@ -282,7 +282,7 @@ ElseIf-noden är en styrstruktursnod. Den är också lik If-noden men har ingen 
 While-noden är en styrstruktursnod. Den har ett påstående i form av en Bool\_Chain-nod och en Block-nod. När noden evalueras så körs en vanlig while-loop i Ruby, den kommer att köras så länge Bool\_Chain-noden evalueras till sant och det som händer inuti loopen är att Block-noden evalueras gång på gång. Loopen bryts om antingen en Return-nod har påträffats inuti loopen eller när Bool\_Chain-noden inte längre evalueras till sant.
 
 \subsubsection{Put}
-Put-noden ansvarar för utskriften av 3D-objekt. Put håller i antingen en Box-nod eller en Vaiable\_Call-nod som refererar till en Box-nod. När noden evalueras så kallar den på Box-nodens stödfunktion "add\_to\_scene(scene)" som lägger till en kopia av den nuvarande boxen till rendreraren inuti Scene-noden. Detta är funktionen som får saker att bli placerade på kanvasen.
+Put-noden ansvarar för utskriften av 3D-objekt. Put håller i antingen en Box-nod eller en Vaiable\_Call-nod som refererar till en Box-nod. När noden evalueras så kallar den på Box-nodens stödfunktion ``add\_to\_scene(scene)'' som lägger till en kopia av den nuvarande boxen till rendreraren inuti Scene-noden. Detta är funktionen som får saker att bli placerade på kanvasen.
 
 
 \subsubsection{Variable}
@@ -460,7 +460,7 @@ Detta är BNF-grammatiken för språket:
 \end{grammar}
 
 \begin{grammar}
-<str> ::= ''''' <String> ''''''
+<str> ::= '''''' <String> ''''''
 \end{grammar}
 
 \begin{grammar}
@@ -510,7 +510,7 @@ Detta är BNF-grammatiken för språket:
 \section{Reflektion}
 I början av projektet så var vi båda sjuka emellanåt vilket gjorde så att projektet fick en förskjuten start. Vi visste direkt vad vi ville att slutprodukten skulle bli men planeringen på hur vi skulle nå den slutprodukten var näst intill obefintlig.
 
-Våra mål var att klara funktioner, while-loopar samt alla kombinationer av if-satser. Detta klarade vi. Vi kände att vissa andra funktioner som andra språk brukar innehålla var orelevanta då vårt syfte i slutändan är att skriva ut ett 3D-objekt. Vi byggde upp hela vårt språk genom en modul i ruby och sedan representerades klasserna i modulen som ``noder'', att förstå hur vi skulle bygga upp detta på ett bra sätt var väldigt svårt. Stora delar av vår projekttid gick till att försöka förstå hur själva strukturen på språket skulle se ut.
+Våra mål var att klara funktioner, while-loopar samt alla kombinationer av if-satser. Detta klarade vi. Vi kände att vissa andra funktioner som andra språk brukar innehålla var orelevanta då vårt syfte i slutändan är att skriva ut ett 3D-objekt. Vi byggde upp hela vårt språk genom en modul i Ruby och sedan representerades klasserna i modulen som ``noder'', att förstå hur vi skulle bygga upp detta på ett bra sätt var väldigt svårt. Stora delar av vår projekttid gick till att försöka förstå hur själva strukturen på språket skulle se ut.
 
 Vi är väldigt nöjda med vad vi fick ut i slutändan, både eftersom det är väldigt nära vår vision som vi hade i början (självklart inte helt där) och då vi båda var sjuka i början av projektet. Vi har lärt oss otroligt mycket om hur man kan bygga upp ett klass-system representerat av noder, något som vi inte hade någon koll på när vi började det här projektet.
 

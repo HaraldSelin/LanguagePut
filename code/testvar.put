@@ -1,0 +1,6 @@
+float x = 1
+
+x = 2
+
+put Box(x, x, x)
+

@@ -32,8 +32,9 @@ module Nodes
     @@scope_level.downto(0) do |level|
       if @@variables[level][name]
         return @@variables[level][name]
-      end      
+      end
     end
+    return false
   end
   
    def self.get_color(color)

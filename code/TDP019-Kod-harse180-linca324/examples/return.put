@@ -2,8 +2,16 @@ Function myFunc() {
 
 return 20
 
+float y = 10
+
+return y
+
 }
 
 float x = myFunc()
 
-(x blir 20)
+put Box(x, x, x)
+
+
+
+
