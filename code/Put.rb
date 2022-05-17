@@ -64,8 +64,7 @@ class Scene_parser
 
         match("if", "(", :bool_chain, ")", "{", :block, "}", :elseif_multiple) {|_, _, compare, _, _, block, _, nodes| Nodes::If_ElseIf.new(compare, block, nodes)}
 
-        match("if", "(", :bool_chain, ")", "{", :block, "}", "else", "{", :block, "}")
-        {|_, _, compare, _, _, block, _, _, _, elseblock, _| Nodes::If.new(compare, block, elseblock)}
+        match("if", "(", :bool_chain, ")", "{", :block, "}", "else", "{", :block, "}") {|_, _, compare, _, _, block, _, _, _, elseblock, _| Nodes::If.new(compare, block, elseblock)}
 
         match("if", "(", :bool_chain, ")", "{", :block, "}") {|_, _, compare, _, _, block, _| Nodes::If.new(compare, block)}       
       end
