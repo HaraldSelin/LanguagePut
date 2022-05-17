@@ -1,0 +1,5 @@
+put Box(0, 0, 0)
+
+put Box(1, 1, 1, "green")
+
+put Box(2, 2, 2, "red", 2, 2, 2)
